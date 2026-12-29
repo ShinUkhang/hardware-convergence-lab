@@ -7,6 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initHeroVisualToggle();
   initChecklist();
   initGalleryAndLightbox();
+  initPinoutDiagram();
   initCopyButtons();
   initAccordions();
   initOledSimulator();
@@ -472,3 +473,159 @@ function initScrollSpy() {
 
   sections.forEach((sec) => observer.observe(sec));
 }
+
+/* --------------------------------------------------------------------------
+   9. Interactive Raspberry Pi 4 40-Pin GPIO Pinout Diagram
+   -------------------------------------------------------------------------- */
+function initPinoutDiagram() {
+  const grid = document.getElementById("rpi-pinout-grid");
+  const inspector = document.getElementById("pin-inspector");
+  const filterBtns = Array.from(document.querySelectorAll(".pinout-filter-btn"));
+  if (!grid) return;
+
+  // Complete Official Raspberry Pi 4B 40-Pin Header Definition
+  const PINS = [
+    { pin: 1,  name: "3.3V Power",      bcm: "3.3V",    type: "3v3",  usage: { comp: "oled",  tag: "OLED VCC",     wire: "#ef4444", wireName: "빨간선", dir: "⚡ Pi → OLED",     desc: "OLED 디스플레이에 3.3V 전원을 공급합니다." } },
+    { pin: 2,  name: "5V Power",        bcm: "5V",      type: "5v",   usage: { comp: "ultra", tag: "초음파 VCC",   wire: "#eab308", wireName: "노란선", dir: "⚡ Pi → 초음파",   desc: "HC-SR04 초음파 센서에 5V 구동 전원을 공급합니다." } },
+    { pin: 3,  name: "GPIO 2 (SDA)",    bcm: "GPIO 2",  type: "i2c",  usage: { comp: "oled",  tag: "OLED SDA",     wire: "#f97316", wireName: "주황선", dir: "⇄ Pi ↔ OLED",     desc: "I2C1 데이터선(SDA): OLED로 글자와 픽셀 데이터를 보냅니다." } },
+    { pin: 4,  name: "5V Power",        bcm: "5V",      type: "5v" },
+    { pin: 5,  name: "GPIO 3 (SCL)",    bcm: "GPIO 3",  type: "i2c",  usage: { comp: "oled",  tag: "OLED SCL",     wire: "#eab308", wireName: "노란선", dir: "📤 Pi → OLED",    desc: "I2C1 클럭선(SCL): OLED 데이터 전송 박자를 맞춥니다." } },
+    { pin: 6,  name: "GND",             bcm: "GND",     type: "gnd",  usage: { comp: "ultra", tag: "초음파 GND",   wire: "#92400e", wireName: "갈색선", dir: "↩ 초음파 → Pi",   desc: "초음파 센서를 통과한 전류가 돌아오는 0V 접지선입니다." } },
+    { pin: 7,  name: "GPIO 4 (GPCLK0)", bcm: "GPIO 4",  type: "gpio" },
+    { pin: 8,  name: "GPIO 14 (TXD)",   bcm: "GPIO 14", type: "uart" },
+    { pin: 9,  name: "GND",             bcm: "GND",     type: "gnd",  usage: { comp: "oled",  tag: "OLED GND",     wire: "#92400e", wireName: "갈색선", dir: "↩ OLED → Pi",     desc: "OLED 디스플레이의 전류 귀환 및 I2C 기준점(0V)입니다." } },
+    { pin: 10, name: "GPIO 15 (RXD)",   bcm: "GPIO 15", type: "uart" },
+    { pin: 11, name: "GPIO 17",         bcm: "GPIO 17", type: "gpio" },
+    { pin: 12, name: "GPIO 18 (PWM0)",  bcm: "GPIO 18", type: "gpio", usage: { comp: "led",   tag: "LED 저항(+)",  wire: "#f97316", wireName: "주황선", dir: "📤 Pi → 저항 → LED", desc: "HIGH(3.3V) 출력 시 220Ω 저항을 거쳐 파란 LED를 켭니다." } },
+    { pin: 13, name: "GPIO 27",         bcm: "GPIO 27", type: "gpio" },
+    { pin: 14, name: "GND",             bcm: "GND",     type: "gnd",  usage: { comp: "led",   tag: "LED (-극)",    wire: "#ef4444", wireName: "빨간선", dir: "↩ LED → Pi",      desc: "LED 짧은 다리(-)에서 나온 전류가 돌아와 폐회로를 완성합니다." } },
+    { pin: 15, name: "GPIO 22",         bcm: "GPIO 22", type: "gpio" },
+    { pin: 16, name: "GPIO 23",         bcm: "GPIO 23", type: "gpio", usage: { comp: "ultra", tag: "초음파 TRIG",  wire: "#94a3b8", wireName: "회색선", dir: "📤 Pi → 초음파",  desc: "10μs 펄스를 보내 초음파 발사를 명령(Trigger)하는 출력 핀입니다." } },
+    { pin: 17, name: "3.3V Power",      bcm: "3.3V",    type: "3v3" },
+    { pin: 18, name: "GPIO 24",         bcm: "GPIO 24", type: "gpio", usage: { comp: "ultra", tag: "초음파 ECHO",  wire: "#2563eb", wireName: "파란선", dir: "📥 초음파 → Pi",  desc: "벽에서 반사되어 돌아온 초음파 시간(Echo)을 받는 입력 핀입니다." } },
+    { pin: 19, name: "GPIO 10 (MOSI)",  bcm: "GPIO 10", type: "spi" },
+    { pin: 20, name: "GND",             bcm: "GND",     type: "gnd" },
+    { pin: 21, name: "GPIO 9 (MISO)",   bcm: "GPIO 9",  type: "spi" },
+    { pin: 22, name: "GPIO 25",         bcm: "GPIO 25", type: "gpio" },
+    { pin: 23, name: "GPIO 11 (SCLK)",  bcm: "GPIO 11", type: "spi" },
+    { pin: 24, name: "GPIO 8 (CE0)",    bcm: "GPIO 8",  type: "spi" },
+    { pin: 25, name: "GND",             bcm: "GND",     type: "gnd" },
+    { pin: 26, name: "GPIO 7 (CE1)",    bcm: "GPIO 7",  type: "spi" },
+    { pin: 27, name: "GPIO 0 (ID_SD)",  bcm: "GPIO 0",  type: "id" },
+    { pin: 28, name: "GPIO 1 (ID_SC)",  bcm: "GPIO 1",  type: "id" },
+    { pin: 29, name: "GPIO 5",          bcm: "GPIO 5",  type: "gpio" },
+    { pin: 30, name: "GND",             bcm: "GND",     type: "gnd" },
+    { pin: 31, name: "GPIO 6",          bcm: "GPIO 6",  type: "gpio" },
+    { pin: 32, name: "GPIO 12 (PWM0)",  bcm: "GPIO 12", type: "gpio" },
+    { pin: 33, name: "GPIO 13 (PWM1)",  bcm: "GPIO 13", type: "gpio" },
+    { pin: 34, name: "GND",             bcm: "GND",     type: "gnd" },
+    { pin: 35, name: "GPIO 19 (MISO)",  bcm: "GPIO 19", type: "gpio" },
+    { pin: 36, name: "GPIO 16",         bcm: "GPIO 16", type: "gpio" },
+    { pin: 37, name: "GPIO 26",         bcm: "GPIO 26", type: "gpio" },
+    { pin: 38, name: "GPIO 20 (MOSI)",  bcm: "GPIO 20", type: "gpio" },
+    { pin: 39, name: "GND",             bcm: "GND",     type: "gnd" },
+    { pin: 40, name: "GPIO 21 (SCLK)",  bcm: "GPIO 21", type: "gpio" }
+  ];
+
+  let activeFilter = "used";
+  let selectedPin = 12;
+
+  // Render 20 rows (odd pin on left, even pin on right)
+  const rowsHtml = [];
+  for (let i = 0; i < 40; i += 2) {
+    const L = PINS[i];
+    const R = PINS[i + 1];
+
+    const leftTag = L.usage
+      ? `<span class="pin-usage-tag"><span class="wire-dot" style="background:${L.usage.wire};"></span>${L.usage.tag}</span>`
+      : "";
+    const rightTag = R.usage
+      ? `<span class="pin-usage-tag"><span class="wire-dot" style="background:${R.usage.wire};"></span>${R.usage.tag}</span>`
+      : "";
+
+    const leftCls = L.usage ? `used comp-${L.usage.comp}` : "";
+    const rightCls = R.usage ? `used comp-${R.usage.comp}` : "";
+
+    rowsHtml.push(`
+      <div class="pinout-row">
+        <button type="button" class="pin-side left ${leftCls}" data-pin="${L.pin}" data-comp="${L.usage ? L.usage.comp : "none"}">
+          ${leftTag}
+          <span class="pin-name">${L.name}</span>
+        </button>
+
+        <div class="header-center-pair">
+          <button type="button" class="pin-circle ptype-${L.type} ${L.usage ? "used" : ""}" data-pin="${L.pin}" data-comp="${L.usage ? L.usage.comp : "none"}" title="물리 ${L.pin}번 핀 (${L.name})">${L.pin}</button>
+          <button type="button" class="pin-circle ptype-${R.type} ${R.usage ? "used" : ""}" data-pin="${R.pin}" data-comp="${R.usage ? R.usage.comp : "none"}" title="물리 ${R.pin}번 핀 (${R.name})">${R.pin}</button>
+        </div>
+
+        <button type="button" class="pin-side right ${rightCls}" data-pin="${R.pin}" data-comp="${R.usage ? R.usage.comp : "none"}">
+          <span class="pin-name">${R.name}</span>
+          ${rightTag}
+        </button>
+      </div>
+    `);
+  }
+  grid.innerHTML = rowsHtml.join("");
+
+  const pinNodes = Array.from(grid.querySelectorAll("[data-pin]"));
+
+  function selectPin(pinNum) {
+    selectedPin = pinNum;
+    const p = PINS[pinNum - 1];
+    pinNodes.forEach((node) => {
+      node.classList.toggle("selected", Number(node.dataset.pin) === pinNum);
+    });
+
+    if (!inspector || !p) return;
+    if (p.usage) {
+      const compLabel =
+        p.usage.comp === "ultra" ? "📡 초음파 HC-SR04" :
+        p.usage.comp === "led" ? "💡 파란 LED + 저항" : "🖥️ OLED (I2C)";
+      inspector.innerHTML = `
+        <div class="pin-inspector-main">
+          <span class="pin-num-pill">물리 Pin ${p.pin}</span>
+          <span class="bcm-pill bcm-gpio">${p.name}</span>
+          <span class="comp-badge comp-${p.usage.comp}">${compLabel} · ${p.usage.tag}</span>
+          <span class="dir-badge"><span class="wire-dot" style="background:${p.usage.wire};"></span>${p.usage.wireName} (${p.usage.dir})</span>
+        </div>
+        <div class="pin-inspector-sub">${p.usage.desc}</div>
+      `;
+    } else {
+      inspector.innerHTML = `
+        <div class="pin-inspector-main">
+          <span class="pin-num-pill">물리 Pin ${p.pin}</span>
+          <span class="bcm-pill bcm-gnd">${p.name}</span>
+          <span class="dir-badge">Project 01 미사용 핀 (향후 확장 여유 핀)</span>
+        </div>
+        <div class="pin-inspector-sub">이번 실습에서는 연결하지 않는 핀입니다. 추후 Project 02~04(서보모터·팬모터·NFC)에서 활용할 수 있습니다.</div>
+      `;
+    }
+  }
+
+  function applyPinFilter(filter) {
+    activeFilter = filter;
+    pinNodes.forEach((node) => {
+      const comp = node.dataset.comp;
+      let match = true;
+      if (filter === "used") match = comp !== "none";
+      else if (filter !== "all") match = comp === filter;
+      node.classList.toggle("dimmed", !match);
+    });
+  }
+
+  pinNodes.forEach((node) => {
+    node.addEventListener("click", () => selectPin(Number(node.dataset.pin)));
+  });
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      filterBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      applyPinFilter(btn.dataset.pinFilter);
+    });
+  });
+
+  applyPinFilter(activeFilter);
+  selectPin(selectedPin);
+}
+

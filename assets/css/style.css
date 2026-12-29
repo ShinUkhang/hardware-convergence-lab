@@ -2074,3 +2074,282 @@ code:not([class*="language-"]) {
   .lightbox-prev { left: 10px; }
   .lightbox-next { right: 10px; }
 }
+
+/* ==========================================================================
+   Interactive Raspberry Pi 4 40-Pin GPIO Pinout Diagram
+   ========================================================================== */
+.pinout-panel {
+  margin: 26px 0 30px;
+  padding: 22px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+}
+
+.pinout-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.pinout-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.pinout-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+
+.pinout-filter-btn {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.pinout-filter-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.pinout-filter-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.pinout-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.legend-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legend-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* Inspector Box */
+.pin-inspector {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--primary-border);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 54px;
+}
+
+.pin-inspector-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.pin-inspector-sub {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* 40-pin Header Visual Board */
+.pinout-scroll {
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+
+.pinout-board {
+  min-width: 640px;
+  background: var(--bg-surface);
+  border: 2px solid #16a34a;
+  border-radius: 16px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow-xs);
+}
+
+.board-orient-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #15803d;
+  background: rgba(22, 163, 74, 0.1);
+  border-radius: 8px;
+  padding: 6px 12px;
+}
+
+[data-theme="dark"] .board-orient-bar {
+  color: #86efac;
+  background: rgba(22, 163, 74, 0.18);
+}
+
+.board-orient-bar.top { margin-bottom: 10px; }
+.board-orient-bar.bottom { margin-top: 10px; }
+
+.pinout-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pinout-row {
+  display: grid;
+  grid-template-columns: 1fr 116px 1fr;
+  align-items: center;
+  gap: 6px;
+}
+
+.pin-side {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  background: transparent;
+  font-family: inherit;
+  color: var(--text-primary);
+}
+
+.pin-side.left {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.pin-side.right {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.pin-side:hover {
+  background: var(--bg-subtle);
+  border-color: var(--border-strong);
+}
+
+.pin-side.selected {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+}
+
+.pin-side.dimmed {
+  opacity: 0.28;
+}
+
+.pin-side.used {
+  background: var(--bg-subtle);
+  border-color: var(--border-strong);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+}
+
+.pin-side.used.comp-ultra { border-color: var(--badge-ultra-border); background: var(--badge-ultra-bg); }
+.pin-side.used.comp-led { border-color: var(--badge-led-border); background: var(--badge-led-bg); }
+.pin-side.used.comp-oled { border-color: var(--badge-oled-border); background: var(--badge-oled-bg); }
+
+.pin-name {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pin-usage-tag {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+}
+
+/* Center dark plastic 2x20 header housing */
+.header-center-pair {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #1e293b;
+  border-radius: 7px;
+  padding: 4px 10px;
+  gap: 10px;
+}
+
+.pin-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+.pin-circle:hover {
+  transform: scale(1.12);
+}
+
+.pin-circle.dimmed {
+  opacity: 0.26;
+}
+
+.pin-circle.used {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2.5px rgba(59, 130, 246, 0.75);
+}
+
+.pin-circle.selected {
+  transform: scale(1.16);
+  box-shadow: 0 0 0 3px #facc15;
+}
+
+/* Official-style Pin Type Colors */
+.ptype-5v { background: #dc2626; }
+.ptype-3v3 { background: #ea580c; }
+.ptype-gnd { background: #334155; }
+.ptype-i2c { background: #0284c7; }
+.ptype-gpio { background: #16a34a; }
+.ptype-uart { background: #d97706; }
+.ptype-spi { background: #7c3aed; }
+.ptype-id { background: #64748b; }
+

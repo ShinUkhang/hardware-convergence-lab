@@ -477,6 +477,59 @@
           </article>
         </div>
 
+        <!-- Interactive Raspberry Pi 4 40-Pin GPIO Pinout Diagram -->
+        <div id="pinout-diagram" class="pinout-panel">
+          <div class="pinout-header">
+            <div>
+              <h3>🗺️ 라즈베리 파이 4 40핀 GPIO 핀아웃(Pinout) 배치도</h3>
+              <p style="margin:4px 0 0; font-size:13.5px; color:var(--text-secondary);">
+                라즈베리 파이의 <strong>SD 카드 쪽을 위</strong>, <strong>USB·랜포트 쪽을 아래</strong>로 두었을 때의 실제 40핀 배치입니다.
+                아무 핀이나 클릭하면 물리 핀 번호, BCM 번호, 연결 부품과 점퍼선 색상을 바로 확인할 수 있어요!
+              </p>
+            </div>
+          </div>
+
+          <!-- Filter Buttons -->
+          <div class="pinout-filters" role="group" aria-label="핀아웃 필터">
+            <button class="pinout-filter-btn active" type="button" data-pin-filter="used">✨ Project 01 사용 핀 (10)</button>
+            <button class="pinout-filter-btn" type="button" data-pin-filter="ultra">📡 초음파만 (4)</button>
+            <button class="pinout-filter-btn" type="button" data-pin-filter="led">💡 LED만 (2)</button>
+            <button class="pinout-filter-btn" type="button" data-pin-filter="oled">🖥️ OLED만 (4)</button>
+            <button class="pinout-filter-btn" type="button" data-pin-filter="all">🔎 전체 40핀 보기</button>
+          </div>
+
+          <!-- Color Legend -->
+          <div class="pinout-legend" aria-label="핀 색상 범례">
+            <span class="legend-chip"><span class="legend-dot ptype-5v"></span>5V 전원</span>
+            <span class="legend-chip"><span class="legend-dot ptype-3v3"></span>3.3V 전원</span>
+            <span class="legend-chip"><span class="legend-dot ptype-gnd"></span>GND (접지)</span>
+            <span class="legend-chip"><span class="legend-dot ptype-i2c"></span>I2C (SDA/SCL)</span>
+            <span class="legend-chip"><span class="legend-dot ptype-gpio"></span>일반 GPIO</span>
+            <span class="legend-chip"><span class="legend-dot ptype-uart"></span>UART</span>
+            <span class="legend-chip"><span class="legend-dot ptype-spi"></span>SPI</span>
+          </div>
+
+          <!-- Selected Pin Detail Inspector -->
+          <div id="pin-inspector" class="pin-inspector" aria-live="polite"></div>
+
+          <!-- 2x20 Visual Header Board -->
+          <div class="pinout-scroll">
+            <div class="pinout-board">
+              <div class="board-orient-bar top">
+                <span>▲ 왼쪽 열: 홀수 핀 (1, 3, 5 … 39 · 보드 안쪽)</span>
+                <span>🧭 위쪽: microSD / USB-C 전원 방향</span>
+                <span>오른쪽 열: 짝수 핀 (2, 4, 6 … 40 · 보드 바깥쪽) ▲</span>
+              </div>
+              <div id="rpi-pinout-grid" class="pinout-grid"></div>
+              <div class="board-orient-bar bottom">
+                <span>▼ Pin 39 (GND)</span>
+                <span>🔌 아래쪽: USB 4포트 &amp; 이더넷(랜) 포트 방향</span>
+                <span>Pin 40 (GPIO 21) ▼</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- Pinout Table -->
         <h3 style="margin: 8px 0 6px; font-size: 18px; font-weight: 800;">📌 라즈베리 파이 4 전체 핀 연결표 (물리 핀 vs BCM GPIO)</h3>
         <p style="margin: 0 0 12px; font-size: 14px; color: var(--text-secondary);">
