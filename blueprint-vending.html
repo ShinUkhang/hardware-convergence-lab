@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📐 포맥스 5T 스마트 자판기 1:1 절단 도안 (A4 인쇄용) | HW Convergence Lab</title>
+  <meta name="description" content="A4 100% 실제 크기 인쇄 후 포맥스 5T에 붙여 칼로 자르는 스마트 자판기 정밀 전개도 — HC-SR04, SG90 서보모터, OLED, 파란 LED, 라즈베리 파이 4, NFC/터치 타공 치수 포함." />
+
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --border: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Pretendard Variable", "Pretendard", -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    /* Screen-only control bar */
+    .print-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .toolbar-title {
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .toolbar-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-primary:hover { background: #1d4ed8; color: #ffffff; }
+
+    /* Print instruction banner (screen only) */
+    .guide-banner {
+      max-width: 297mm;
+      margin: 18px auto 8px;
+      padding: 16px 20px;
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      border-radius: 14px;
+      font-size: 13.8px;
+      line-height: 1.6;
+    }
+
+    .guide-banner strong { color: #1d4ed8; }
+
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 8px;
+      font-size: 12.8px;
+      font-weight: 700;
+    }
+
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .line-swatch { width: 24px; height: 0; display: inline-block; }
+
+    /* True 1:1 A4 Landscape Sheet Container */
+    .sheets-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      padding: 12px 16px 60px;
+    }
+
+    .a4-sheet {
+      width: 297mm;
+      height: 210mm;
+      background: #ffffff;
+      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.12);
+      border: 1px solid #cbd5e1;
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .a4-sheet:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    .a4-sheet svg {
+      width: 297mm;
+      height: 210mm;
+      display: block;
+    }
+
+    /* Responsive scale on narrow screens (does NOT affect @media print!) */
+    @media screen and (max-width: 1180px) {
+      .sheets-wrap { overflow-x: auto; align-items: flex-start; }
+    }
+
+    /* EXACT 1:1 A4 LANDSCAPE PRINT RULES */
+    @page {
+      size: A4 landscape;
+      margin: 0;
+    }
+
+    @media print {
+      body { background: #ffffff; }
+      .print-toolbar, .guide-banner { display: none !important; }
+      .sheets-wrap { padding: 0; gap: 0; display: block; }
+      .a4-sheet {
+        width: 297mm;
+        height: 210mm;
+        margin: 0;
+        border: none;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Screen-only Control Bar -->
+  <div class="print-toolbar">
+    <div class="toolbar-left">
+      <a class="btn" href="project-02.html">← Project 02로 돌아가기</a>
+      <div>
+        <div class="toolbar-title">📐 포맥스 5T 스마트 자판기 1:1 실寸 절단 도안 (A4 가로 3장)</div>
+        <div class="toolbar-sub">인쇄 시 반드시 <strong>[배율: 100% / 실제 크기] · [여백: 없음]</strong>으로 설정하세요!</div>
+      </div>
+    </div>
+    <div class="toolbar-actions">
+      <button class="btn btn-primary" type="button" onclick="window.print()">🖨️ A4 1:1 인쇄 / PDF 저장</button>
+    </div>
+  </div>
+
+  <!-- Screen-only Teacher & Student Instructions -->
+  <div class="guide-banner">
+    <div><strong>✂️ 포맥스 5T 정교 절단 3단계 방법:</strong>
+      ① 아래 A4 3장을 <strong>배율 100%(실제 크기)</strong>로 인쇄한 뒤, 1번 장 하단의 <strong>100mm 검수 자</strong>가 실제 자로 정확히 10cm인지 확인합니다.
+      ② 도안 종이 뒷면에 딱풀(또는 스프레이 풀/마스킹테이프)을 발라 <strong>포맥스 5T 판 위에 평평하게 붙입니다.</strong>
+      ③ 스틸 자를 대고 커터칼로 3~4번 가볍게 나눠 그어 <strong>검은 실선(외곽)</strong>과 <strong>빨간 실선(부품 타공)</strong>을 잘라낸 뒤, 종이를 떼어내고 부품을 끼우면 완성!
+    </div>
+    <div class="legend-bar">
+      <span class="legend-item"><span class="line-swatch" style="border-top:2.5px solid #0f172a;"></span>검은 실선 = 외곽 절단선 (칼)</span>
+      <span class="legend-item"><span class="line-swatch" style="border-top:2.5px solid #dc2626;"></span>빨간 실선 = 내부 부품 타공선 (구멍 뚫기)</span>
+      <span class="legend-item"><span class="line-swatch" style="border-top:2px dashed #2563eb;"></span>파란 점선 = 부품 부착·벽면 접착 가이드선</span>
+      <span class="legend-item"><span style="color:#dc2626;font-weight:900;">⊕</span> 빨간 십자 = 송곳/M2·M2.5 나사 구멍 중심</span>
+    </div>
+  </div>
+
+  <!-- ==================== 3 TRUE 1:1 A4 LANDSCAPE SHEETS (297mm × 210mm) ==================== -->
+  <div class="sheets-wrap">
+
+    <!-- ====================================================================
+         SHEET 1 / 3: A. 바닥판 (250×165mm) — Pi 4 & Breadboard & Wall Guides
+         ==================================================================== -->
+    <section class="a4-sheet" aria-label="도면 1/3 바닥판">
+      <svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 297 210">
+        <defs>
+          <pattern id="grid5" width="10" height="10" patternUnits="userSpaceOnUse">
+            <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#e2e8f0" stroke-width="0.25"/>
+          </pattern>
+        </defs>
+        <rect x="0" y="0" width="297" height="210" fill="url(#grid5)" />
+
+        <!-- Page Header -->
+        <text x="12" y="13" font-size="5.2" font-weight="800" fill="#0f172a">HW Convergence Lab · Project 02 스마트 자판기 포맥스 5T 절단 도안 [1 / 3장]</text>
+        <text x="285" y="13" text-anchor="end" font-size="3.6" font-weight="700" fill="#dc2626">※ 인쇄 설정: A4 가로 · 배율 100%(실제 크기) · 여백 없음</text>
+        <line x1="12" y1="16" x2="285" y2="16" stroke="#94a3b8" stroke-width="0.4" />
+
+        <!-- PART A: Base Plate (250mm × 165mm) positioned at (23.5, 22) -->
+        <g transform="translate(23.5, 22)">
+          <!-- Outer Cut Line (Black Solid) -->
+          <rect x="0" y="0" width="250" height="165" fill="#ffffff" fill-opacity="0.72" stroke="#0f172a" stroke-width="0.8" />
+          <text x="6" y="8" font-size="4.6" font-weight="800" fill="#0f172a">[A] 바닥판 (Base Plate) — 250 × 165 mm (포맥스 5T · 1장)</text>
+
+          <!-- Dimension Arrows -->
+          <text x="125" y="-2" text-anchor="middle" font-size="3.5" font-weight="700" fill="#334155">◀────────────── 250 mm ──────────────▶</text>
+          <text x="-3" y="82.5" text-anchor="middle" font-size="3.5" font-weight="700" fill="#334155" transform="rotate(-90 -3 82.5)">◀──────── 165 mm ────────▶</text>
+
+          <!-- Glue Strip: Back Wall B (205 × 5mm) at top edge y=12..17 -->
+          <rect x="0" y="12" width="205" height="5" fill="#dbeafe" stroke="#2563eb" stroke-width="0.4" stroke-dasharray="2 1.2" />
+          <text x="102.5" y="15.8" text-anchor="middle" font-size="3.1" font-weight="700" fill="#1d4ed8">▲ [B] 뒤쪽 측벽 접착선 (205 × 5 mm · 포맥스 5T)</text>
+
+          <!-- Glue Strip: Left End Wall C (5 × 65mm) at x=0..5, y=17..82 -->
+          <rect x="0" y="17" width="5" height="65" fill="#dbeafe" stroke="#2563eb" stroke-width="0.4" stroke-dasharray="2 1.2" />
+          <text x="10" y="50" font-size="3.0" font-weight="700" fill="#1d4ed8">◀ [C] 초음파 끝판 (5×65)</text>
+
+          <!-- Vending Chute Zone (200 × 65 mm) y=17..82 -->
+          <rect x="5" y="17" width="200" height="65" fill="none" stroke="#94a3b8" stroke-width="0.35" stroke-dasharray="3 2" />
+          <text x="105" y="45" text-anchor="middle" font-size="4.2" font-weight="800" fill="#475569">🥤 음료 통로 (폭 65 × 길이 200 mm)</text>
+          <text x="105" y="52" text-anchor="middle" font-size="3.0" fill="#64748b">[D] 경사로(198×65mm) 설치 구간</text>
+
+          <!-- Dispense Landing Tray Zone (45 × 65 mm) at x=205..250, y=17..82 -->
+          <rect x="205" y="17" width="45" height="65" fill="#ecfdf5" stroke="#10b981" stroke-width="0.45" stroke-dasharray="2 1.5" />
+          <text x="227.5" y="47" text-anchor="middle" font-size="3.2" font-weight="800" fill="#047857">배출 받침대</text>
+          <text x="227.5" y="53" text-anchor="middle" font-size="2.7" fill="#047857">(45×65mm)</text>
+
+          <!-- Glue Strip: Front Clear Acrylic/PETG Window Track (205 × 3mm) at y=82..85 -->
+          <rect x="0" y="82" width="205" height="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="0.4" stroke-dasharray="2 1" />
+          <text x="102.5" y="84.5" text-anchor="middle" font-size="2.6" font-weight="700" fill="#0369a1">▲ [F] 앞면 투명 PETG/아크릴 창 부착선 (205 × 3mm)</text>
+
+          <!-- Bottom Half (y=96..160): Electronics Mount Area -->
+          <!-- 1) Raspberry Pi 4B Exact Footprint (85 × 56 mm) with 4× M2.5 holes (58 × 49 mm!) at x=12, y=100 -->
+          <g transform="translate(12, 100)">
+            <rect x="0" y="0" width="85" height="56" rx="2.5" fill="#f0fdf4" stroke="#16a34a" stroke-width="0.5" stroke-dasharray="2.5 1.5" />
+            <text x="42.5" y="25" text-anchor="middle" font-size="3.8" font-weight="800" fill="#15803d">라즈베리 파이 4B 고정 위치</text>
+            <text x="42.5" y="31" text-anchor="middle" font-size="2.9" fill="#166534">85 × 56 mm (M2.5 스탠드오프 4개: 58 × 49 mm)</text>
+            <!-- Exact Raspberry Pi 4B Mounting Holes: (3.5, 3.5), (61.5, 3.5), (3.5, 52.5), (61.5, 52.5) -->
+            <g stroke="#dc2626" stroke-width="0.45" fill="none">
+              <circle cx="3.5" cy="3.5" r="1.4"/><line x1="1.5" y1="3.5" x2="5.5" y2="3.5"/><line x1="3.5" y1="1.5" x2="3.5" y2="5.5"/>
+              <circle cx="61.5" cy="3.5" r="1.4"/><line x1="59.5" y1="3.5" x2="63.5" y2="3.5"/><line x1="61.5" y1="1.5" x2="61.5" y2="5.5"/>
+              <circle cx="3.5" cy="52.5" r="1.4"/><line x1="1.5" y1="52.5" x2="5.5" y2="52.5"/><line x1="3.5" y1="50.5" x2="3.5" y2="54.5"/>
+              <circle cx="61.5" cy="52.5" r="1.4"/><line x1="59.5" y1="52.5" x2="63.5" y2="52.5"/><line x1="61.5" y1="50.5" x2="61.5" y2="54.5"/>
+            </g>
+            <text x="42.5" y="45" text-anchor="middle" font-size="2.7" fill="#dc2626">⊕ M2.5 구멍 (Ø2.8mm) — 송곳 천공</text>
+          </g>
+
+          <!-- 2) Breadboard Mount Area (135 × 55 mm) at x=106, y=100 -->
+          <g transform="translate(106, 100)">
+            <rect x="0" y="0" width="135" height="56" rx="2" fill="#eff6ff" stroke="#2563eb" stroke-width="0.5" stroke-dasharray="2.5 1.5" />
+            <text x="67.5" y="25" text-anchor="middle" font-size="3.8" font-weight="800" fill="#1d4ed8">브레드보드 부착 영역</text>
+            <text x="67.5" y="31.5" text-anchor="middle" font-size="2.9" fill="#334155">3M 양면 폼테이프로 고정 (하프/풀 브레드보드 호환)</text>
+            <text x="67.5" y="38" text-anchor="middle" font-size="2.8" fill="#64748b">앞쪽 가장자리에 [E] 전면 제어 패널을 세워 붙이세요</text>
+          </g>
+        </g>
+
+        <!-- 100mm True-Scale Calibration Ruler at Bottom -->
+        <g transform="translate(23.5, 193)">
+          <rect x="0" y="0" width="100" height="8" fill="#ffffff" stroke="#0f172a" stroke-width="0.5" />
+          <g stroke="#0f172a" stroke-width="0.35">
+            <line x1="10" y1="0" x2="10" y2="4"/><line x1="20" y1="0" x2="20" y2="4"/><line x1="30" y1="0" x2="30" y2="4"/>
+            <line x1="40" y1="0" x2="40" y2="4"/><line x1="50" y1="0" x2="50" y2="6"/><line x1="60" y1="0" x2="60" y2="4"/>
+            <line x1="70" y1="0" x2="70" y2="4"/><line x1="80" y1="0" x2="80" y2="4"/><line x1="90" y1="0" x2="90" y2="4"/>
+          </g>
+          <text x="2" y="7" font-size="2.6" font-weight="700">0</text>
+          <text x="48" y="7.2" font-size="2.6" font-weight="700">50</text>
+          <text x="93" y="7" font-size="2.6" font-weight="700">100mm</text>
+          <text x="105" y="5.5" font-size="3.4" font-weight="800" fill="#dc2626">◀ 인쇄 검수 자: 실제 자로 재서 정확히 10.0 cm(100mm)이면 1:1 인쇄 성공!</text>
+        </g>
+      </svg>
+    </section>
+
+    <!-- ====================================================================
+         SHEET 2 / 3: B. 뒤쪽 측벽 (SG90 타공) + C. 초음파 끝판 + D. 경사로
+         ==================================================================== -->
+    <section class="a4-sheet" aria-label="도면 2/3 측벽·초음파판·경사로">
+      <svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 297 210">
+        <rect x="0" y="0" width="297" height="210" fill="url(#grid5)" />
+
+        <text x="12" y="13" font-size="5.2" font-weight="800" fill="#0f172a">HW Convergence Lab · Project 02 스마트 자판기 포맥스 5T 절단 도안 [2 / 3장]</text>
+        <text x="285" y="13" text-anchor="end" font-size="3.6" font-weight="700" fill="#dc2626">B: 뒤쪽 측벽(SG90 타공) · C: 초음파 끝판(HC-SR04 타공) · D: 경사로 바닥</text>
+        <line x1="12" y1="16" x2="285" y2="16" stroke="#94a3b8" stroke-width="0.4" />
+
+        <!-- PART B: Back Wall (205mm × 110mm) with SG90 Cutout at (12, 22) -->
+        <g transform="translate(12, 22)">
+          <rect x="0" y="0" width="205" height="110" fill="#ffffff" fill-opacity="0.75" stroke="#0f172a" stroke-width="0.8" />
+          <text x="5" y="8" font-size="4.3" font-weight="800" fill="#0f172a">[B] 뒤쪽 측벽 (Back Wall) — 205 × 110 mm (포맥스 5T · 1장)</text>
+
+          <!-- Sloped Chute Attachment Guide Line (5 degree gentle slope from left y=78 down to right y=96) -->
+          <line x1="5" y1="78" x2="195" y2="96" stroke="#2563eb" stroke-width="0.6" stroke-dasharray="3 1.5" />
+          <text x="95" y="83" text-anchor="middle" font-size="3.1" font-weight="700" fill="#1d4ed8">▲ [D] 경사로 바닥판 부착선 (왼쪽 높이 32mm → 오른쪽 높이 14mm · 자연 경사)</text>
+
+          <!-- SG90 Micro Servo Exact Cutout (23.0 × 12.5 mm) + 2× M2 Screw Holes (28mm spacing) near dispense gate! -->
+          <g transform="translate(166, 56)">
+            <!-- Servo Body Cutout (Red Solid) -->
+            <rect x="0" y="0" width="12.5" height="23" fill="#fef2f2" stroke="#dc2626" stroke-width="0.7" />
+            <!-- Mounting Screw Holes (center x=6.25, y=-2.5 and y=25.5 -> 28mm center-to-center!) -->
+            <g stroke="#dc2626" stroke-width="0.45" fill="none">
+              <circle cx="6.25" cy="-2.5" r="1.1"/><line x1="4.5" y1="-2.5" x2="8" y2="-2.5"/><line x1="6.25" y1="-4.2" x2="6.25" y2="-0.8"/>
+              <circle cx="6.25" cy="25.5" r="1.1"/><line x1="4.5" y1="25.5" x2="8" y2="25.5"/><line x1="6.25" y1="23.8" x2="6.25" y2="27.2"/>
+            </g>
+            <text x="-4" y="9" text-anchor="end" font-size="3.2" font-weight="800" fill="#dc2626">SG90 서보 타공</text>
+            <text x="-4" y="14" text-anchor="end" font-size="2.8" fill="#dc2626">12.5 × 23.0 mm</text>
+            <text x="-4" y="19" text-anchor="end" font-size="2.6" fill="#64748b">나사 간격 28mm</text>
+          </g>
+
+          <!-- Wire Pass-through Notch (15 × 12 mm) at bottom-left -->
+          <rect x="20" y="98" width="16" height="12" fill="#fef2f2" stroke="#dc2626" stroke-width="0.6" />
+          <text x="28" y="95" text-anchor="middle" font-size="2.7" font-weight="700" fill="#dc2626">점퍼선 통과 홈</text>
+        </g>
+
+        <!-- PART C: Left End Wall with EXACT HC-SR04 Ultrasonic Cutout (65 × 110 mm) at (224, 22) -->
+        <g transform="translate(224, 22)">
+          <rect x="0" y="0" width="65" height="110" fill="#ffffff" fill-opacity="0.75" stroke="#0f172a" stroke-width="0.8" />
+          <text x="32.5" y="8" text-anchor="middle" font-size="3.8" font-weight="800" fill="#0f172a">[C] 초음파 끝판</text>
+          <text x="32.5" y="13" text-anchor="middle" font-size="3.0" fill="#475569">65 × 110 mm (포맥스 5T)</text>
+
+          <!-- HC-SR04 PCB Outline Guide (45 × 20 mm) centered at x=32.5, y=48 -->
+          <rect x="10" y="38" width="45" height="20" fill="#eff6ff" stroke="#2563eb" stroke-width="0.45" stroke-dasharray="2 1.2" />
+          <!-- Two Exact Transducer Cutouts: Ø16.5mm (r=8.25), center spacing 26.0mm -> cx=19.5 and cx=45.5, cy=48 -->
+          <g stroke="#dc2626" stroke-width="0.7" fill="#fef2f2">
+            <circle cx="19.5" cy="48" r="8.25" />
+            <circle cx="45.5" cy="48" r="8.25" />
+          </g>
+          <!-- Crosshairs -->
+          <g stroke="#dc2626" stroke-width="0.35">
+            <line x1="16" y1="48" x2="23" y2="48"/><line x1="19.5" y1="44.5" x2="19.5" y2="51.5"/>
+            <line x1="42" y1="48" x2="49" y2="48"/><line x1="45.5" y1="44.5" x2="45.5" y2="51.5"/>
+          </g>
+          <!-- 4-pin header cutout slot below (12 × 5 mm) -->
+          <rect x="26.5" y="59" width="12" height="5" fill="#fef2f2" stroke="#dc2626" stroke-width="0.6" />
+
+          <text x="32.5" y="34" text-anchor="middle" font-size="3.1" font-weight="800" fill="#dc2626">HC-SR04 타공 (Ø16.5mm × 2)</text>
+          <text x="32.5" y="70" text-anchor="middle" font-size="2.8" fill="#dc2626">중심 간격 26.0 mm</text>
+          <text x="32.5" y="75" text-anchor="middle" font-size="2.7" fill="#64748b">하단 4핀 통과 홈(12×5mm)</text>
+        </g>
+
+        <!-- PART D: Sloped Chute Floor (198 × 65 mm) at (12, 137) -->
+        <g transform="translate(12, 137)">
+          <rect x="0" y="0" width="198" height="65" fill="#ffffff" fill-opacity="0.75" stroke="#0f172a" stroke-width="0.8" />
+          <text x="6" y="10" font-size="4.2" font-weight="800" fill="#0f172a">[D] 음료 경사로 바닥판 — 198 × 65 mm (포맥스 5T · 1장)</text>
+          <text x="6" y="17" font-size="3.0" fill="#475569">※ 뒤쪽 측벽[B]의 파란 점선(경사선)에 맞춰 글루건으로 고정 ([C] 폭 65mm와 정확히 일치!)</text>
+          <text x="99" y="39" text-anchor="middle" font-size="3.8" font-weight="700" fill="#0284c7">◀ 뒤쪽 (초음파 쪽, 높음) ───── 음료 굴러 내려가는 방향 ─────▶ 앞쪽 (서보 게이트)</text>
+          <!-- Optional PCF8591 Drop Sensor Window near right end -->
+          <rect x="174" y="22" width="16" height="20" fill="#eff6ff" stroke="#2563eb" stroke-width="0.45" stroke-dasharray="2 1" />
+          <text x="182" y="49" text-anchor="middle" font-size="2.4" font-weight="700" fill="#1d4ed8">선택: CdS 감지</text>
+        </g>
+
+        <!-- PART G: Servo Dispenser Gate Flap (36 × 65 mm) at (224, 137) -->
+        <g transform="translate(224, 137)">
+          <rect x="0" y="0" width="36" height="65" rx="3" fill="#ffffff" fill-opacity="0.75" stroke="#0f172a" stroke-width="0.8" />
+          <text x="18" y="11" text-anchor="middle" font-size="3.4" font-weight="800" fill="#0f172a">[G] 서보 게이트</text>
+          <text x="18" y="16" text-anchor="middle" font-size="2.7" fill="#475569">36 × 65 mm</text>
+          <!-- SG90 White Horn Attachment Guide -->
+          <rect x="13" y="25" width="10" height="26" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="0.5" stroke-dasharray="2 1" />
+          <circle cx="18" cy="46" r="1.5" fill="none" stroke="#dc2626" stroke-width="0.5" />
+          <text x="18" y="59" text-anchor="middle" font-size="2.5" font-weight="700" fill="#1d4ed8">SG90 혼 부착</text>
+        </g>
+      </svg>
+    </section>
+
+    <!-- ====================================================================
+         SHEET 3 / 3: E. 전면 제어 패널 (OLED + LED + NFC/터치) + F. 투명 아크릴 창
+         ==================================================================== -->
+    <section class="a4-sheet" aria-label="도면 3/3 전면 패널·투명 창">
+      <svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 297 210">
+        <rect x="0" y="0" width="297" height="210" fill="url(#grid5)" />
+
+        <text x="12" y="13" font-size="5.2" font-weight="800" fill="#0f172a">HW Convergence Lab · Project 02 스마트 자판기 포맥스 5T 절단 도안 [3 / 3장]</text>
+        <text x="285" y="13" text-anchor="end" font-size="3.6" font-weight="700" fill="#dc2626">E: 전면 제어 패널(OLED·LED·NFC/터치) · F: 투명 PETG/아크릴 앞창 도안</text>
+        <line x1="12" y1="16" x2="285" y2="16" stroke="#94a3b8" stroke-width="0.4" />
+
+        <!-- PART E: Front Control Panel (155 × 110 mm) at (12, 22) -->
+        <g transform="translate(12, 22)">
+          <rect x="0" y="0" width="155" height="110" fill="#ffffff" fill-opacity="0.78" stroke="#0f172a" stroke-width="0.8" />
+          <text x="5" y="8" font-size="4.3" font-weight="800" fill="#0f172a">[E] 전면 제어 패널 (Control Panel) — 155 × 110 mm (포맥스 5T · 1장)</text>
+
+          <!-- 1) 0.96" I2C OLED Cutout (Screen 25×14mm + PCB 27.5×28mm + 4× M2 holes) at x=16, y=22 -->
+          <g transform="translate(16, 22)">
+            <rect x="0" y="0" width="27.5" height="28" fill="#eff6ff" stroke="#2563eb" stroke-width="0.45" stroke-dasharray="2 1" />
+            <!-- Screen Window Cutout (Red Solid) -->
+            <rect x="1.25" y="7" width="25" height="14" fill="#fef2f2" stroke="#dc2626" stroke-width="0.7" />
+            <!-- 4 corner M2 holes -->
+            <g stroke="#dc2626" stroke-width="0.4" fill="none">
+              <circle cx="2.5" cy="2.5" r="1.1"/><circle cx="25" cy="2.5" r="1.1"/>
+              <circle cx="2.5" cy="25.5" r="1.1"/><circle cx="25" cy="25.5" r="1.1"/>
+            </g>
+            <text x="13.75" y="15.2" text-anchor="middle" font-size="2.7" font-weight="800" fill="#dc2626">OLED 창 (25×14)</text>
+            <text x="13.75" y="33" text-anchor="middle" font-size="2.7" fill="#1d4ed8">0.96" I2C OLED</text>
+          </g>
+
+          <!-- 2) 5mm Blue Warning LED Hole (Ø5.2mm) at x=29.75, y=74 -->
+          <g transform="translate(29.75, 74)">
+            <circle cx="0" cy="0" r="2.6" fill="#fef2f2" stroke="#dc2626" stroke-width="0.7" />
+            <line x1="-4" y1="0" x2="4" y2="0" stroke="#dc2626" stroke-width="0.35" />
+            <line x1="0" y1="-4" x2="0" y2="4" stroke="#dc2626" stroke-width="0.35" />
+            <text x="0" y="8" text-anchor="middle" font-size="3.0" font-weight="800" fill="#dc2626">파란 LED (Ø5.2mm)</text>
+            <text x="0" y="12.5" text-anchor="middle" font-size="2.6" fill="#64748b">품절 임박 경고등</text>
+          </g>
+
+          <!-- 3) PN532 NFC Reader OR TTP229 16-Key Touch Pad Mount Zone (80 × 50 mm) at x=62, y=22 -->
+          <g transform="translate(62, 22)">
+            <rect x="0" y="0" width="80" height="50" rx="2" fill="#f0f9ff" stroke="#2563eb" stroke-width="0.55" stroke-dasharray="2.5 1.5" />
+            <!-- Inner TTP229 Footprint (65 × 49 mm) -->
+            <rect x="7.5" y="0.5" width="65" height="49" fill="none" stroke="#0284c7" stroke-width="0.35" stroke-dasharray="1.5 1.5" />
+            <text x="40" y="21" text-anchor="middle" font-size="3.6" font-weight="800" fill="#0369a1">PN532 NFC 리더기 (80×50mm)</text>
+            <text x="40" y="27.5" text-anchor="middle" font-size="3.1" font-weight="700" fill="#0284c7">또는 TTP229 16키 터치패드 부착</text>
+            <text x="40" y="34" text-anchor="middle" font-size="2.7" fill="#64748b">(3M 양면 폼테이프 또는 M3 나사 고정)</text>
+            <!-- Wire Pass-through Slot (18 × 8 mm) -->
+            <rect x="31" y="55" width="18" height="8" fill="#fef2f2" stroke="#dc2626" stroke-width="0.65" />
+            <text x="40" y="68" text-anchor="middle" font-size="2.7" font-weight="700" fill="#dc2626">▲ NFC/터치 점퍼선 통과 구멍 (18×8mm)</text>
+          </g>
+
+          <!-- Purchase Push Button Hole (Optional Ø12mm) at x=122, y=88 -->
+          <g transform="translate(122, 88)">
+            <circle cx="0" cy="0" r="6" fill="#fef2f2" stroke="#dc2626" stroke-width="0.65" />
+            <text x="0" y="11" text-anchor="middle" font-size="2.7" font-weight="700" fill="#dc2626">선택: 구매 버튼 (Ø12mm)</text>
+          </g>
+        </g>
+
+        <!-- Stand-off Support Triangles (2 pcs: 48 × 48 mm right triangles to hold Panel E upright!) at (178, 22) -->
+        <g transform="translate(178, 22)">
+          <polygon points="0,48 48,48 0,0" fill="#ffffff" fill-opacity="0.78" stroke="#0f172a" stroke-width="0.8" />
+          <text x="15" y="38" font-size="3.1" font-weight="800" fill="#0f172a">[E-1] 받침 삼각대</text>
+          <text x="15" y="43" font-size="2.6" fill="#64748b">48 × 48 mm</text>
+        </g>
+        <g transform="translate(234, 22)">
+          <polygon points="0,48 48,48 0,0" fill="#ffffff" fill-opacity="0.78" stroke="#0f172a" stroke-width="0.8" />
+          <text x="15" y="38" font-size="3.1" font-weight="800" fill="#0f172a">[E-2] 받침 삼각대</text>
+          <text x="15" y="43" font-size="2.6" fill="#64748b">48 × 48 mm</text>
+        </g>
+
+        <!-- Assembly Mini Checklist Box at (178, 78) -->
+        <g transform="translate(178, 78)">
+          <rect x="0" y="0" width="107" height="54" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="0.5" />
+          <text x="5" y="8" font-size="3.6" font-weight="800" fill="#0f172a">📋 조립 순서 체크리스트</text>
+          <text x="5" y="15.5" font-size="2.9" fill="#334155">1. [A] 바닥판에 라즈베리 파이(M2.5)·브레드보드 고정</text>
+          <text x="5" y="22.5" font-size="2.9" fill="#334155">2. [B] 뒤쪽 측벽에 SG90 서보모터 끼우고 [G] 게이트 부착</text>
+          <text x="5" y="29.5" font-size="2.9" fill="#334155">3. [C] 왼쪽 끝판에 HC-SR04 초음파 센서 두 눈 끼우기</text>
+          <text x="5" y="36.5" font-size="2.9" fill="#334155">4. [A] 바닥판 점선 위에 [B]·[C]·[D] 경사로 글루건 고정</text>
+          <text x="5" y="43.5" font-size="2.9" fill="#334155">5. [E] 전면 패널(OLED·LED·NFC)을 삼각대로 세워 고정</text>
+          <text x="5" y="50.5" font-size="2.9" fill="#334155">6. [F] 앞면 투명 PETG/아크릴 창을 붙여 내부 관찰 완성!</text>
+        </g>
+
+        <!-- PART F: Clear PETG / Acrylic Front Window Guide (205 × 65 mm) at (12, 137) -->
+        <g transform="translate(12, 137)">
+          <rect x="0" y="0" width="205" height="65" fill="#e0f2fe" fill-opacity="0.45" stroke="#0f172a" stroke-width="0.8" />
+          <text x="6" y="10" font-size="4.2" font-weight="800" fill="#0369a1">[F] 앞면 투명 창 도안 (2T 투명 PETG / 아크릴) — 205 × 65 mm</text>
+          <text x="6" y="17.5" font-size="3.0" fill="#334155">※ [B] 뒤쪽 측벽 길이(205mm)와 정확히 일치! 투명 시트에 붙이고 잘라 앞면에 고정하세요.</text>
+          <text x="102.5" y="42" text-anchor="middle" font-size="4.2" font-weight="800" fill="#0284c7">🪟 투명 관찰 창 — 내부 음료 재고 &amp; 초음파·서보모터 실시간 관찰</text>
+        </g>
+      </svg>
+    </section>
+
+  </div>
+</body>
+</html>

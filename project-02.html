@@ -69,6 +69,12 @@
       </nav>
 
       <div class="sidebar-artifact-mini">
+        <h4>📐 포맥스 5T 1:1 절단 도안</h4>
+        <p>A4 3장 실제 크기 인쇄 후 포맥스 위에 붙이고 칼로 자르면 mm 단위로 정교하게 조립됩니다!</p>
+        <a class="btn-mini" href="blueprint-vending.html">🖨️ 1:1 절단 도안 열기 →</a>
+      </div>
+
+      <div class="sidebar-artifact-mini">
         <h4>🧊 3D 부품 도감 보기</h4>
         <p>SG90 서보모터, NFC, 터치키패드 등 보유 부품 16종을 360° 3D로 확인하세요.</p>
         <a class="btn-mini" href="catalog.html">3D 부품 스튜디오 열기 →</a>
@@ -81,6 +87,7 @@
       <!-- Mobile Quick Jump -->
       <nav class="mobile-toc" aria-label="빠른 이동">
         <a href="index.html">📡 P01</a>
+        <a href="blueprint-vending.html">📐 1:1 도안</a>
         <a href="catalog.html">🧊 3D도감</a>
         <a class="active" href="#vending-overview">시뮬레이터</a>
         <a href="#vending-parts">부품</a>
@@ -103,7 +110,8 @@
             </p>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <a class="btn btn-primary btn-sm" href="#frame-materials">🛠️ 우드락 대체 재료 보기</a>
+            <a class="btn btn-primary btn-sm" href="blueprint-vending.html">📐 포맥스 1:1 절단 도안 (A4 인쇄)</a>
+            <a class="btn btn-outline btn-sm" href="#frame-materials">🛠️ 우드락 대체 재료</a>
             <a class="btn btn-outline btn-sm" href="code/vending_tracker.py" download="vending_tracker.py">⬇ 코드 다운로드</a>
           </div>
         </div>
@@ -602,6 +610,30 @@ except KeyboardInterrupt:
           <strong>포맥스 5T(흰색/검정)로 자판기 몸체 제작</strong> + <strong>앞면은 2T 투명 PETG 시트(가위로 절단 가능!)</strong> +
           <strong>서보모터·초음파는 3M 양면 폼테이프 또는 M2.5 나사 고정</strong> + <strong>모서리 보강은 저온 글루건</strong> 조합이
           안전성·강도·비용·재사용성 4박자를 모두 만족하는 최고의 수업 세팅입니다!
+        </div>
+
+        <!-- 1:1 Foamex 5T Cutting Blueprint Banner -->
+        <div style="margin-top:20px; padding:22px 24px; border-radius:16px; background:linear-gradient(135deg, #eff6ff 0%, #f0fdfa 100%); border:2px solid #2563eb; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px;">
+          <div style="flex:1; min-width:260px;">
+            <div style="display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:800; color:#1d4ed8; background:#dbeafe; padding:4px 10px; border-radius:999px; margin-bottom:8px;">
+              ✂️ 1:1 실측 밀리미터(mm) 정밀 도안 · A4 가로 3장
+            </div>
+            <h3 style="margin:0 0 6px; font-size:18px; font-weight:800; color:#0f172a;">
+              📐 포맥스 5T 붙이고 칼로 자르는 1:1 절단 도안 (부품 구멍 포함)
+            </h3>
+            <p style="margin:0; font-size:13.5px; line-height:1.65; color:#334155;">
+              A4 용지에 <strong>배율 100%(실제 크기)</strong>로 인쇄해 포맥스 5T 위에 테이프로 붙인 뒤 스틸 자와 커터칼로 그대로 자르세요!<br />
+              <strong>HC-SR04(Ø16.5×2) · SG90 서보(12.5×23mm) · 0.96" OLED(25×14mm) · 5mm LED · 라즈베리 파이 4B M2.5 구멍 · PN532/TTP229 · 2T 투명창</strong> 타공 위치와 <strong>100mm 검수 자</strong>가 모두 1:1 실측으로 들어 있습니다.
+            </p>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:8px; min-width:210px;">
+            <a href="blueprint-vending.html" target="_blank" rel="noopener noreferrer" class="btn-primary" style="text-align:center; justify-content:center; padding:12px 18px; font-size:14px;">
+              🖨️ 1:1 절단 도안 열기 / 인쇄
+            </a>
+            <span style="font-size:11.5px; color:#475569; text-align:center;">
+              새 탭에서 A4 3장 확인 · 바로 인쇄 가능
+            </span>
+          </div>
         </div>
       </section>
 
