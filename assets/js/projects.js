@@ -33,15 +33,15 @@ window.HW_PROJECTS = [
   {
     id: "project-02",
     number: "02",
-    title: "서보모터 스마트 자동문 & 차단기",
-    shortTitle: "서보모터 자동 차단기",
-    subtitle: "PWM 펄스 폭 변조 원리로 정밀 각도(0°~180°) 제어하기",
-    status: "upcoming",
-    difficulty: "초급",
-    duration: "60분",
-    tags: ["SG90 Servo", "PWM", "듀티 사이클"],
-    href: "#series-roadmap",
-    icon: "🦾"
+    title: "스마트 자판기 재고·판매량 측정 시스템 (교과서 1단원)",
+    shortTitle: "스마트 자판기 재고·판매량",
+    subtitle: "초음파 재고 감지 + SG90 서보 배출 + CSV 판매 데이터 분석 & 포맥스 제작 가이드",
+    status: "published",
+    difficulty: "초급 · 교과서 연계",
+    duration: "90분",
+    tags: ["SG90 Servo", "HC-SR04", "OLED", "CSV 데이터", "포맥스 5T"],
+    href: "project-02.html",
+    icon: "🥤"
   },
   {
     id: "project-03",
