@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🧊 3D 보유 부품 도감 &amp; AI·데이터 과학 융합 | HW Convergence Lab</title>
+  <meta name="description" content="라즈베리 파이 4 보유 부품 15종 인터랙티브 3D 모델 뷰어, 학생 창작 조립 조합 5선, 인공지능(Physical AI)·데이터 과학 융합 적용 방안." />
+
+  <!-- Fonts -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+  <!-- Prism.js & KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+
+  <!-- Shared Design System -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-project-id="catalog">
+
+  <!-- ==================== Top Header ==================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <div class="brand-logo" aria-hidden="true">⚡</div>
+        <div class="brand-text">
+          <span class="brand-title">HW Convergence Lab</span>
+          <span class="brand-sub">하드웨어·SW·AI 융합 실습 교과서 시리즈</span>
+        </div>
+      </a>
+
+      <nav class="top-nav-links" aria-label="주요 메뉴">
+        <a class="top-nav-link" href="index.html">📡 Project 01 실습</a>
+        <a class="top-nav-link active" href="catalog.html">🧊 3D 부품 도감 · AI 융합</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="project-switcher">
+          <button id="switcher-btn" class="switcher-btn" type="button" aria-expanded="false" aria-controls="switcher-menu">
+            <span class="switcher-pill">3D</span>
+            <span>프로젝트 목록</span>
+            <span aria-hidden="true">▾</span>
+          </button>
+          <div id="switcher-menu" class="switcher-menu" role="menu"></div>
+        </div>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="다크 모드로 전환" title="다크 모드">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== Main Shell ==================== -->
+  <div class="page-shell">
+    <!-- Sidebar TOC -->
+    <aside class="sidebar" aria-label="부품 도감 목차">
+      <nav class="toc-card">
+        <div class="toc-title">3D 도감 &amp; AI 융합 목차</div>
+        <ul class="toc-list">
+          <li><a class="toc-link active" href="#studio-3d"><span class="toc-num">01</span>인터랙티브 3D 부품 뷰어</a></li>
+          <li><a class="toc-link" href="#parts-gallery"><span class="toc-num">02</span>보유 부품 15종 전체 도감</a></li>
+          <li><a class="toc-link" href="#creative-combos"><span class="toc-num">03</span>학생 창작 조립 조합 5선</a></li>
+          <li><a class="toc-link" href="#ai-ds-lab"><span class="toc-num">04</span>AI · 데이터 과학 융합 방안</a></li>
+          <li><a class="toc-link" href="#ai-starter-code"><span class="toc-num">05</span>센서 데이터 수집·이상치 코드</a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-artifact-mini">
+        <h4>📡 Project 01로 돌아가기</h4>
+        <p>초음파 센서 + 파란 LED + OLED 배선도면과 40핀 핀아웃 배치도를 확인하세요.</p>
+        <a class="btn-mini" href="index.html">Project 01 가이드 열기 →</a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- Mobile Quick Jump -->
+      <nav class="mobile-toc" aria-label="빠른 이동">
+        <a href="index.html">← Project 01</a>
+        <a class="active" href="#studio-3d">3D 뷰어</a>
+        <a href="#parts-gallery">15종 도감</a>
+        <a href="#creative-combos">창작 조합 5선</a>
+        <a href="#ai-ds-lab">AI·데이터과학</a>
+        <a href="#ai-starter-code">파이썬 코드</a>
+      </nav>
+
+      <!-- ==================== 1. Interactive 3D Studio ==================== -->
+      <section id="studio-3d" class="guide-section">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Interactive 3D Hardware Studio · 15 Photographed Parts</div>
+            <h1 class="section-title" style="font-size: clamp(24px, 3vw, 30px);">🧊 보유 부품 15종 인터랙티브 3D 뷰어 스튜디오</h1>
+            <p class="section-desc">
+              직접 촬영해 올린 보유 부품 15종을 <strong>실제 색상·기판·핀 구조 그대로 3D 모델</strong>로 제작했습니다.
+              마우스로 드래그해 360° 돌려보며 핀 위치를 확인하고, <code>📷 실제 사진 비교</code> 버튼으로 실물과 대조해 보세요!
+            </p>
+          </div>
+        </div>
+
+        <div class="studio-grid">
+          <!-- 3D Viewport -->
+          <div class="studio-viewport-wrap">
+            <div class="studio-toolbar">
+              <div class="studio-btn-group">
+                <button id="btn-3d-autorotate" class="studio-pill-btn active" type="button">🔄 자동회전 ON</button>
+                <button id="btn-3d-reset" class="studio-pill-btn" type="button">🧊 3D 기본</button>
+                <button id="btn-3d-top" class="studio-pill-btn" type="button">⬇️ 위에서 보기</button>
+                <button id="btn-3d-zoomin" class="studio-pill-btn" type="button">＋</button>
+                <button id="btn-3d-zoomout" class="studio-pill-btn" type="button">－</button>
+              </div>
+              <div class="studio-btn-group">
+                <button id="btn-3d-photo-toggle" class="studio-pill-btn" type="button">📷 실제 사진 비교</button>
+              </div>
+            </div>
+
+            <div id="studio-3d-canvas" aria-label="인터랙티브 3D 하드웨어 모델 뷰어"></div>
+
+            <!-- Real Photo Comparison Overlay -->
+            <div id="studio-photo-overlay" class="studio-photo-overlay">
+              <img id="studio-photo-img" src="" alt="선택된 부품 실제 사진" />
+            </div>
+
+            <div class="studio-hint">🖱️ 드래그하여 360° 회전 · 스크롤 휠로 확대/축소</div>
+          </div>
+
+          <!-- Selected Component Inspector -->
+          <div class="studio-info-panel">
+            <div>
+              <span id="studio-part-num" class="pill pill-primary">부품 #01 · 입력·센서</span>
+              <h2 id="studio-part-name" style="margin:10px 0 2px; font-size:22px; font-weight:900;">적외선 IR 리모컨 (KEYES)</h2>
+              <div id="studio-part-en" style="font-family:var(--font-mono); font-size:12px; color:var(--text-muted);">KEYES Infrared Remote Controller</div>
+            </div>
+
+            <p id="studio-part-summary" style="margin:0; font-size:14.2px; color:var(--text-secondary);"></p>
+
+            <div class="studio-spec-list">
+              <div class="studio-spec-row">
+                <div class="studio-spec-label">⚡ 동작 전압</div>
+                <div id="studio-part-volt">-</div>
+              </div>
+              <div class="studio-spec-row">
+                <div class="studio-spec-label">📶 통신 / 제어 방식</div>
+                <div id="studio-part-iface">-</div>
+              </div>
+              <div class="studio-spec-row">
+                <div class="studio-spec-label">📌 핀 구성</div>
+                <div id="studio-part-pins">-</div>
+              </div>
+            </div>
+
+            <div class="concept-tip">
+              💡 <strong>실습 핵심 팁:</strong> <span id="studio-part-tip"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 2. All 15 Components Catalog Grid ==================== -->
+      <section id="parts-gallery" class="guide-section">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Inventory · 15 Photographed Hardware Modules</div>
+            <h2 class="section-title">보유 부품 15종 전체 도감 (클릭 시 3D 뷰어 즉시 로드)</h2>
+            <p class="section-desc">카드를 클릭하면 상단 3D 스튜디오에서 해당 부품을 360° 회전시키며 핀 구조와 활용 팁을 확인할 수 있습니다.</p>
+          </div>
+        </div>
+
+        <div class="gallery-tabs" role="tablist" aria-label="부품 분류 필터">
+          <button class="tab-btn catalog-filter-btn active" type="button" data-cat="all">전체 보기 (15)</button>
+          <button class="tab-btn catalog-filter-btn" type="button" data-cat="input">🎛️ 입력·센서 (6)</button>
+          <button class="tab-btn catalog-filter-btn" type="button" data-cat="actuator">🦾 모터·액추에이터 (3)</button>
+          <button class="tab-btn catalog-filter-btn" type="button" data-cat="comm">📡 디스플레이·통신 (2)</button>
+          <button class="tab-btn catalog-filter-btn" type="button" data-cat="wiring">🔌 변환·배선 (4)</button>
+        </div>
+
+        <div id="catalog-parts-grid" class="catalog-grid"></div>
+      </section>
+
+      <!-- ==================== 3. 5 Student Creative Assembly Combos ==================== -->
+      <section id="creative-combos" class="guide-section">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Creative Maker Projects · Top 5 Combinations</div>
+            <h2 class="section-title">🛠️ 보유 부품 기반 학생 창작 조립 조합 추천 5선</h2>
+            <p class="section-desc">
+              현재 교실에 보유한 부품만으로 바로 조립·창작할 수 있는 5가지 융합 프로젝트입니다.
+              각 카드의 <strong>파란 부품 배지</strong>를 클릭하면 위 3D 뷰어에서 해당 부품을 바로 확인할 수 있어요!
+            </p>
+          </div>
+        </div>
+
+        <div id="combos-grid" class="combos-grid"></div>
+      </section>
+
+      <!-- ==================== 4. AI & Data Science Fusion Lab ==================== -->
+      <section id="ai-ds-lab" class="guide-section">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Physical AI &amp; Data Science Curriculum</div>
+            <h2 class="section-title">🤖 인공지능(AI) · 데이터 과학 융합 적용 방안 5트랙</h2>
+            <p class="section-desc">
+              단순 회로 조립을 넘어, 보유한 센서로 <strong>실세계 데이터를 직접 수집·전처리·모델링</strong>하고
+              AI 추론 결과를 모터와 릴레이로 출력하는 <strong>Physical AI &amp; 데이터 과학 탐구 커리큘럼</strong>입니다.
+            </p>
+          </div>
+        </div>
+
+        <div id="ai-ds-grid" class="physics-grid"></div>
+      </section>
+
+      <!-- ==================== 5. Starter Python Code for Sensor Data Science ==================== -->
+      <section id="ai-starter-code" class="guide-section">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Hands-On Code · IoT to Data Science Pipeline</div>
+            <h2 class="section-title">💻 실전 스타터 코드: PCF8591 + MQ 가스센서 데이터 로깅 &amp; Z-score 이상치 탐지</h2>
+            <p class="section-desc">
+              보유 중인 <code>PCF8591T (I2C 주소 0x48)</code> 모듈과 <code>MQ 가스센서</code>, <code>1채널 릴레이</code>를 연결해
+              실시간 센서 데이터를 CSV로 기록하고, 통계적 이상치($|z| &gt; 2.5$)를 탐지하면 자동으로 환기 릴레이를 켜는 데이터 과학 융합 코드입니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="code-block-wrapper">
+          <div class="code-header">
+            <div class="code-title">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span>sensor_anomaly_ai.py (Python 3 · smbus2 + numpy + gpiozero)</span>
+            </div>
+            <button class="copy-btn" type="button">📋 복사하기</button>
+          </div>
+          <pre><code class="language-python">import csv, time
+from collections import deque
+import numpy as np
+import smbus2
+from gpiozero import OutputDevice
+
+# 1. I2C PCF8591T (주소 0x48) 및 1채널 릴레이(GPIO 17) 초기화
+bus = smbus2.SMBus(1)
+PCF8591_ADDR = 0x48
+relay = OutputDevice(17, active_high=True, initial_value=False)
+
+def read_adc(channel: int) -&gt; int:
+    """PCF8591 아날로그 채널(0~3)에서 8비트 디지털 값(0~255) 읽기"""
+    bus.write_byte(PCF8591_ADDR, 0x40 | channel)
+    bus.read_byte(PCF8591_ADDR)      # 이전 변환값 버리기 (더미 리드)
+    return bus.read_byte(PCF8591_ADDR)
+
+# 2. 최근 30초 이동 창(Sliding Window)으로 평균(μ)과 표준편차(σ) 추적
+window = deque(maxlen=30)
+
+with open("classroom_air_log.csv", "w", newline="") as f:
+    writer = csv.writer(f)
+    writer.writerow(["timestamp", "gas_raw", "light_raw", "z_score", "anomaly"])
+    print("실시간 공기질 데이터 수집 &amp; 이상치 탐지 시작 (Ctrl+C 종료)")
+
+    try:
+        while True:
+            gas_val = read_adc(0)    # AIN0: MQ 가스센서 AO 출력
+            light_val = read_adc(1)  # AIN1: PCF8591 내장 CdS 조도센서
+
+            z_score = 0.0
+            is_anomaly = False
+            if len(window) &gt;= 15:
+                mu = float(np.mean(window))
+                sigma = float(np.std(window)) + 1e-6  # 0 나눗셈 방지
+                z_score = (gas_val - mu) / sigma
+                is_anomaly = abs(z_score) &gt; 2.5
+
+            window.append(gas_val)
+
+            # 이상치 탐지 시 1채널 릴레이 자동 ON (환기 팬/경고등 작동)
+            if is_anomaly:
+                relay.on()
+            else:
+                relay.off()
+
+            ts = time.strftime("%Y-%m-%d %H:%M:%S")
+            writer.writerow([ts, gas_val, light_val, round(z_score, 2), int(is_anomaly)])
+            f.flush()
+            print(f"[{ts}] Gas={gas_val:3d} | Light={light_val:3d} | z={z_score:+.2f} | 이상치={is_anomaly}")
+            time.sleep(1.0)
+    except KeyboardInterrupt:
+        print("\n데이터 저장 완료: classroom_air_log.csv")
+    finally:
+        relay.off()</code></pre>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==================== Footer ==================== -->
+  <footer class="site-footer">
+    <p style="margin:0 0 6px; font-weight:700; color:var(--text-primary);">⚡ HW Convergence Lab — 3D 보유 부품 도감 &amp; Physical AI 융합 연구실</p>
+    <p style="margin:0;">라즈베리 파이 4 보유 부품 15종 3D 모델 · 창작 조합 5선 · AI/데이터 과학 융합 가이드</p>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Three.js r128 (Reliable Classic Bundle) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+
+  <!-- Prism.js & KaTeX -->
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-python.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="setTimeout(() => renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    }), 120);">
+  </script>
+
+  <!-- App Scripts -->
+  <script src="assets/js/projects.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/catalog-data.js"></script>
+  <script src="assets/js/catalog3d.js"></script>
+</body>
+</html>
