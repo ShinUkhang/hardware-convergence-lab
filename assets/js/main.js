@@ -4,6 +4,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   initTheme();
   initProjectSwitcher();
+  initHeroVisualToggle();
   initChecklist();
   initGalleryAndLightbox();
   initCopyButtons();
@@ -206,23 +207,69 @@ function initChecklist() {
 }
 
 /* --------------------------------------------------------------------------
+   3-B. Hero Visual Mode Toggle (Illustrated Diagram <-> Real Photo)
+   -------------------------------------------------------------------------- */
+function initHeroVisualToggle() {
+  const heroBox = document.getElementById("hero-visual-box");
+  const heroImg = document.getElementById("hero-visual-img");
+  const heroCap = document.getElementById("hero-visual-caption-text");
+  const modeBtns = Array.from(document.querySelectorAll(".hero-mode-btn"));
+
+  if (!heroBox || !heroImg || !modeBtns.length) return;
+
+  modeBtns.forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      modeBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      const mode = btn.dataset.mode;
+      const src = btn.dataset.src;
+      const caption = btn.dataset.caption;
+
+      heroImg.src = src;
+      heroImg.alt = caption;
+      heroBox.dataset.lightboxSrc = src;
+      heroBox.dataset.lightboxCaption = caption;
+      heroBox.classList.toggle("photo-mode", mode === "photo");
+
+      if (heroCap) {
+        heroCap.innerHTML =
+          mode === "diagram"
+            ? "<strong>전체 회로 배선도:</strong> 라즈베리 파이 4 + 초음파·LED·OLED 한눈에 보기"
+            : "<strong>실제 완성 샷:</strong> OLED에 실시간 거리(<code>Dist: 12.1 cm</code>)와 파란 LED 점등";
+      }
+    });
+  });
+}
+
+/* --------------------------------------------------------------------------
    4. Wiring Photo Tabs & Fullscreen Lightbox
    -------------------------------------------------------------------------- */
 function initGalleryAndLightbox() {
   const tabs = Array.from(document.querySelectorAll(".tab-btn"));
   const galleryCards = Array.from(document.querySelectorAll(".gallery-card"));
 
+  function applyFilter(filter) {
+    galleryCards.forEach((card) => {
+      const cats = (card.dataset.category || "").split(/\s+/);
+      const show = filter === "all" || cats.includes(filter);
+      card.classList.toggle("hidden", !show);
+    });
+  }
+
   tabs.forEach((tab) => {
     tab.addEventListener("click", () => {
       tabs.forEach((t) => t.classList.remove("active"));
       tab.classList.add("active");
-      const filter = tab.dataset.filter;
-      galleryCards.forEach((card) => {
-        const show = filter === "all" || card.dataset.category === filter;
-        card.classList.toggle("hidden", !show);
-      });
+      applyFilter(tab.dataset.filter);
     });
   });
+
+  const initialTab = tabs.find((t) => t.classList.contains("active"));
+  if (initialTab) {
+    applyFilter(initialTab.dataset.filter);
+  }
 
   // Lightbox setup
   const lightbox = document.getElementById("lightbox");

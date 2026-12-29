@@ -139,16 +139,33 @@
           </div>
 
           <div
+            id="hero-visual-box"
             class="hero-visual"
             role="button"
             tabindex="0"
-            data-lightbox-src="assets/images/01_전체_완성샷.jpg"
-            data-lightbox-caption="Project 01 전체 완성 모습 — 라즈베리 파이 4, HC-SR04 초음파 센서, 파란 LED + 220Ω 저항, I2C OLED 전광판"
-            aria-label="전체 완성샷 크게 보기"
+            data-lightbox-src="assets/images/01_전체_회로_배선도면.jpg"
+            data-lightbox-caption="Project 01 전체 회로 배선도 — 라즈베리 파이 4 + HC-SR04 초음파 센서 + 파란 LED &amp; 220Ω 저항 + I2C OLED 전광판"
+            aria-label="전체 회로 배선도 크게 보기"
           >
-            <img src="assets/images/01_전체_완성샷.jpg" alt="초음파 센서, 파란 LED, OLED 스마트 전광판 전체 완성 사진" />
+            <div class="hero-mode-toggle" role="group" aria-label="보기 모드 전환">
+              <button
+                class="hero-mode-btn active"
+                type="button"
+                data-mode="diagram"
+                data-src="assets/images/01_전체_회로_배선도면.jpg"
+                data-caption="Project 01 전체 회로 배선도 — 라즈베리 파이 4 + HC-SR04 초음파 센서 + 파란 LED &amp; 220Ω 저항 + I2C OLED 전광판"
+              >📐 배선도면</button>
+              <button
+                class="hero-mode-btn"
+                type="button"
+                data-mode="photo"
+                data-src="assets/images/01_전체_완성샷.jpg"
+                data-caption="Project 01 실제 완성 샷 — 라즈베리 파이 4, HC-SR04 초음파 센서, 파란 LED + 220Ω 저항, I2C OLED 전광판"
+              >📷 실제 사진</button>
+            </div>
+            <img id="hero-visual-img" src="assets/images/01_전체_회로_배선도면.jpg" alt="Project 01 라즈베리 파이 4 전체 회로 배선도 일러스트" />
             <div class="hero-visual-caption">
-              <span><strong>완성 샷:</strong> OLED에 실시간 거리(<code>Dist: 12.1 cm</code>)와 파란 LED 점등</span>
+              <span id="hero-visual-caption-text"><strong>전체 회로 배선도:</strong> 라즈베리 파이 4 + 초음파·LED·OLED 한눈에 보기</span>
               <span class="zoom-chip">🔍 확대 보기</span>
             </div>
           </div>
@@ -259,76 +276,146 @@
         </div>
 
         <!-- Gallery Filter Tabs -->
-        <div class="gallery-tabs" role="tablist" aria-label="배선 사진 분류">
-          <button class="tab-btn active" type="button" data-filter="all">전체 보기 (4)</button>
-          <button class="tab-btn" type="button" data-filter="diagram">배선 도면</button>
-          <button class="tab-btn" type="button" data-filter="ultrasonic">초음파 센서</button>
-          <button class="tab-btn" type="button" data-filter="oled">OLED 화면</button>
-          <button class="tab-btn" type="button" data-filter="led">파란 LED &amp; 저항</button>
+        <div class="gallery-tabs" role="tablist" aria-label="배선 도면 및 사진 분류">
+          <button class="tab-btn active" type="button" data-filter="diagram">📐 일러스트 배선도면 (4)</button>
+          <button class="tab-btn" type="button" data-filter="photo">📷 실제 근접 사진 (4)</button>
+          <button class="tab-btn" type="button" data-filter="all">전체 보기 (8)</button>
         </div>
 
-        <!-- Photo & Diagram Cards -->
+        <!-- Illustrated Textbook Diagrams (4) + Real Photos (4) -->
         <div class="gallery-grid">
+          <!-- Diagram 1: Full Overview -->
           <article
             class="gallery-card"
-            data-category="diagram"
-            data-lightbox-src="assets/images/05_LED_저항_배선도면.png"
-            data-lightbox-caption="LED &amp; 저항 브레드보드 올바른 배선 도면 — 주황선(GPIO 18) → 저항(홈 건너기) → LED 긴 다리(+) → 짧은 다리(-) → 빨간선(GND)"
+            data-category="diagram overview"
+            data-lightbox-src="assets/images/01_전체_회로_배선도면.jpg"
+            data-lightbox-caption="[도면 1] Project 01 전체 회로 배선도 — 라즈베리 파이 4 + OLED + 파란 LED &amp; 220Ω 저항 + 초음파 센서"
           >
-            <div class="gallery-thumb">
+            <div class="gallery-thumb diagram-thumb">
+              <img src="assets/images/01_전체_회로_배선도면.jpg" alt="Project 01 전체 회로 배선도 일러스트" loading="lazy" />
+              <span class="zoom-overlay">🔍 확대</span>
+            </div>
+            <div class="gallery-info">
+              <h4>📐 [도면 1] 전체 회로 배선도</h4>
+              <p>라즈베리 파이 4의 10개 핀과 브레드보드 위 3개 모듈(OLED·LED·초음파)의 전체 연결 한눈에 보기</p>
+            </div>
+          </article>
+
+          <!-- Diagram 2: Ultrasonic Sensor -->
+          <article
+            class="gallery-card"
+            data-category="diagram ultrasonic"
+            data-lightbox-src="assets/images/02_초음파센서_배선도면.jpg"
+            data-lightbox-caption="[도면 2] 초음파 센서(HC-SR04) 올바른 배선 방법 — VCC(2번/5V), TRIG(16번/GPIO 23), ECHO(18번/GPIO 24), GND(6번)"
+          >
+            <div class="gallery-thumb diagram-thumb">
+              <img src="assets/images/02_초음파센서_배선도면.jpg" alt="초음파 센서 HC-SR04 브레드보드 올바른 배선 도면" loading="lazy" />
+              <span class="zoom-overlay">🔍 확대</span>
+            </div>
+            <div class="gallery-info">
+              <h4>📐 [도면 2] 초음파 센서 (HC-SR04) 배선도</h4>
+              <p>가운데 홈을 건너지 않고 같은 세로줄(F~J)에 <code>VCC · TRIG · ECHO · GND</code> 4핀 연결하기</p>
+            </div>
+          </article>
+
+          <!-- Diagram 3: I2C OLED -->
+          <article
+            class="gallery-card"
+            data-category="diagram oled"
+            data-lightbox-src="assets/images/03_OLED_배선도면.jpg"
+            data-lightbox-caption="[도면 3] I2C OLED 디스플레이 올바른 배선 방법 — GND(9번), VCC(1번/3.3V), SDA(3번/GPIO 2), SCL(5번/GPIO 3)"
+          >
+            <div class="gallery-thumb diagram-thumb">
+              <img src="assets/images/03_OLED_배선도면.jpg" alt="I2C OLED 디스플레이 브레드보드 올바른 배선 도면" loading="lazy" />
+              <span class="zoom-overlay">🔍 확대</span>
+            </div>
+            <div class="gallery-info">
+              <h4>📐 [도면 3] I2C OLED 디스플레이 배선도</h4>
+              <p>기판 상단 <code>GND · VCC · SDA · SCL</code> 순서 확인 후 3.3V 전원 및 I2C 2선 연결하기</p>
+            </div>
+          </article>
+
+          <!-- Diagram 4: LED & Resistor -->
+          <article
+            class="gallery-card"
+            data-category="diagram led"
+            data-lightbox-src="assets/images/05_LED_저항_배선도면.png"
+            data-lightbox-caption="[도면 4] LED &amp; 저항 브레드보드 올바른 배선 방법 — 주황선(GPIO 18) → 저항(홈 건너기) → LED 긴 다리(+) → 짧은 다리(-) → 빨간선(GND)"
+          >
+            <div class="gallery-thumb diagram-thumb">
               <img src="assets/images/05_LED_저항_배선도면.png" alt="LED와 저항 브레드보드 올바른 배선 도면" loading="lazy" />
               <span class="zoom-overlay">🔍 확대</span>
             </div>
             <div class="gallery-info">
-              <h4>📐 LED &amp; 저항 배선 도면</h4>
-              <p>브레드보드 가운데 홈을 저항으로 건너고, 같은 세로줄에 LED 긴 다리(+)를 연결하는 핵심 원리</p>
+              <h4>📐 [도면 4] LED &amp; 저항 배선도</h4>
+              <p>브레드보드 가운데 홈을 저항(220Ω)으로 건너고, 같은 세로줄에 LED 긴 다리(+)를 연결하는 핵심 원리</p>
             </div>
           </article>
 
+          <!-- Real Photo 1: Overview -->
           <article
             class="gallery-card"
-            data-category="ultrasonic"
+            data-category="photo overview"
+            data-lightbox-src="assets/images/01_전체_완성샷.jpg"
+            data-lightbox-caption="[실제 사진 1] 전체 완성 샷 — 라즈베리 파이 4, HC-SR04, 파란 LED + 220Ω 저항, I2C OLED 동작 모습"
+          >
+            <div class="gallery-thumb">
+              <img src="assets/images/01_전체_완성샷.jpg" alt="초음파 센서, 파란 LED, OLED 스마트 전광판 실제 완성 사진" loading="lazy" />
+              <span class="zoom-overlay">🔍 확대</span>
+            </div>
+            <div class="gallery-info">
+              <h4>📷 [실제 사진] 전체 완성 샷</h4>
+              <p>실제 브레드보드와 라즈베리 파이 4가 연결되어 <code>Dist: 12.1 cm</code>와 파란 LED가 켜진 완성 모습</p>
+            </div>
+          </article>
+
+          <!-- Real Photo 2: Ultrasonic -->
+          <article
+            class="gallery-card"
+            data-category="photo ultrasonic"
             data-lightbox-src="assets/images/02_초음파센서_근접.jpg"
-            data-lightbox-caption="HC-SR04 초음파 센서 근접 사진 — 왼쪽부터 Vcc(노랑), Trig(회색), Echo(파랑), Gnd(갈색)"
+            data-lightbox-caption="[실제 사진 2] HC-SR04 초음파 센서 근접 — 왼쪽부터 Vcc(노랑), Trig(회색), Echo(파랑), Gnd(갈색)"
           >
             <div class="gallery-thumb">
               <img src="assets/images/02_초음파센서_근접.jpg" alt="HC-SR04 초음파 센서 근접 배선 사진" loading="lazy" />
               <span class="zoom-overlay">🔍 확대</span>
             </div>
             <div class="gallery-info">
-              <h4>📡 초음파 센서 (HC-SR04) 근접</h4>
+              <h4>📷 [실제 사진] 초음파 센서 근접</h4>
               <p>기판 앞면의 <code>Vcc · Trig · Echo · Gnd</code> 글자를 반드시 확인하고 4개 선을 차례대로 꽂습니다.</p>
             </div>
           </article>
 
+          <!-- Real Photo 3: OLED -->
           <article
             class="gallery-card"
-            data-category="oled"
+            data-category="photo oled"
             data-lightbox-src="assets/images/03_OLED화면_근접.jpg"
-            data-lightbox-caption="I2C OLED 디스플레이 근접 사진 — GND(갈색), VCC(빨강), SDA(주황), SCL(노랑) 연결 및 거리 출력"
+            data-lightbox-caption="[실제 사진 3] I2C OLED 디스플레이 근접 — GND(갈색), VCC(빨강), SDA(주황), SCL(노랑) 연결 및 거리 출력"
           >
             <div class="gallery-thumb">
               <img src="assets/images/03_OLED화면_근접.jpg" alt="I2C OLED 디스플레이 근접 사진" loading="lazy" />
               <span class="zoom-overlay">🔍 확대</span>
             </div>
             <div class="gallery-info">
-              <h4>🖥️ OLED 전광판 근접</h4>
+              <h4>📷 [실제 사진] OLED 전광판 근접</h4>
               <p>모듈 상단의 <code>GND · VCC · SDA · SCL</code> 핀 순서를 확인하세요. (제품마다 VCC/GND 순서가 다를 수 있음!)</p>
             </div>
           </article>
 
+          <!-- Real Photo 4: Blue LED & Resistor -->
           <article
             class="gallery-card"
-            data-category="led"
+            data-category="photo led"
             data-lightbox-src="assets/images/04_파란LED_저항_근접.jpg"
-            data-lightbox-caption="파란색 LED와 220Ω 저항 실제 브레드보드 배선 근접 사진"
+            data-lightbox-caption="[실제 사진 4] 파란색 LED와 220Ω 저항 실제 브레드보드 배선 근접 사진"
           >
             <div class="gallery-thumb">
               <img src="assets/images/04_파란LED_저항_근접.jpg" alt="파란색 LED와 저항 브레드보드 근접 사진" loading="lazy" />
               <span class="zoom-overlay">🔍 확대</span>
             </div>
             <div class="gallery-info">
-              <h4>💡 파란 LED &amp; 220Ω 저항 근접</h4>
+              <h4>📷 [실제 사진] 파란 LED &amp; 저항 근접</h4>
               <p>파란 금속 피막 저항(220Ω)이 브레드보드 중앙 홈을 건너 LED 긴 다리(+)와 같은 세로줄에 만납니다.</p>
             </div>
           </article>
