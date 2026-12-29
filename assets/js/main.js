@@ -300,7 +300,13 @@ function initGalleryAndLightbox() {
   }
 
   zoomables.forEach((el, idx) => {
-    el.addEventListener("click", () => openLightbox(idx));
+    el.addEventListener("click", (e) => {
+      if (el.classList.contains("part-zoom-btn")) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      openLightbox(idx);
+    });
   });
 
   if (lbClose) lbClose.addEventListener("click", closeLightbox);

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="pinMetal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="50%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <rect width="400" height="400" fill="#ffffff"/>
+
+  <!-- Top Title Pill -->
+  <rect x="86" y="32" width="228" height="36" rx="18" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+  <text x="200" y="56" text-anchor="middle" font-family="Pretendard, -apple-system, sans-serif" font-size="16" font-weight="800" fill="#1d4ed8">암-수 (F-M) 점퍼 와이어</text>
+
+  <!-- Colorful Curved Jumper Cables -->
+  <g fill="none" stroke-width="11" stroke-linecap="round">
+    <path d="M 105 152 C 165 110, 235 110, 290 152" stroke="#ef4444"/>
+    <path d="M 105 170 C 165 130, 235 130, 290 170" stroke="#f97316"/>
+    <path d="M 105 188 C 165 150, 235 150, 290 188" stroke="#eab308"/>
+    <path d="M 105 206 C 165 170, 235 170, 290 206" stroke="#2563eb"/>
+    <path d="M 105 224 C 165 190, 235 190, 290 224" stroke="#92400e"/>
+  </g>
+
+  <!-- LEFT: Female (암) Black Dupont Housings with Socket Holes -->
+  <g filter="url(#shadow)">
+    <g fill="#1e293b" stroke="#0f172a" stroke-width="1.5">
+      <rect x="52" y="144" width="58" height="16" rx="2"/>
+      <rect x="52" y="162" width="58" height="16" rx="2"/>
+      <rect x="52" y="180" width="58" height="16" rx="2"/>
+      <rect x="52" y="198" width="58" height="16" rx="2"/>
+      <rect x="52" y="216" width="58" height="16" rx="2"/>
+    </g>
+    <!-- Open socket cavity marks -->
+    <g fill="#020617" stroke="#64748b" stroke-width="1.2">
+      <rect x="46" y="147" width="8" height="10" rx="1"/>
+      <rect x="46" y="165" width="8" height="10" rx="1"/>
+      <rect x="46" y="183" width="8" height="10" rx="1"/>
+      <rect x="46" y="201" width="8" height="10" rx="1"/>
+      <rect x="46" y="219" width="8" height="10" rx="1"/>
+    </g>
+  </g>
+
+  <!-- RIGHT: Male (수) Black Dupont Housings + Silver Protruding Pins -->
+  <g filter="url(#shadow)">
+    <!-- Protruding metal pins -->
+    <g fill="url(#pinMetal)" stroke="#475569" stroke-width="1">
+      <rect x="342" y="149" width="28" height="6" rx="2"/>
+      <rect x="342" y="167" width="28" height="6" rx="2"/>
+      <rect x="342" y="185" width="28" height="6" rx="2"/>
+      <rect x="342" y="203" width="28" height="6" rx="2"/>
+      <rect x="342" y="221" width="28" height="6" rx="2"/>
+    </g>
+    <g fill="#1e293b" stroke="#0f172a" stroke-width="1.5">
+      <rect x="286" y="144" width="58" height="16" rx="2"/>
+      <rect x="286" y="162" width="58" height="16" rx="2"/>
+      <rect x="286" y="180" width="58" height="16" rx="2"/>
+      <rect x="286" y="198" width="58" height="16" rx="2"/>
+      <rect x="286" y="216" width="58" height="16" rx="2"/>
+    </g>
+  </g>
+
+  <!-- Callout Arrows & Boxes -->
+  <line x1="78" y1="242" x2="78" y2="282" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="4 3"/>
+  <circle cx="78" cy="242" r="4" fill="#2563eb"/>
+  <rect x="22" y="284" width="144" height="66" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+  <text x="94" y="311" text-anchor="middle" font-family="Pretendard, -apple-system, sans-serif" font-size="15" font-weight="800" fill="#1d4ed8">암 (Female · 구멍)</text>
+  <text x="94" y="334" text-anchor="middle" font-family="Pretendard, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#475569">라즈베리 파이 핀에 꽂기</text>
+
+  <line x1="348" y1="242" x2="318" y2="282" stroke="#059669" stroke-width="2.5" stroke-dasharray="4 3"/>
+  <circle cx="348" cy="242" r="4" fill="#059669"/>
+  <rect x="234" y="284" width="144" height="66" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="2"/>
+  <text x="306" y="311" text-anchor="middle" font-family="Pretendard, -apple-system, sans-serif" font-size="15" font-weight="800" fill="#047857">수 (Male · 뾰족 핀)</text>
+  <text x="306" y="334" text-anchor="middle" font-family="Pretendard, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#475569">브레드보드 구멍에 꽂기</text>
+</svg>

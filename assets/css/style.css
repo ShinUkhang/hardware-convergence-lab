@@ -896,31 +896,95 @@ code:not([class*="language-"]) {
 
 .checklist-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
 }
 
 .check-card {
   display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 14px 16px;
+  flex-direction: column;
   border-radius: var(--radius-md);
   border: 1.5px solid var(--border-color);
   background: var(--bg-surface);
+  overflow: hidden;
   cursor: pointer;
   user-select: none;
-  transition: all 0.18s ease;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
 }
 
 .check-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
   border-color: var(--primary-border);
-  background: var(--primary-soft);
 }
 
 .check-card.checked {
   border-color: var(--success);
   background: var(--success-soft);
+}
+
+.part-visual-stage {
+  position: relative;
+  background: #ffffff;
+  aspect-ratio: 4 / 3;
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  border-bottom: 1px solid var(--border-color);
+  overflow: hidden;
+}
+
+.part-visual-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.25s ease;
+}
+
+.check-card:hover .part-visual-stage img {
+  transform: scale(1.05);
+}
+
+.part-qty-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: rgba(15, 23, 42, 0.78);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+}
+
+.part-zoom-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid #cbd5e1;
+  background: rgba(255, 255, 255, 0.92);
+  color: #0f172a;
+  font-size: 13px;
+  display: grid;
+  place-items: center;
+  cursor: zoom-in;
+  transition: all 0.15s ease;
+}
+
+.part-zoom-btn:hover {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.check-card-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 14px 15px;
 }
 
 .check-card input[type="checkbox"] {
@@ -952,9 +1016,10 @@ code:not([class*="language-"]) {
 }
 
 .check-title {
-  font-weight: 700;
-  font-size: 14.5px;
-  margin-bottom: 2px;
+  font-weight: 800;
+  font-size: 14px;
+  line-height: 1.35;
+  margin-bottom: 4px;
 }
 
 .check-card.checked .check-title {
@@ -963,7 +1028,7 @@ code:not([class*="language-"]) {
 }
 
 .check-sub {
-  font-size: 12.5px;
+  font-size: 12.2px;
   color: var(--text-muted);
   line-height: 1.45;
 }
