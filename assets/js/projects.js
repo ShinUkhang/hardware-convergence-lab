@@ -7,13 +7,13 @@ window.HW_PROJECTS = [
   {
     id: "catalog",
     number: "3D",
-    title: "보유 부품 15종 3D 도감 · 창작 조합 5선 · AI 융합",
+    title: "보유 부품 16종 3D 도감 · 창작 조합 6선 · AI 융합",
     shortTitle: "3D 부품 도감 & AI 융합",
-    subtitle: "실제 보유 부품 15종 360° 3D 모델, 창작 조합 5선, AI·데이터 과학 적용 방안",
+    subtitle: "실제 보유 부품 16종 360° 3D 모델, 창작 조합 6선, AI·데이터 과학 적용 방안",
     status: "published",
     difficulty: "전체 공통",
     duration: "상시 참고",
-    tags: ["3D 뷰어", "부품 15종", "창작 조합", "Physical AI", "Data Science"],
+    tags: ["3D 뷰어", "부품 16종", "창작 조합", "Physical AI", "Data Science"],
     href: "catalog.html",
     icon: "🧊"
   },

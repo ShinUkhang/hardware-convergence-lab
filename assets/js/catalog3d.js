@@ -651,6 +651,57 @@
         break;
       }
 
+      /* 16. Keyes Water Level Sensor (Red PCB + 10 Parallel Silver Sensing Stripes + 3 Pins) */
+      case "water_sensor": {
+        const tex = makeCanvasTexture(512, 224, (ctx, w, h) => {
+          ctx.fillStyle = "#a61b1b";
+          ctx.fillRect(0, 0, w, h);
+          // 10 parallel metallic sensing traces on left 65%
+          for (let i = 0; i < 10; i++) {
+            const y = 16 + i * 19.5;
+            ctx.fillStyle = "#e2e8f0";
+            ctx.fillRect(14, y, 316, 10);
+            // Tiny via circle at right end of each stripe
+            ctx.beginPath();
+            ctx.arc(330, y + 5, 5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = "#7f1d1d";
+            ctx.beginPath();
+            ctx.arc(330, y + 5, 2.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          // Silkscreen text
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "bold 18px sans-serif";
+          ctx.fillText("Water Sensor", 342, 42);
+          ctx.font = "bold 26px sans-serif";
+          ctx.fillText("keyes", 356, 196);
+          ctx.font = "bold 16px monospace";
+          ctx.fillText("S", 442, 86);
+          ctx.fillText("VCC", 426, 118);
+          ctx.fillText("GND", 426, 150);
+        });
+        const pcb = new THREE.Mesh(new THREE.BoxGeometry(3.7, 0.11, 1.55), [
+          pcbRed, pcbRed, new THREE.MeshStandardMaterial({ map: tex, roughness: 0.34, metalness: 0.18 }), pcbRed, pcbRed, pcbRed
+        ]);
+        g.add(pcb);
+        // 2 mounting holes on right end
+        addMountingHoles(g, [[1.52, -0.52], [1.52, 0.52]], 0.03);
+        // SMD transistor Q1 & tiny power LED D1
+        const q1 = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.12, 0.24), chipMat);
+        q1.position.set(0.92, 0.1, 0.02);
+        g.add(q1);
+        const ledD1 = new THREE.Mesh(
+          new THREE.BoxGeometry(0.14, 0.09, 0.09),
+          new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xef4444, emissiveIntensity: 0.65 })
+        );
+        ledD1.position.set(0.92, 0.09, 0.36);
+        g.add(ledD1);
+        // 3 right-angle header pins (S, VCC, GND)
+        addHeaderPins(g, 3, 1.8, 0.12, -0.22, 0.22, false);
+        break;
+      }
+
       default: {
         g.add(new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.4, 1.8), pcbBlue));
       }

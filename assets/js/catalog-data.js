@@ -212,6 +212,20 @@ window.HW_CATALOG_PARTS = [
     pins: "VCC · GND · SCL · SDO · OUT1~OUT8",
     summary: "스마트폰 화면처럼 손가락의 정전용량 변화를 감지해 1~16번 패드 터치를 인식하는 비접촉식 디지털 키패드입니다.",
     tip: "기본 출고 상태는 8키 모드인 경우가 많습니다. 16키 전체를 쓰려면 보드 상단 TP2 점퍼(P1 영역)를 연결하고 SCL·SDO 2선 직렬 프로토콜로 읽습니다."
+  },
+  {
+    id: "water_sensor",
+    num: "16",
+    name: "수위 센서 모듈 (Keyes Water Sensor)",
+    enName: "Keyes Analog Water Level / Rain Sensor",
+    category: "input",
+    catLabel: "입력·센서",
+    photo: "assets/images/catalog/photos/16_수위센서_WaterSensor.jpg",
+    voltage: "3.3V ~ 5V",
+    interface: "아날로그 전압 출력 (PCF8591 ADC 연동)",
+    pins: "3핀: S(신호 출력) · VCC(전원) · GND(접지)",
+    summary: "기판 위 나란히 배열된 10개의 금속 선에 물이 닿으면 전기가 통해 수위(물 높이)에 비례하는 아날로그 전압을 출력하는 센서입니다.",
+    tip: "금속 선이 그려진 하단 부분만 물에 담그고, 위쪽 SMD 부품(Q1·R1·핀 헤더)은 절대 물에 닿지 않게 주의하세요! PCF8591의 AIN 핀에 연결하면 0~255 단계로 수위를 정밀 측정할 수 있습니다."
   }
 ];
 
@@ -270,6 +284,17 @@ window.HW_CREATIVE_COMBOS = [
     flow: "가변저항 회전(0~3.3V) → PCF8591(0~255) → LED 밝기 PWM 제어 + 1자리 7세그먼트(0~9 단계) 표시 → 최대치(9단계) 초과 시 릴레이로 안전 차단!",
     wiringPoint: "가변저항 가운데 핀을 PCF8591 AIN0에 연결하고, 읽은 값 `val`을 `level = int(val / 255 * 9)`로 매핑해 PWM 듀티 사이클과 7세그먼트를 동시에 제어합니다.",
     challenge: "PCF8591 보드 내장 조도센서(CdS)와 결합해 어두워지면 자동으로 LED 밝기를 높여주는 스마트 자동 가로등 모드를 추가해 보세요!"
+  },
+  {
+    num: "06",
+    title: "스마트 침수·빗물 감지 & 자동 창문 닫힘 / 배수 펌프 제어기",
+    difficulty: "초급~중급",
+    time: "80분",
+    parts: ["water_sensor", "pcf8591", "servo_sg90", "relay_1ch"],
+    extraParts: ["I2C OLED (Project 01)", "파란 LED + 220Ω 저항"],
+    flow: "수위 센서(S) 아날로그 전압 → PCF8591 ADC(0~255) 변환 → 빗물/침수 감지 시 서보모터로 창문 자동 닫힘 + 위험 수위 도달 시 릴레이로 배수 펌프 가동 & OLED 경보",
+    wiringPoint: "수위 센서의 S 핀을 PCF8591 AIN0에, VCC를 3.3V에 연결하고, 수위 단계(안전/주의/위험)에 따라 서보모터 각도와 릴레이 출력을 분리 제어합니다.",
+    challenge: "시간에 따른 수위 상승 속도(기울기 Δy/Δt)를 계산해, 단순 수위가 아니라 '폭우로 급격히 차오르는 상황'을 조기 경보하는 데이터 과학 알고리즘을 구현해 보세요!"
   }
 ];
 
