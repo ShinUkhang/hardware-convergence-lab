@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>라즈베리 파이 큰 화면 원격 접속 가이드 (Raspberry Pi Connect) | HW Convergence Lab</title>
+  <meta name="description" content="작은 모니터 대신 노트북·맥북 큰 화면으로 라즈베리 파이 4를 제어하는 Raspberry Pi Connect 4단계 화면 예시 따라하기 가이드 (학생용 체크리스트 및 문제해결 포함)." />
+
+  <!-- Fonts -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+  <!-- Shared Design System -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+
+  <style>
+    .remote-step-card {
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      background: var(--surface);
+      margin-bottom: 18px;
+    }
+    .remote-step-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .step-num-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #2563eb;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .mock-window {
+      border-radius: 14px;
+      border: 1.5px solid #334155;
+      overflow: hidden;
+      background: #0f172a;
+      color: #f8fafc;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+    }
+    .mock-window.light-win {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: #cbd5e1;
+    }
+    [data-theme="dark"] .mock-window.light-win {
+      background: #111827;
+      color: #f8fafc;
+      border-color: #334155;
+    }
+    .mock-titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 14px;
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .mock-window.light-win .mock-titlebar {
+      background: #f1f5f9;
+      border-bottom-color: #e2e8f0;
+      color: #475569;
+    }
+    [data-theme="dark"] .mock-window.light-win .mock-titlebar {
+      background: #1e293b;
+      border-bottom-color: #334155;
+      color: #cbd5e1;
+    }
+    .mock-dots { display: inline-flex; gap: 6px; align-items: center; }
+    .mock-dots i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .mock-url {
+      flex: 1;
+      max-width: 480px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(148,163,184,0.18);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .mock-term-body {
+      padding: 16px 18px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      line-height: 1.75;
+    }
+    .term-prompt { color: #34d399; font-weight: 700; }
+    .term-dim { color: #94a3b8; }
+    .term-hl-box {
+      margin-top: 8px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1.5px dashed #38bdf8;
+      color: #7dd3fc;
+    }
+    .term-hl-url { color: #fde047; font-weight: 800; text-decoration: underline; }
+
+    .mock-browser-body {
+      padding: 20px;
+    }
+    .verify-card {
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 20px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      text-align: center;
+    }
+    .device-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+    }
+    .pulse-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: #2563eb;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 13px;
+      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.7);
+    }
+    .mock-desktop-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 12px;
+      padding: 16px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    }
+    .mock-app-win {
+      border-radius: 10px;
+      border: 1px solid #475569;
+      background: #020617;
+      padding: 12px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      line-height: 1.65;
+    }
+    .copy-mini-btn {
+      border: 1px solid rgba(255,255,255,0.28);
+      background: #2563eb;
+      color: #fff;
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .copy-mini-btn:hover { background: #1d4ed8; }
+
+    .student-check-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .student-check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .student-check-item input { margin-top: 3px; width: 16px; height: 16px; accent-color: #2563eb; }
+
+    @media (max-width: 820px) {
+      .mock-desktop-grid, .student-check-list { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body data-project-id="remote-guide">
+
+  <!-- ==================== Top Header ==================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <div class="brand-logo" aria-hidden="true">⚡</div>
+        <div class="brand-text">
+          <span class="brand-title">HW Convergence Lab</span>
+          <span class="brand-sub">하드웨어·SW·AI 융합 실습 교과서 시리즈</span>
+        </div>
+      </a>
+
+      <nav class="top-nav-links" aria-label="커리큘럼 단계">
+        <a class="top-nav-link" href="iot-dual-track.html"><span class="nav-step-badge">STEP 1</span>교과서 IoT</a>
+        <a class="top-nav-link" href="index.html"><span class="nav-step-badge">STEP 2</span>기초 회로 · OLED</a>
+        <a class="top-nav-link" href="project-02.html"><span class="nav-step-badge">STEP 3</span>스마트 자판기</a>
+        <a class="top-nav-link" href="lego-robot.html"><span class="nav-step-badge">STEP 4</span>레고 로봇 · AI</a>
+        <a class="top-nav-link" href="catalog.html"><span class="nav-step-badge is-lab">LAB</span>3D 도감</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="project-switcher">
+          <button id="switcher-btn" class="switcher-btn" type="button" aria-expanded="false" aria-controls="switcher-menu">
+            <span class="switcher-pill">커리큘럼</span>
+            <span>전체 목차</span>
+            <span aria-hidden="true">▾</span>
+          </button>
+          <div id="switcher-menu" class="switcher-menu" role="menu"></div>
+        </div>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="다크 모드로 전환" title="다크 모드">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== Main Shell ==================== -->
+  <div class="page-shell">
+    <!-- Sidebar TOC -->
+    <aside class="sidebar" aria-label="원격 접속 가이드 목차">
+      <nav class="toc-card">
+        <div class="toc-title">원격 접속 4단계 목차</div>
+        <ul class="toc-list">
+          <li><a class="toc-link active" href="#remote-intro"><span class="toc-num">00</span>왜 Raspberry Pi Connect인가?</a></li>
+          <li><a class="toc-link" href="#step-1"><span class="toc-num">01</span>라즈베리 파이 터미널 설치</a></li>
+          <li><a class="toc-link" href="#step-2"><span class="toc-num">02</span>인증 링크 로그인 &amp; 기기 등록</a></li>
+          <li><a class="toc-link" href="#step-3"><span class="toc-num">03</span>노트북 크롬에서 접속하기</a></li>
+          <li><a class="toc-link" href="#step-4"><span class="toc-num">04</span>큰 화면 코딩 &amp; 클립보드 복사</a></li>
+          <li><a class="toc-link" href="#remote-faq"><span class="toc-num">05</span>학생 체크리스트 &amp; 문제 해결</a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-artifact-mini">
+        <h4>🌐 공식 원격 접속 사이트</h4>
+        <p>라즈베리 파이 등록이 끝나면 노트북 크롬에서 아래 주소로 바로 접속하세요.</p>
+        <a class="btn-mini" href="https://connect.raspberrypi.com" target="_blank" rel="noopener noreferrer">connect.raspberrypi.com ↗</a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- Intro Hero -->
+      <section id="remote-intro" class="hero-card">
+        <div class="hero-badges">
+          <span class="badge badge-blue">🖥️ 학생 따라하기 · 3분 완성</span>
+          <span class="badge badge-teal">🔒 학교 와이파이 방화벽 통과</span>
+          <span class="badge badge-amber">⚡ IP 주소 암기 불필요</span>
+        </div>
+        <h1 class="hero-title">작은 모니터 대신 노트북 큰 화면으로!<br />Raspberry Pi Connect 4단계 화면 따라하기</h1>
+        <p class="hero-subtitle">
+          라즈베리 파이용 미니 모니터는 글씨가 작아 코딩하기 불편합니다.
+          공식 무료 서비스인 <strong>Raspberry Pi Connect</strong>를 한 번만 켜두면,
+          <strong>학교 와이파이 방화벽과 무관하게</strong> 내 노트북(맥북·윈도우·크롬북) 크롬 브라우저에서 라즈베리 파이 화면을 FHD 큰 화면으로 바로 제어할 수 있습니다!
+        </p>
+
+        <div class="callout" style="margin-top:14px;">
+          <div class="callout-title">✅ 시작 전 준비물 (최초 1회만 작은 모니터 필요!)</div>
+          ① 와이파이에 연결된 <strong>라즈베리 파이 4</strong> (Raspberry Pi OS Bookworm 이상) ·
+          ② 본인 이메일로 만든 무료 <strong>Raspberry Pi ID</strong> ·
+          ③ 내 <strong>노트북 / 맥북 크롬 브라우저</strong>
+        </div>
+      </section>
+
+      <!-- STEP 1 -->
+      <section id="step-1" class="guide-section">
+        <div class="remote-step-card">
+          <div class="remote-step-head">
+            <div>
+              <span class="step-num-pill">STEP 1 · 라즈베리 파이에서 작업</span>
+              <h2 style="margin:8px 0 2px;font-size:20px;">터미널을 열고 <code>rpi-connect</code> 설치 및 로그인 시작</h2>
+            </div>
+            <button id="copy-all-cmd" class="copy-mini-btn" type="button">📋 3줄 명령어 한 번에 복사</button>
+          </div>
+          <p style="margin:0 0 14px;font-size:14px;color:var(--text-muted);">
+            라즈베리 파이 바탕화면 좌측 상단의 검정 터미널 아이콘(<code>&gt;_</code>)을 눌러 아래 명령어 3줄을 순서대로 입력하고 <kbd>Enter</kbd>를 누르세요.
+          </p>
+
+          <div class="mock-window">
+            <div class="mock-titlebar">
+              <div class="mock-dots"><i style="background:#ef4444"></i><i style="background:#f59e0b"></i><i style="background:#10b981"></i></div>
+              <span style="font-family:'JetBrains Mono',monospace;">pi@raspberrypi: ~ (라즈베리 파이 터미널 화면 예시)</span>
+              <span>bash</span>
+            </div>
+            <div class="mock-term-body">
+              <div><span class="term-prompt">pi@raspberrypi:~$</span> sudo apt update &amp;&amp; sudo apt install rpi-connect</div>
+              <div class="term-dim">Reading package lists... Done / Setting up rpi-connect ... 설치 완료!</div>
+              <div style="margin-top:8px;"><span class="term-prompt">pi@raspberrypi:~$</span> rpi-connect on</div>
+              <div style="color:#6ee7b7;">✓ Raspberry Pi Connect started (자동 실행 켜짐)</div>
+              <div style="margin-top:8px;"><span class="term-prompt">pi@raspberrypi:~$</span> rpi-connect signin</div>
+              <div class="term-hl-box">
+                Complete sign in by visiting:<br />
+                <span class="term-hl-url">https://connect.raspberrypi.com/verify/AB12-CD34</span><br />
+                <span style="font-size:11.5px;color:#cbd5e1;">👆 화면에 뜨는 이 노란 주소(8자리 코드 포함)를 노트북이나 스마트폰 브라우저에 그대로 입력하세요!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2 -->
+      <section id="step-2" class="guide-section">
+        <div class="remote-step-card">
+          <div class="remote-step-head">
+            <div>
+              <span class="step-num-pill">STEP 2 · 인증 &amp; 기기 이름 등록 (최초 1회)</span>
+              <h2 style="margin:8px 0 2px;font-size:20px;">인증 링크 접속 후 내 라즈베리 파이 이름 붙이기</h2>
+            </div>
+          </div>
+          <p style="margin:0 0 14px;font-size:14px;color:var(--text-muted);">
+            터미널에 나온 주소(<code>connect.raspberrypi.com/verify/XXXX-XXXX</code>)로 들어가 Raspberry Pi ID로 로그인한 뒤, 교실에서 구별하기 쉬운 기기 이름을 적고 연결 버튼을 누릅니다.
+          </p>
+
+          <div class="mock-window light-win">
+            <div class="mock-titlebar">
+              <div class="mock-dots"><i style="background:#ef4444"></i><i style="background:#f59e0b"></i><i style="background:#10b981"></i></div>
+              <div class="mock-url">🔒 https://connect.raspberrypi.com/verify/AB12-CD34</div>
+              <span>Chrome</span>
+            </div>
+            <div class="mock-browser-body">
+              <div class="verify-card">
+                <div style="font-size:26px;margin-bottom:4px;">🍓</div>
+                <h3 style="margin:0 0 6px;font-size:16px;">Sign in to Raspberry Pi Connect</h3>
+                <p style="margin:0 0 14px;font-size:12.5px;color:var(--text-muted);">
+                  이 라즈베리 파이를 내 계정에 연결합니다. 팀·좌석 번호로 이름을 지어 주세요!
+                </p>
+                <div style="text-align:left;margin-bottom:12px;">
+                  <label style="font-size:11.5px;font-weight:800;display:block;margin-bottom:4px;">기기 이름 (Device name)</label>
+                  <div style="padding:8px 12px;border-radius:8px;border:1.5px solid #2563eb;background:var(--surface);font-family:'JetBrains Mono',monospace;font-weight:700;font-size:13px;">
+                    paiwha-team01-rpi
+                  </div>
+                </div>
+                <div class="pulse-cta" style="width:100%;justify-content:center;">✓ Sign in and link device (기기 연결 완료!)</div>
+                <div style="margin-top:12px;font-size:12px;color:var(--text-muted);">
+                  ✅ 성공하면 라즈베리 파이 바탕화면 우측 상단에 <strong>파란 원형 아이콘(●)</strong>이 생깁니다!
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 3 -->
+      <section id="step-3" class="guide-section">
+        <div class="remote-step-card">
+          <div class="remote-step-head">
+            <div>
+              <span class="step-num-pill">STEP 3 · 내 노트북 / 맥북에서 접속</span>
+              <h2 style="margin:8px 0 2px;font-size:20px;">크롬에서 <code>connect.raspberrypi.com</code> 열고 <code>Screen sharing</code> 클릭!</h2>
+            </div>
+            <a class="btn-secondary" href="https://connect.raspberrypi.com" target="_blank" rel="noopener noreferrer" style="font-size:12.5px;padding:7px 12px;">🌐 접속 사이트 열기 ↗</a>
+          </div>
+          <p style="margin:0 0 14px;font-size:14px;color:var(--text-muted);">
+            이제 <strong>작은 모니터 선을 뽑아두어도 됩니다!</strong> 내 노트북(맥북·윈도우) 크롬에서 접속해 초록불이 켜진 내 기기의 <strong><code>Screen sharing</code></strong> 버튼을 누르세요.
+          </p>
+
+          <div class="mock-window light-win">
+            <div class="mock-titlebar">
+              <div class="mock-dots"><i style="background:#ef4444"></i><i style="background:#f59e0b"></i><i style="background:#10b981"></i></div>
+              <div class="mock-url">🔒 https://connect.raspberrypi.com/devices</div>
+              <span>내 맥북 Chrome</span>
+            </div>
+            <div class="mock-browser-body">
+              <div style="font-size:13px;font-weight:800;margin-bottom:10px;">🍓 Raspberry Pi Connect — 내 기기 목록 (Devices)</div>
+              <div class="device-row">
+                <div style="display:flex;align-items:center;gap:12px;">
+                  <span style="width:12px;height:12px;border-radius:50%;background:#10b981;display:inline-block;box-shadow:0 0 8px #10b981;"></span>
+                  <div>
+                    <div style="font-weight:800;font-size:15px;">paiwha-team01-rpi</div>
+                    <div style="font-size:12px;color:var(--text-muted);">Raspberry Pi 4 Model B · 온라인 · 마지막 접속: 방금 전</div>
+                  </div>
+                </div>
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                  <span class="pulse-cta">🖥️ Screen sharing ◀ 여기 클릭!</span>
+                  <span style="padding:7px 12px;border-radius:9px;border:1px solid var(--border);font-size:12px;font-weight:700;color:var(--text-muted);">💻 Remote shell (터미널만)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 4 -->
+      <section id="step-4" class="guide-section">
+        <div class="remote-step-card">
+          <div class="remote-step-head">
+            <div>
+              <span class="step-num-pill">STEP 4 · 완성! 큰 화면으로 쾌적하게 코딩</span>
+              <h2 style="margin:8px 0 2px;font-size:20px;">노트북 전체 화면에서 Thonny 실행 &amp; 코드 복사·붙여넣기</h2>
+            </div>
+          </div>
+          <p style="margin:0 0 14px;font-size:14px;color:var(--text-muted);">
+            브라우저 탭 안에 라즈베리 파이 바탕화면이 FHD 큰 화면으로 나타납니다! 상단의 <strong><code>Clipboard</code></strong> 메뉴를 쓰면 우리 실습 웹페이지에서 복사한 파이썬 코드를 라즈베리 파이 Thonny에 바로 붙여넣을 수 있습니다.
+          </p>
+
+          <div class="mock-window">
+            <div class="mock-titlebar" style="background:#0f172a;">
+              <span style="color:#38bdf8;font-weight:800;">🍓 paiwha-team01-rpi · Screen sharing (1920×1080)</span>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <span style="padding:3px 9px;border-radius:6px;background:#1e40af;color:#fff;font-weight:700;">📋 Clipboard (코드 붙여넣기!)</span>
+                <span style="padding:3px 9px;border-radius:6px;background:#334155;">⛶ 전체화면</span>
+                <span style="padding:3px 9px;border-radius:6px;background:#991b1b;color:#fff;">종료</span>
+              </div>
+            </div>
+            <div class="mock-desktop-grid">
+              <div class="mock-app-win">
+                <div style="color:#facc15;font-weight:800;margin-bottom:6px;border-bottom:1px solid #334155;padding-bottom:4px;">📝 Thonny IDE — main.py</div>
+                <div style="color:#7dd3fc;">from gpiozero import DistanceSensor, LED</div>
+                <div style="color:#e2e8f0;">sensor = DistanceSensor(echo=24, trigger=23)</div>
+                <div style="color:#e2e8f0;">led = LED(18)</div>
+                <div style="color:#34d399;margin-top:4px;">while True:</div>
+                <div style="color:#e2e8f0;">&nbsp;&nbsp;&nbsp;&nbsp;dist = sensor.distance * 100</div>
+                <div style="color:#e2e8f0;">&nbsp;&nbsp;&nbsp;&nbsp;print(f"거리: {dist:.1f} cm")</div>
+              </div>
+              <div class="mock-app-win">
+                <div style="color:#34d399;font-weight:800;margin-bottom:6px;border-bottom:1px solid #334155;padding-bottom:4px;">▶ 실행 창 (Shell)</div>
+                <div>거리: 12.4 cm → 🔵 LED ON</div>
+                <div>거리: 18.1 cm → 🔵 LED ON</div>
+                <div>거리: 34.7 cm → ⬛ LED OFF</div>
+                <div style="margin-top:10px;padding:6px 8px;border-radius:6px;background:rgba(16,185,129,0.16);color:#6ee7b7;">
+                  ✓ 작은 모니터 선을 뽑아두어도 FHD 큰 화면으로 원격 제어 OK!
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Student Checklist & Troubleshooting -->
+      <section id="remote-faq" class="guide-section">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Classroom Checklist &amp; Troubleshooting</div>
+            <h2 class="section-title">✅ 학생 완료 체크리스트 &amp; 자주 막히는 3가지 해결</h2>
+          </div>
+        </div>
+
+        <div class="student-check-list">
+          <label class="student-check-item"><input type="checkbox" /> <span><strong>1.</strong> 라즈베리 파이가 와이파이에 정상 연결됨</span></label>
+          <label class="student-check-item"><input type="checkbox" /> <span><strong>2.</strong> 터미널에서 <code>rpi-connect on</code> &amp; <code>signin</code> 완료</span></label>
+          <label class="student-check-item"><input type="checkbox" /> <span><strong>3.</strong> 우측 상단 트레이에 파란 Connect 아이콘(●) 확인</span></label>
+          <label class="student-check-item"><input type="checkbox" /> <span><strong>4.</strong> 노트북 크롬 <code>connect.raspberrypi.com</code> 화면 공유 성공!</span></label>
+        </div>
+
+        <div class="table-wrap" style="margin-top:16px;">
+          <table class="pin-table">
+            <thead>
+              <tr>
+                <th>자주 생기는 문제</th>
+                <th>원인</th>
+                <th>3초 해결 방법</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Screen sharing 버튼이 안 보이고<br />Remote shell만 보여요</strong></td>
+                <td>OS가 구버전(Bullseye)이거나 X11 모드일 때</td>
+                <td><code>sudo raspi-config</code> → <code>6 Advanced Options</code> → <code>A6 Wayland</code> → <strong>Wayfire / labwc</strong> 선택 후 재부팅!</td>
+              </tr>
+              <tr>
+                <td><strong>원격 화면이 작은 모니터처럼<br />좁게 나와요</strong></td>
+                <td>작은 HDMI 모니터가 계속 꽂혀 있음</td>
+                <td>작은 HDMI 케이블을 빼고 <code>sudo raspi-config</code> → <code>Display Options</code> → <code>VNC Resolution</code>을 <strong>1920x1080</strong>으로 설정 후 재부팅!</td>
+              </tr>
+              <tr>
+                <td><strong>노트북에서 복사한 코드가<br />Ctrl+V로 안 붙여져요</strong></td>
+                <td>브라우저 보안상 원격 클립보드 동기화 필요</td>
+                <td>원격 화면 맨 위 바의 <strong><code>Clipboard</code> 버튼</strong>을 눌러 붙여넣기 한 뒤 Thonny에서 <code>Ctrl+V</code>!</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div style="max-width:1280px;margin:0 auto;padding:24px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:var(--text-muted);">
+      <div><strong>HW Convergence Lab</strong> · 라즈베리 파이 큰 화면 원격 접속 가이드 (Raspberry Pi Connect)</div>
+      <div style="display:flex;gap:14px;">
+        <a href="iot-dual-track.html">STEP 1 교과서 IoT</a>
+        <a href="index.html">STEP 2 기초 회로</a>
+        <a href="project-02.html">STEP 3 스마트 자판기</a>
+        <a href="lego-robot.html">STEP 4 레고 로봇</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/projects.js"></script>
+  <script>
+    (function () {
+      // Theme toggle
+      const themeBtn = document.getElementById("theme-toggle");
+      if (localStorage.getItem("hwlab-theme") === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      function syncTheme() {
+        if (themeBtn) themeBtn.textContent = document.documentElement.getAttribute("data-theme") === "dark" ? "☀️" : "🌙";
+      }
+      syncTheme();
+      if (themeBtn) {
+        themeBtn.addEventListener("click", () => {
+          const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", next);
+          localStorage.setItem("hwlab-theme", next);
+          syncTheme();
+        });
+      }
+
+      // Curriculum Switcher
+      const swBtn = document.getElementById("switcher-btn");
+      const swMenu = document.getElementById("switcher-menu");
+      if (swBtn && swMenu && typeof window.renderCurriculumSwitcher === "function") {
+        window.renderCurriculumSwitcher(swMenu, "remote-guide");
+        swBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const open = swMenu.classList.toggle("open");
+          swBtn.setAttribute("aria-expanded", String(open));
+        });
+        document.addEventListener("click", () => {
+          swMenu.classList.remove("open");
+          swBtn.setAttribute("aria-expanded", "false");
+        });
+      }
+
+      // Copy 3-line command
+      const copyBtn = document.getElementById("copy-all-cmd");
+      const toast = document.getElementById("toast");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", () => {
+          const cmd = "sudo apt update && sudo apt install rpi-connect\nrpi-connect on\nrpi-connect signin";
+          navigator.clipboard.writeText(cmd).then(() => {
+            if (toast) {
+              toast.textContent = "✅ 3줄 명령어가 클립보드에 복사되었습니다!";
+              toast.classList.add("show");
+              setTimeout(() => toast.classList.remove("show"), 2000);
+            }
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

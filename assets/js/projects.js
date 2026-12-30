@@ -26,6 +26,21 @@ window.HW_PROJECTS = [
     icon: "🌐"
   },
   {
+    id: "remote-guide",
+    track: "track-rpi",
+    stepCode: "사전",
+    number: "사전",
+    title: "라즈베리 파이 큰 화면 원격 접속 (Raspberry Pi Connect 4단계)",
+    shortTitle: "큰 화면 원격 접속 가이드",
+    subtitle: "작은 모니터 대신 노트북 크롬에서 FHD 화면 공유 따라하기",
+    status: "published",
+    difficulty: "사전 준비",
+    duration: "3분 완성",
+    tags: ["Raspberry Pi Connect", "원격 제어", "학교 와이파이"],
+    href: "remote-guide.html",
+    icon: "🖥️"
+  },
+  {
     id: "project-01",
     track: "track-rpi",
     stepCode: "STEP 2",
