@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>레고 로봇 &amp; AI 모빌리티 통합 허브 (RC카 · 얼굴인식 AI · 4족 보행 · BLE 컨트롤러) | HW Convergence Lab</title>
+  <meta name="description" content="Wonder Building Wukong 레고 RC카, MediaPipe 얼굴 랜드마크 AI 비례변환 제어, 8자유도 4족 보행 로봇개, micro:bit 웹블루투스 컨트롤러 v13을 통합 정리한 하드웨어·SW·AI 융합 실습 가이드." />
+
+  <!-- Fonts -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+  <!-- Prism.js & KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+
+  <!-- Shared Design System -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+
+  <style>
+    .lego-tracks-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .lego-track-card {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .lego-track-card.accent-yellow { border-top: 4px solid #eab308; }
+    .lego-track-card.accent-purple { border-top: 4px solid #8b5cf6; }
+    .lego-track-card.accent-teal   { border-top: 4px solid #0d9488; }
+    .lego-track-card.accent-blue   { border-top: 4px solid #2563eb; }
+    .lego-track-card h3 { margin: 0; font-size: 15px; font-weight: 800; }
+    .lego-track-card p  { margin: 0; font-size: 12.5px; color: var(--text-muted); line-height: 1.55; }
+
+    /* Launch Banner for microbit-controller v13 & Claude Artifact */
+    .controller-launch-bar {
+      margin-top: 16px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #fef9c3 0%, #eff6ff 100%);
+      border: 2px solid #eab308;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    [data-theme="dark"] .controller-launch-bar {
+      background: linear-gradient(135deg, rgba(234,179,8,0.16) 0%, rgba(37,99,235,0.16) 100%);
+    }
+    .controller-launch-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Interactive Gear Simulator */
+    .gear-sim-box {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 16px;
+      align-items: center;
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+    }
+    .gear-stage {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .gear-controls label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .gear-controls select {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+    }
+    .gear-stats-card {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    /* BLE Protocol Simulator */
+    .ble-mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .ble-mode-tabs button {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .ble-mode-tabs button.active {
+      background: #eab308;
+      border-color: #ca8a04;
+      color: #1e293b;
+    }
+    .ble-sim-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .ble-keys-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .ble-key-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 10px 8px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all .12s;
+    }
+    .ble-key-btn:hover {
+      border-color: #eab308;
+      background: rgba(234,179,8,0.12);
+      transform: translateY(-1px);
+    }
+    .ble-key-btn strong { font-size: 15px; font-family: "JetBrains Mono", monospace; }
+    .ble-key-btn span { font-size: 11px; color: var(--text-muted); font-weight: 700; }
+
+    .mb-board-mini {
+      background: #1e293b;
+      border: 2px solid #eab308;
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      color: #f8fafc;
+    }
+    .mb-matrix {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      width: 96px;
+      margin: 8px auto;
+      padding: 7px;
+      background: #0f172a;
+      border-radius: 8px;
+    }
+    .mb-dot { width: 12px; height: 12px; border-radius: 3px; background: #334155; }
+    .mb-dot.on { background: #ff3b30; box-shadow: 0 0 8px #ff3b30; }
+
+    /* Face AI Mapping Box */
+    .map-sim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 12px;
+      padding: 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+    }
+    .car-steer-vis {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      gap: 8px;
+    }
+    #map-car-steer {
+      font-size: 46px;
+      transition: transform .12s ease;
+    }
+
+    /* LiPo Voltage Bar */
+    .lipo-box {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+    }
+    .lipo-status {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: #0f172a;
+    }
+
+    .mini-code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 8px 12px;
+      border-radius: 10px 10px 0 0;
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 12px;
+    }
+    .mini-code-head .copy-code-btn {
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      border-radius: 7px;
+      padding: 4px 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    @media (max-width: 1020px) {
+      .lego-tracks-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 820px) {
+      .lego-tracks-grid, .gear-sim-box, .ble-sim-grid, .map-sim-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body data-project-id="lego-robot">
+
+  <!-- ==================== Top Header ==================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <div class="brand-logo" aria-hidden="true">⚡</div>
+        <div class="brand-text">
+          <span class="brand-title">HW Convergence Lab</span>
+          <span class="brand-sub">하드웨어·SW·AI 융합 실습 교과서 시리즈</span>
+        </div>
+      </a>
+
+      <nav class="top-nav-links" aria-label="커리큘럼 단계">
+        <a class="top-nav-link" href="iot-dual-track.html"><span class="nav-step-badge">STEP 1</span>교과서 IoT</a>
+        <a class="top-nav-link" href="index.html"><span class="nav-step-badge">STEP 2</span>기초 회로 · OLED</a>
+        <a class="top-nav-link" href="project-02.html"><span class="nav-step-badge">STEP 3</span>스마트 자판기</a>
+        <a class="top-nav-link active" href="lego-robot.html"><span class="nav-step-badge">STEP 4</span>레고 로봇 · AI</a>
+        <a class="top-nav-link" href="catalog.html"><span class="nav-step-badge is-lab">LAB</span>3D 도감</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="project-switcher">
+          <button id="switcher-btn" class="switcher-btn" type="button" aria-expanded="false" aria-controls="switcher-menu">
+            <span class="switcher-pill">커리큘럼</span>
+            <span>전체 목차</span>
+            <span aria-hidden="true">▾</span>
+          </button>
+          <div id="switcher-menu" class="switcher-menu" role="menu"></div>
+        </div>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="다크 모드로 전환" title="다크 모드">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== Main Shell ==================== -->
+  <div class="page-shell">
+    <!-- Sidebar TOC -->
+    <aside class="sidebar" aria-label="레고 로봇 목차">
+      <nav class="toc-card">
+        <div class="toc-title">레고 로봇 · AI 목차</div>
+        <ul class="toc-list">
+          <li><a class="toc-link active" href="#lego-overview"><span class="toc-num">01</span>레고 로봇 4대 트랙 &amp; 컨트롤러</a></li>
+          <li><a class="toc-link" href="#lego-hardware"><span class="toc-num">02</span>Wukong · Kitronik 배선 &amp; 안전</a></li>
+          <li><a class="toc-link" href="#lego-mechanics"><span class="toc-num">03</span>테크닉 5대 기계 구조 &amp; 기어비</a></li>
+          <li><a class="toc-link" href="#lego-ble"><span class="toc-num">04</span>웹블루투스 v13 UART 시뮬레이터</a></li>
+          <li><a class="toc-link" href="#lego-face-ai"><span class="toc-num">05</span>MediaPipe 얼굴 AI &amp; 비례변환</a></li>
+          <li><a class="toc-link" href="#lego-dog"><span class="toc-num">06</span>8자유도 4족 보행 로봇 &amp; 평가</a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-artifact-mini">
+        <h4>🎮 실제 로봇 조종하기</h4>
+        <p>아이폰(Bluefy) · PC/안드로이드(Chrome)에서 바로 마이크로비트와 연결하는 단독 웹블루투스 컨트롤러입니다.</p>
+        <a class="btn-mini" href="https://shinukhang.github.io/microbit-controller/" target="_blank" rel="noopener noreferrer">🚀 컨트롤러 v13 열기 ↗</a>
+      </div>
+
+      <div class="sidebar-artifact-mini">
+        <h4>✨ 교수자 융합 아티팩트</h4>
+        <p>어제 연결한 교수자 제작 Claude 아티팩트 학습 자료와 함께 확인하세요.</p>
+        <a class="btn-mini" href="https://claude.ai/artifact/MZhe1uQTnLqF6o8mv7BpdF" target="_blank" rel="noopener noreferrer">아티팩트 바로 열기 ↗</a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- Mobile Quick Jump -->
+      <nav class="mobile-toc" aria-label="빠른 이동">
+        <a href="#lego-overview">01 개요</a>
+        <a href="#lego-hardware">02 배선·안전</a>
+        <a href="#lego-mechanics">03 5대 기어</a>
+        <a href="#lego-ble">04 BLE v13</a>
+        <a href="#lego-face-ai">05 얼굴 AI</a>
+        <a href="#lego-dog">06 4족 로봇</a>
+      </nav>
+
+      <!-- ==================== 1. Overview & Launch Hub ==================== -->
+      <section id="lego-overview" class="hero-card">
+        <div class="hero-badges">
+          <span class="badge badge-amber">🤖 Wonder Building 32-in-1 · Wukong 보드</span>
+          <span class="badge badge-blue">📡 웹블루투스 컨트롤러 v13 연계</span>
+          <span class="badge badge-teal">🧠 MediaPipe 얼굴 AI · 8자유도 4족 보행</span>
+        </div>
+
+        <h1 class="hero-title">레고 로봇 &amp; Physical AI 모빌리티 통합 실습 허브</h1>
+        <p class="hero-subtitle">
+          <strong>마이크로비트 v2 + 레고 테크닉 + 확장 보드(Wukong / Kitronik 16 Servo)</strong>로 만드는 <strong>나만의 RC카 · 얼굴 랜드마크 AI 주행 · 8자유도 4족 보행 로봇개</strong>의 핵심 교안과
+          <strong>웹블루투스 UART 컨트롤러 v13</strong>(<a href="https://github.com/ShinUkhang/microbit-controller" target="_blank" rel="noopener noreferrer">ShinUkhang/microbit-controller</a>)을 한곳에 체계적으로 통합 정리했습니다.
+        </p>
+
+        <!-- 4 Track Cards -->
+        <div class="lego-tracks-grid">
+          <div class="lego-track-card accent-yellow">
+            <h3>🏎️ ① 레고 RC카 제작</h3>
+            <p>Wukong 보드(DC 2 + 서보 1)와 5대 레고 테크닉 기어 구조로 나만의 RC카를 설계하고 웹 블루투스로 주행합니다.</p>
+          </div>
+          <div class="lego-track-card accent-purple">
+            <h3>🧠 ② 얼굴인식 AI 제어</h3>
+            <p>Google MediaPipe 478개 얼굴 랜드마크로 고개 기울기·입 벌림을 감지해 비례변환(<code>map</code>)으로 RC카를 정밀 조종합니다.</p>
+          </div>
+          <div class="lego-track-card accent-teal">
+            <h3>🐕 ③ 4족 보행 로봇개</h3>
+            <p>바퀴에서 다족 보행으로! Kitronik 16 서보 보드 + MG90 8개 + 3D 프린팅 브래킷으로 재난 대응 8자유도 로봇을 제작합니다.</p>
+          </div>
+          <div class="lego-track-card accent-blue">
+            <h3>🎮 ④ 웹 BLE 컨트롤러</h3>
+            <p>별도 앱 설치 없이 스마트폰 브라우저에서 RC카·로봇개·허스키렌즈·크레인을 제어하고 초음파·튜닝 값을 실시간 수신합니다.</p>
+          </div>
+        </div>
+
+        <!-- Direct Launch Bar (Standalone window for iPhone Bluefy compatibility!) -->
+        <div class="controller-launch-bar">
+          <div style="flex:1;min-width:240px;">
+            <strong style="font-size:15.5px;display:block;margin-bottom:3px;color:#0f172a;">🎮 실물 로봇 조종 &amp; 교수자 융합 아티팩트 바로가기</strong>
+            <span style="font-size:12.5px;color:#334155;">
+              ※ 아이폰·아이패드 <strong>Bluefy 앱</strong>에서는 <code>iframe</code> 내부 블루투스 검색이 차단되므로 반드시 아래 <strong>단독 창 버튼</strong>으로 열어 주세요!
+            </span>
+          </div>
+          <div class="controller-launch-actions">
+            <a class="btn-primary" href="https://shinukhang.github.io/microbit-controller/" target="_blank" rel="noopener noreferrer">🚀 웹블루투스 컨트롤러 v13 열기 ↗</a>
+            <a class="btn-secondary" href="https://claude.ai/artifact/MZhe1uQTnLqF6o8mv7BpdF" target="_blank" rel="noopener noreferrer">✨ 교수자 융합 아티팩트 ↗</a>
+            <a class="btn-secondary" href="https://makecode.microbit.org/?lang=ko" target="_blank" rel="noopener noreferrer">🧩 MakeCode 새 프로젝트 ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 2. Hardware Wiring & Battery Safety ==================== -->
+      <section id="lego-hardware" class="guide-section">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Hardware Wiring &amp; Power Safety · 확장 보드 전기 흐름</div>
+            <h2 class="section-title">🔌 Wukong 보드 &amp; Kitronik 16 서보 배선·전원 안전 수칙</h2>
+            <p class="section-desc">
+              마이크로비트 단독 3V 핀은 전류가 작아(약 190mA) 모터를 직접 돌릴 수 없습니다.
+              반드시 <strong>배터리 전원을 따로 공급하는 전용 확장 보드(Wukong 또는 Kitronik)</strong>를 거쳐 <strong>신호(마이크로비트)와 동력 전원(배터리)을 분리</strong>해야 합니다!
+            </p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="pin-table">
+            <thead>
+              <tr>
+                <th>확장 보드</th>
+                <th>주요 적용 로봇</th>
+                <th>핵심 핀 연결 규칙 (색상 매칭 필수!)</th>
+                <th>⚠️ 코드 업로드 &amp; 전원 필수 주의사항</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="background:var(--primary-soft);">
+                <td><strong>Wukong 확장 보드</strong><br /><span style="font-size:12px;">(Wonder Building 32-in-1)</span></td>
+                <td>🏎️ 레고 RC카<br />🧠 얼굴인식 AI RC카<br />👁️ 허스키렌즈 카</td>
+                <td>
+                  • <strong>DC 모터</strong>: <code>M1</code>, <code>M2</code> 포트<br />
+                  • <strong>조향 서보 (S0)</strong>: <strong>주황→파랑(신호) · 빨강→빨강(VCC) · 갈색→검정(GND)</strong><br />
+                  • <strong>내장 네오픽셀 LED</strong>: <code>P16</code> 핀 (4개)
+                </td>
+                <td>
+                  • 배터리가 4칸이 되도록 틈틈이 USB 충전<br />
+                  • <strong>⚠️ 배터리 ON 상태에서 USB를 꽂으면 업로드 실패 가능 → 마이크로비트를 보드에서 분리 후 업로드!</strong>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Kitronik Compact<br />16 Servo Driver</strong></td>
+                <td>🐕 8자유도 4족 보행<br />로봇개 (MG90 × 8)</td>
+                <td>
+                  • <strong>MG90 서보 8개</strong>: 엉덩이 4개 + 무릎 4개 (<strong>갈색 선이 GND 쪽!</strong>)<br />
+                  • <strong>외부 배터리</strong>: 3.7V 1800mAh LiPo (<code>검정 −</code> / <code>빨강 +</code> 극성 확인!)
+                </td>
+                <td>
+                  • MakeCode 확장에서 <code>kitronik-i2c-16-servo</code> 추가<br />
+                  • 코드 업로드 전 반드시 <strong>확장 보드 전원 OFF</strong> 또는 분리!<br />
+                  • 360° 연속 회전 불량 서보는 조립 전 교체!
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Interactive 3.7V LiPo Voltage Safety Checker (from 4족 보행 교안 p.14, 19) -->
+        <div class="lipo-box">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+            <strong>🔋 4족 보행 3.7V 1800mAh 리튬 폴리머(LiPo) 배터리 안전 전압 시뮬레이터 (교안 p.14·19)</strong>
+            <label style="font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:8px;">
+              측정 전압:
+              <input id="lipo-volt-slider" type="range" min="2.80" max="4.20" step="0.05" value="3.85" />
+            </label>
+          </div>
+          <div id="lipo-volt-status" class="lipo-status"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 3. LEGO Technic 5 Mechanics & Gear Ratio Simulator ==================== -->
+      <section id="lego-mechanics" class="guide-section">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Mechanical Engineering · 레고 RC카 교안 p.28~34</div>
+            <h2 class="section-title">⚙️ 레고 테크닉 5대 기계 구조 &amp; 인터랙티브 기어비 시뮬레이터</h2>
+            <p class="section-desc">
+              같은 DC 모터라도 <strong>어떤 기어 구조를 쓰느냐에 따라 속도(RPM)와 힘(토크), 회전 방향</strong>이 완전히 달라집니다.
+              아래에서 구동 기어와 바퀴 기어의 톱니 수를 바꿔 보며 실제 회전 속도 차이를 눈으로 확인해 보세요!
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Dual-Gear Simulator -->
+        <div class="gear-sim-box">
+          <div class="gear-stage">
+            <svg viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="스퍼기어 기어비 회전 시뮬레이터">
+              <text x="86" y="20" fill="#b45309" font-size="11.5" font-weight="800" text-anchor="middle">구동 기어 (모터 축)</text>
+              <text x="248" y="20" fill="#1d4ed8" font-size="11.5" font-weight="800" text-anchor="middle">종동 기어 (바퀴 축)</text>
+              <g id="svg-gear-1"></g>
+              <g id="svg-gear-2"></g>
+            </svg>
+          </div>
+          <div class="gear-controls">
+            <label>
+              🟠 구동 기어(모터) 톱니 수:
+              <select id="gear-drive">
+                <option value="8">8T (소형)</option>
+                <option value="16">16T (중소형)</option>
+                <option value="24">24T (중형)</option>
+                <option value="40" selected>40T (대형 · 교안 예시)</option>
+              </select>
+            </label>
+            <label>
+              🔵 종동 기어(바퀴) 톱니 수:
+              <select id="gear-driven">
+                <option value="8">8T (소형)</option>
+                <option value="16">16T (중소형)</option>
+                <option value="24" selected>24T (중형 · 교안 예시)</option>
+                <option value="40">40T (대형)</option>
+              </select>
+            </label>
+            <label>
+              ⚡ 모터 회전 속도(RPM):
+              <input id="gear-rpm" type="range" min="20" max="120" value="60" />
+            </label>
+            <div id="gear-stats" class="gear-stats-card"></div>
+          </div>
+        </div>
+
+        <!-- 5 LEGO Technic Mechanisms Table -->
+        <div class="table-wrap" style="margin-top:16px;">
+          <table class="pin-table">
+            <thead>
+              <tr>
+                <th>기계 구조</th>
+                <th>동력 전달 원리</th>
+                <th>수학·물리 특징</th>
+                <th>RC카·로봇 실전 활용</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. 스퍼기어 (Spur)</strong></td>
+                <td>평행한 두 축에 톱니를 맞물려 동력 전달</td>
+                <td>속도비 \(=\dfrac{N_{\text{구동}}}{N_{\text{종동}}}\) (예: \(40 \div 24 \approx 1.67\text{배}\)), 반대 방향 회전</td>
+                <td>주행 기록 단축용 <strong>가속 기어</strong> 또는 오르막용 <strong>감속 기어</strong></td>
+              </tr>
+              <tr>
+                <td><strong>2. 베벨기어 (Bevel)</strong></td>
+                <td>원뿔형 톱니를 직각으로 맞물림</td>
+                <td>회전축의 방향을 <strong>90° 직각</strong>으로 전환</td>
+                <td>세로 배치 모터를 가로 바퀴 축으로 연결</td>
+              </tr>
+              <tr>
+                <td><strong>3. 웜기어 (Worm)</strong></td>
+                <td>나사(웜) 1회전 → 웜휠 톱니 1칸 이동</td>
+                <td>초대형 감속비(강한 토크) + <strong>역방향 구동 불가(자동 잠금)</strong></td>
+                <td>무거운 집게·리프트·크레인 팔 고정</td>
+              </tr>
+              <tr>
+                <td><strong>4. 랙과 피니언</strong></td>
+                <td>원형 기어(피니언)가 직선 톱니(랙)를 밀고 당김</td>
+                <td><strong>회전 운동 → 좌우 직선 운동</strong> 변환</td>
+                <td><strong>서보모터(S0)로 RC카 앞바퀴 조향!</strong></td>
+              </tr>
+              <tr>
+                <td><strong>5. 풀리 구조 (Pulley)</strong></td>
+                <td>고무 밴드·벨트로 떨어진 두 바퀴 축 연결</td>
+                <td>같은 방향 회전 · 과부하 시 미끄러져 모터 보호</td>
+                <td>기어가 닿지 않는 먼 축까지 동력 전달</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== 4. Web Bluetooth v13 UART Protocol Simulator ==================== -->
+      <section id="lego-ble" class="guide-section">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Web Bluetooth UART v13 · ShinUkhang/microbit-controller 통합</div>
+            <h2 class="section-title">📡 웹 블루투스 컨트롤러 v13 통신 규격 &amp; 인터랙티브 프로토콜 시뮬레이터</h2>
+            <p class="section-desc">
+              <a href="https://github.com/ShinUkhang/microbit-controller" target="_blank" rel="noopener noreferrer">microbit-controller v13</a>은
+              <strong>Nordic UART BLE 서비스(<code>6e400001-...</code>)</strong>로 브라우저에서 1글자 명령(<code>w\n</code>, <code>1\n</code> 등)을 보내고,
+              마이크로비트로부터 <strong>초음파 거리(<code>D:12</code>) · 자동정지(<code>S:1</code>) · 허스키 튜닝값(<code>V:17,20,0</code>)</strong>을 되돌려 받는 양방향 통신 구조입니다.
+            </p>
+          </div>
+          <a class="btn-primary" href="https://shinukhang.github.io/microbit-controller/" target="_blank" rel="noopener noreferrer" style="white-space:nowrap;">🚀 실물 컨트롤러 열기 ↗</a>
+        </div>
+
+        <div class="callout" style="margin-bottom:14px;">
+          <div class="callout-title">✅ 블루투스 연결 실패 0%를 위한 필수 3단계 체크리스트</div>
+          1. MakeCode 확장에서 <strong><code>bluetooth</code></strong> 추가 (⚠️ 기본 <code>radio</code> 확장과 동시 사용 불가!)<br />
+          2. MakeCode 우측 상단 톱니바퀴(프로젝트 설정) → <strong><code>No Pairing Required (페어링 불필요)</code> 반드시 ON!</strong><br />
+          3. 접속 브라우저: <strong>PC·안드로이드 = Chrome</strong> / <strong>아이폰·아이패드 = Bluefy 앱</strong> (Safari는 Web Bluetooth 미지원!)
+        </div>
+
+        <!-- Mode Selector -->
+        <div class="ble-mode-tabs" role="tablist">
+          <button class="active" data-ble-mode="rc" type="button">🏎️ RC카 모드</button>
+          <button data-ble-mode="dog" type="button">🐕 로봇개 모드</button>
+          <button data-ble-mode="husky" type="button">👁️ 허스키렌즈 AI 모드</button>
+          <button data-ble-mode="crane" type="button">🏗️ 집게 크레인 모드</button>
+        </div>
+
+        <div class="ble-sim-grid">
+          <div>
+            <div id="ble-keys-grid" class="ble-keys-grid"></div>
+            <div style="margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--surface-alt);border:1px solid var(--border);font-size:12.5px;">
+              <div id="ble-tx-packet" style="margin-bottom:4px;"></div>
+              <div id="ble-action-desc" style="color:var(--text-muted);"></div>
+              <div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);">
+                <label style="display:flex;align-items:center;gap:8px;font-weight:700;">
+                  📡 가상 앞 장애물 거리(cm):
+                  <input id="ble-sonar-dist" type="range" min="2" max="40" value="18" />
+                </label>
+                <div id="ble-sonar-status" style="margin-top:4px;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-board-mini">
+            <div style="font-size:11.5px;color:#fde047;font-weight:800;">micro:bit 수신 LED 미리보기</div>
+            <div id="ble-mb-matrix" class="mb-matrix"></div>
+            <div style="font-size:11.5px;color:#cbd5e1;margin-top:6px;">
+              <strong>TX 피드백 규격:</strong><br />
+              <span id="ble-rx-hint" style="color:#38bdf8;"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sample Wukong + BLE UART Code -->
+        <div class="mini-code-head">
+          <span>Wukong RC카 블루투스 UART 수신 핵심 로직 (MakeCode JavaScript / TypeScript)</span>
+          <button class="copy-code-btn" data-copy-target="code-wukong-ble" type="button">📋 복사</button>
+        </div>
+        <pre style="margin:0;border-radius:0 0 12px 12px;"><code id="code-wukong-ble" class="language-javascript">// MakeCode 확장 추가: bluetooth, wukong (프로젝트 설정: No Pairing Required ON!)
+let cmd = ""
+bluetooth.startUartService()
+
+bluetooth.onUartDataReceived(serial.delimiters(Delimiters.NewLine), function () {
+    cmd = bluetooth.uartReadUntil(serial.delimiters(Delimiters.NewLine)).trim()
+    if (cmd == "w") {
+        wuKong.setServoAngle(wuKong.ServoTypeList._180, wuKong.ServoList.S0, 90)
+        wuKong.setAllMotor(80, 80)     // 직진 (만약 제자리 회전하면 한쪽 모터 부호를 -80으로 반전!)
+    } else if (cmd == "s") {
+        wuKong.setAllMotor(-70, -70)   // 후진
+    } else if (cmd == "a") {
+        wuKong.setServoAngle(wuKong.ServoTypeList._180, wuKong.ServoList.S0, 60)
+        wuKong.setAllMotor(70, 70)     // 좌회전
+    } else if (cmd == "d") {
+        wuKong.setServoAngle(wuKong.ServoTypeList._180, wuKong.ServoList.S0, 120)
+        wuKong.setAllMotor(70, 70)     // 우회전
+    } else if (cmd == "x") {
+        wuKong.stopAllMotor()          // 즉시 정지
+    }
+})</code></pre>
+      </section>
+
+      <!-- ==================== 5. MediaPipe Face AI & Linear Mapping Simulator ==================== -->
+      <section id="lego-face-ai" class="guide-section">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Physical AI Vision · 얼굴인식 AI 제어 교안 p.5~33</div>
+            <h2 class="section-title">🧠 MediaPipe 478 얼굴 랜드마크 AI &amp; 비례변환(Map) 주행 제어</h2>
+            <p class="section-desc">
+              카메라가 실시간으로 추출한 <strong>478개 얼굴 랜드마크</strong> 값을 웹앱이 <strong>19자리 블루투스 문자열(앞 8개×2자리 + 뒤 3개×1자리)</strong>로 마이크로비트에 보내면,
+              <strong>비례변환(Linear Mapping)</strong> 공식으로 고개 기울기에 비례해 서보 각도와 모터 속력을 부드럽게 제어합니다!
+            </p>
+          </div>
+        </div>
+
+        <div class="formula-box" style="margin-bottom:14px;">
+          $$y = y_{\min} + \frac{x - x_{\min}}{x_{\max} - x_{\min}} \times (y_{\max} - y_{\min})$$
+        </div>
+
+        <!-- Interactive Face AI Mapping Simulator -->
+        <div class="map-sim-grid">
+          <div>
+            <label style="display:block;font-size:13px;font-weight:700;margin-bottom:10px;">
+              👤 얼굴 좌·우 이동 (X: 0~99, 중앙 50) → 서보 조향각:
+              <input id="map-face-x" type="range" min="0" max="99" value="50" style="width:100%;" />
+            </label>
+            <label style="display:block;font-size:13px;font-weight:700;margin-bottom:10px;">
+              ↕️ 얼굴 위·아래 이동 (Y: 0~99, 위=전진 / 아래=후진) → 모터 속력:
+              <input id="map-face-y" type="range" min="0" max="99" value="25" style="width:100%;" />
+            </label>
+            <label style="display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;">
+              😮 입 벌림 감지 (17번째 자리):
+              <select id="map-mouth" style="padding:4px 8px;border-radius:7px;font-weight:700;">
+                <option value="0" selected>0 (입 다물음 · 주행 허용)</option>
+                <option value="1">1 (입 벌림 · 긴급 정지!)</option>
+              </select>
+            </label>
+            <div id="map-lofi-packet" style="margin-top:10px;font-size:12px;"></div>
+          </div>
+
+          <div class="car-steer-vis">
+            <div id="map-car-steer" aria-hidden="true">🏎️</div>
+            <div id="map-output" style="font-size:12.5px;line-height:1.65;width:100%;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 6. 8-DOF Quadruped Robot Dog & Evaluation Rubric ==================== -->
+      <section id="lego-dog" class="guide-section">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Quadruped Mobility · 4족 보행 모빌리티 교안 (6차시)</div>
+            <h2 class="section-title">🐕 바퀴에서 다족 보행으로: 8자유도 4족 보행 로봇개 &amp; 수행평가 기준</h2>
+            <p class="section-desc">
+              계단·잔해가 많은 재난 현장에서는 바퀴(Wheel)보다 다리(Legged) 로봇이 훨씬 유리합니다.
+              <strong>MG90 메탈 서보 8개(엉덩이 4 + 무릎 4)</strong>와 <strong>3D 프린팅 레고 브래킷 3종</strong>을 결합해 8자유도(8-DOF) 보행 메커니즘을 탐구합니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="fourpin-grid" style="margin-top:0;">
+          <div class="pin-role-card vcc">
+            <div class="pin-role-head">
+              <span class="pin-role-name">1~2차시 · 8자유도 조립</span>
+              <span class="bcm-pill bcm-power">MG90 × 8</span>
+            </div>
+            <p>3D 출력 부품(<strong>서보 브래킷 4 · 3L 빔 4 · 7L 빔 4</strong>) + 레고 프레임 5×7(3개)로 엉덩이·무릎 관절 조립. 조립 전 <code>joo.is/mbmbmb</code> 로봇개 기본 코드 먼저 업로드해 90° 정렬!</p>
+          </div>
+
+          <div class="pin-role-card trig">
+            <div class="pin-role-head">
+              <span class="pin-role-name">3차시 · 보행 원리 &amp; BLE</span>
+              <span class="bcm-pill bcm-gpio">컨트롤러 로봇개 모드</span>
+            </div>
+            <p>대각선 두 다리를 번갈아 드는 트롯(Trot) 보행 원리 탐구. 웹블루투스 컨트롤러의 <code>1~6</code> 키로 속도·보폭·장애물 넘기·낮은 걸음 튜닝!</p>
+          </div>
+
+          <div class="pin-role-card echo">
+            <div class="pin-role-head">
+              <span class="pin-role-name">4~5차시 · HW/SW 최적화</span>
+              <span class="bcm-pill bcm-gpio">코스 주행 검증</span>
+            </div>
+            <p>출발(S)→도착(F) 장애물 코스 테스트 후 무게중심·마찰력(고무줄·발 패드)·보폭 각도를 반복 수정하며 주행 기록 단축!</p>
+          </div>
+
+          <div class="pin-role-card gnd">
+            <div class="pin-role-head">
+              <span class="pin-role-name">평가 3대 요소 (교안 공통)</span>
+              <span class="bcm-pill bcm-gnd">수행평가 루브릭</span>
+            </div>
+            <p>① <strong>디자인·알고리즘 창의성</strong> ② <strong>코스 주행 시간(전 과정 영상 검증)</strong> ③ <strong>HW/SW 문제해결 제작 일지</strong> 기록!</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==================== Footer ==================== -->
+  <footer class="site-footer">
+    <div style="max-width:1280px;margin:0 auto;padding:24px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:var(--text-muted);">
+      <div>
+        <strong>HW Convergence Lab</strong> · 레고 로봇 &amp; AI 모빌리티 통합 실습 허브 (참고: 상암고 성원경 교사 RC카/얼굴인식 교안 &amp; <a href="https://github.com/ShinUkhang/microbit-controller" target="_blank" rel="noopener noreferrer">microbit-controller v13</a>)
+      </div>
+      <div style="display:flex;gap:14px;">
+        <a href="iot-dual-track.html">STEP 1 교과서 IoT</a>
+        <a href="index.html">STEP 2 기초 회로</a>
+        <a href="project-02.html">STEP 3 스마트 자판기</a>
+        <a href="catalog.html">LAB 3D 도감</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-javascript.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="assets/js/projects.js"></script>
+  <script src="assets/js/lego-robot-sim.js"></script>
+</body>
+</html>

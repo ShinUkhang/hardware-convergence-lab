@@ -3,9 +3,10 @@
  * 모든 페이지의 상단 [전체 학습 목차] 드롭다운과 시리즈 로드맵에 자동 반영됩니다.
  */
 window.HW_CURRICULUM_TRACKS = [
-  { id: "track-iot", label: "📘 Track 1 · 교과서 사물 인터넷 (입문 · 개념)" },
-  { id: "track-rpi", label: "⚡ Track 2 · 라즈베리 파이 4 실물 제작 (회로 · 데이터)" },
-  { id: "track-lab", label: "🧊 Track 3 · 부품 3D 스튜디오 & AI 융합" }
+  { id: "track-iot",  label: "📘 Track 1 · 교과서 사물 인터넷 (입문 · 개념)" },
+  { id: "track-rpi",  label: "⚡ Track 2 · 라즈베리 파이 4 실물 제작 (회로 · 데이터)" },
+  { id: "track-lego", label: "🤖 Track 3 · 레고 로봇 & Physical AI 모빌리티" },
+  { id: "track-lab",  label: "🧊 Track 4 · 부품 3D 스튜디오 & AI 융합" }
 ];
 
 window.HW_PROJECTS = [
@@ -70,6 +71,36 @@ window.HW_PROJECTS = [
     icon: "📐"
   },
   {
+    id: "lego-robot",
+    track: "track-lego",
+    stepCode: "STEP 4",
+    number: "STEP 4",
+    title: "레고 로봇 & AI 모빌리티 통합 허브 (RC카 · 얼굴 AI · 4족 보행)",
+    shortTitle: "레고 로봇 · AI 모빌리티",
+    subtitle: "Wukong RC카 · 5대 기어 · MediaPipe 얼굴 AI · 8자유도 로봇개 · BLE v13",
+    status: "published",
+    difficulty: "로봇·AI 융합",
+    duration: "6차시",
+    tags: ["Wukong", "레고 테크닉", "MediaPipe", "4족 보행", "Web Bluetooth"],
+    href: "lego-robot.html",
+    icon: "🤖"
+  },
+  {
+    id: "ble-controller",
+    track: "track-lego",
+    stepCode: "BLE",
+    number: "BLE",
+    title: "micro:bit 웹블루투스 컨트롤러 v13 (단독 실행)",
+    shortTitle: "웹블루투스 컨트롤러 v13 ↗",
+    subtitle: "RC카 · 로봇개 · 허스키렌즈 · 크레인 실물 BLE UART 조종기",
+    status: "published",
+    difficulty: "실물 조종",
+    duration: "상시 도구",
+    tags: ["Web Bluetooth", "Bluefy", "UART"],
+    href: "https://shinukhang.github.io/microbit-controller/",
+    icon: "🎮"
+  },
+  {
     id: "catalog",
     track: "track-lab",
     stepCode: "LAB",
@@ -87,8 +118,8 @@ window.HW_PROJECTS = [
   {
     id: "project-03",
     track: "track-rpi",
-    stepCode: "STEP 4",
-    number: "STEP 4",
+    stepCode: "예정",
+    number: "예정",
     title: "심화 제어 · 온습도 센서 + DC 팬모터 스마트 쿨러",
     shortTitle: "심화 제어 · 스마트 쿨러",
     subtitle: "트랜지스터/릴레이 스위칭 회로와 외부 전원 분리 원리",
@@ -102,8 +133,8 @@ window.HW_PROJECTS = [
   {
     id: "project-04",
     track: "track-rpi",
-    stepCode: "STEP 5",
-    number: "STEP 5",
+    stepCode: "예정",
+    number: "예정",
     title: "보안 IoT · NFC/RFID 태그 스마트 출입 통제 시스템",
     shortTitle: "보안 IoT · NFC 출입 통제",
     subtitle: "PN532 근거리 무선 통신과 전자기 유도 원리 탐구",
@@ -131,6 +162,8 @@ window.renderCurriculumSwitcher = function (menuEl, currentId) {
     html += items
       .map((p) => {
         const isActive = p.id === currentId;
+        const isExternal = /^https?:\/\//i.test(p.href);
+        const extAttr = isExternal ? `target="_blank" rel="noopener noreferrer"` : "";
         const badge =
           p.status === "published"
             ? `<span class="status-tag live">실습 가능</span>`
@@ -138,13 +171,13 @@ window.renderCurriculumSwitcher = function (menuEl, currentId) {
         const codeClass =
           p.stepCode === "LAB"
             ? "is-lab"
-            : p.stepCode === "도안"
+            : p.stepCode === "도안" || p.stepCode === "BLE"
             ? "is-tool"
             : p.status !== "published"
             ? "is-soon"
             : "";
         return `
-          <a class="switcher-item ${isActive ? "active" : ""}" href="${p.href}">
+          <a class="switcher-item ${isActive ? "active" : ""}" href="${p.href}" ${extAttr}>
             <span class="switcher-item-icon">${p.icon}</span>
             <div class="switcher-item-info">
               <div class="switcher-item-title">
