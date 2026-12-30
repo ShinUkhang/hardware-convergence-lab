@@ -239,7 +239,16 @@ window.HW_CREATIVE_COMBOS = [
     extraParts: ["I2C OLED (Project 01)", "파란 LED + 220Ω 저항"],
     flow: "NFC 카드 태그(1차) + 터치 4자리 비밀번호(2차) → 라즈베리 파이 검증 → 서보모터 잠금장치 90° 개방 & OLED 출입 로그 출력",
     wiringPoint: "PN532(주소 0x24)와 OLED(주소 0x3C)를 같은 I2C 버스(Pin 3·5)에 병렬 공유하고, TTP229(SCL/SDO)와 서보모터 SG90(PWM)을 연결합니다.",
-    challenge: "비밀번호 3회 오입력 시 파란 LED 깜빡임 경보 + 침입 시도 시각을 파일로 자동 저장하는 보안 로거로 확장해 보세요!"
+    challenge: "비밀번호 3회 오입력 시 파란 LED 깜빡임 경보 + 침입 시도 시각을 파일로 자동 저장하는 보안 로거로 확장해 보세요!",
+    pinConnections: [
+      { comp: "PN532 NFC (+OLED 공유)", compPin: "VCC / GND", rpiPin: 1, rpiPin2: 6, bcm: "3.3V / GND", wire: "주황·검정", hex: "#f97316", role: "I2C 전원 폐회로" },
+      { comp: "PN532 NFC (+OLED 공유)", compPin: "SDA / SCL", rpiPin: 3, rpiPin2: 5, bcm: "GPIO 2 / 3", wire: "파랑·초록", hex: "#2563eb", role: "I2C 통신 (0x24 & 0x3C)" },
+      { comp: "TTP229 16키 터치", compPin: "VCC / GND", rpiPin: 17, rpiPin2: 9, bcm: "3.3V / GND", wire: "주황·검정", hex: "#f97316", role: "터치패드 전원" },
+      { comp: "TTP229 16키 터치", compPin: "SCL / SDO", rpiPin: 11, rpiPin2: 13, bcm: "GPIO 17 / 27", wire: "보라·노랑", hex: "#7c3aed", role: "16키 디지털 입력" },
+      { comp: "SG90 서보모터 (잠금)", compPin: "VCC(빨) / GND(갈)", rpiPin: 2, rpiPin2: 14, bcm: "5V / GND", wire: "빨강·갈색", hex: "#dc2626", role: "모터 5V 동력 전원" },
+      { comp: "SG90 서보모터 (잠금)", compPin: "PWM(주황)", rpiPin: 32, bcm: "GPIO 12 (PWM)", wire: "주황", hex: "#ea580c", role: "잠금 0°↔90° 각도 제어" },
+      { comp: "파란 LED (+220Ω)", compPin: "긴다리(+) / (-)", rpiPin: 12, rpiPin2: 20, bcm: "GPIO 18 / GND", wire: "하늘·검정", hex: "#0284c7", role: "오입력 경보 출력" }
+    ]
   },
   {
     num: "02",
@@ -250,7 +259,16 @@ window.HW_CREATIVE_COMBOS = [
     extraParts: ["I2C OLED (Project 01)", "초음파 센서 HC-SR04"],
     flow: "MQ 가스센서(AO) + PCF8591 내장 조도/온도 → I2C 8비트 디지털 변환(0~255) → 임계치 초과 시 1채널 릴레이 '딸깍' ON (환기 팬 작동) & OLED 실시간 경고",
     wiringPoint: "MQ 가스센서 AO 출력을 PCF8591의 AIN0에 연결하고, PCF8591(0x48)과 OLED(0x3C)를 I2C로 연결해 아날로그 값을 정밀하게 읽습니다.",
-    challenge: "초음파 센서로 교실에 사람이 있는지 확인해, 사람이 있을 때만 릴레이 환기 모드를 강하게 작동시키는 에너지 절약 로직을 추가하세요!"
+    challenge: "초음파 센서로 교실에 사람이 있는지 확인해, 사람이 있을 때만 릴레이 환기 모드를 강하게 작동시키는 에너지 절약 로직을 추가하세요!",
+    pinConnections: [
+      { comp: "PCF8591 ADC (+OLED)", compPin: "VCC / GND", rpiPin: 1, rpiPin2: 6, bcm: "3.3V / GND", wire: "주황·검정", hex: "#f97316", role: "ADC·OLED 3.3V 전원" },
+      { comp: "PCF8591 ADC (+OLED)", compPin: "SDA / SCL", rpiPin: 3, rpiPin2: 5, bcm: "GPIO 2 / 3", wire: "파랑·초록", hex: "#2563eb", role: "I2C 통신 (0x48 & 0x3C)" },
+      { comp: "MQ 가스센서", compPin: "VCC / GND", rpiPin: 2, rpiPin2: 9, bcm: "5V / GND", wire: "빨강·검정", hex: "#dc2626", role: "히터 5V 전원 공급" },
+      { comp: "MQ 가스센서 → PCF8591", compPin: "AO → AIN0", rpiPin: null, bcm: "모듈 간 직결", wire: "노랑", hex: "#ca8a04", role: "아날로그 가스 농도 입력" },
+      { comp: "1채널 릴레이 (환기팬)", compPin: "VCC / GND", rpiPin: 4, rpiPin2: 14, bcm: "5V / GND", wire: "빨강·검정", hex: "#dc2626", role: "릴레이 코일 5V 전원" },
+      { comp: "1채널 릴레이 (환기팬)", compPin: "IN (제어)", rpiPin: 11, bcm: "GPIO 17", wire: "초록", hex: "#16a34a", role: "환기팬 ON/OFF 스위칭" },
+      { comp: "HC-SR04 초음파 (선택)", compPin: "TRIG / ECHO", rpiPin: 16, rpiPin2: 18, bcm: "GPIO 23 / 24", wire: "보라·하늘", hex: "#7c3aed", role: "교실 재실 여부 감지" }
+    ]
   },
   {
     num: "03",
@@ -261,7 +279,16 @@ window.HW_CREATIVE_COMBOS = [
     extraParts: ["초음파 센서 HC-SR04", "I2C OLED"],
     flow: "조이스틱 X·Y 아날로그(PCF8591) + 버튼 B → 스텝모터 360° 좌우 회전 + 서보모터 상하 틸트 → 초음파 센서 거리 스캔 결과를 OLED 레이더로 표시",
     wiringPoint: "조이스틱 X/Y를 PCF8591(AIN0/AIN1)에 연결해 중앙값(~128) 대비 기울기에 따라 스텝모터 방향과 서보모터 각도를 실시간 매핑합니다.",
-    challenge: "조이스틱 버튼(B)을 누르면 수동 모드 ↔ 자동 180° 레이더 스캔 모드로 전환되어 가장 가까운 물체 방향을 자동으로 조준하게 만들어 보세요!"
+    challenge: "조이스틱 버튼(B)을 누르면 수동 모드 ↔ 자동 180° 레이더 스캔 모드로 전환되어 가장 가까운 물체 방향을 자동으로 조준하게 만들어 보세요!",
+    pinConnections: [
+      { comp: "PCF8591 ADC", compPin: "VCC/GND · SDA/SCL", rpiPin: 1, rpiPin2: 3, bcm: "Pin 1·6 / GPIO 2·3(Pin 3·5)", wire: "주황·파랑", hex: "#2563eb", role: "I2C 아날로그 변환" },
+      { comp: "Keyes 조이스틱", compPin: "VRx/VRy → AIN0/1", rpiPin: 17, rpiPin2: 9, bcm: "3.3V / GND + ADC 직결", wire: "노랑·초록", hex: "#ca8a04", role: "X·Y 기울기 아날로그 입력" },
+      { comp: "Keyes 조이스틱 버튼", compPin: "SW (누름)", rpiPin: 11, bcm: "GPIO 17", wire: "보라", hex: "#7c3aed", role: "수동↔자동 스캔 전환" },
+      { comp: "SG90 서보 (상하 틸트)", compPin: "5V / GND / PWM", rpiPin: 2, rpiPin2: 32, bcm: "5V / Pin 14 / GPIO 12", wire: "빨강·주황", hex: "#ea580c", role: "초음파 상하 각도 조절" },
+      { comp: "28BYJ-48 스텝 (ULN2003)", compPin: "IN1 / IN2", rpiPin: 29, rpiPin2: 31, bcm: "GPIO 5 / 6", wire: "초록·파랑", hex: "#16a34a", role: "360° 좌우 회전 코일 A/B" },
+      { comp: "28BYJ-48 스텝 (ULN2003)", compPin: "IN3 / IN4", rpiPin: 33, rpiPin2: 35, bcm: "GPIO 13 / 19", wire: "노랑·주황", hex: "#0891b2", role: "360° 좌우 회전 코일 C/D" },
+      { comp: "28BYJ-48 스텝 전원", compPin: "5V / GND", rpiPin: 4, rpiPin2: 20, bcm: "5V / GND", wire: "빨강·검정", hex: "#dc2626", role: "스텝모터 5V 동력" }
+    ]
   },
   {
     num: "04",
@@ -272,7 +299,16 @@ window.HW_CREATIVE_COMBOS = [
     extraParts: ["브레드보드", "220Ω 저항"],
     flow: "로터리 엔코더 회전 또는 IR 리모컨 숫자 입력 → 74HC595 시프트 레지스터(3핀)로 4자리 7세그먼트 카운트다운 표시 → 종료 시 스텝모터로 알림 깃발/커튼 자동 개폐",
     wiringPoint: "로터리 엔코더(CLK·DT·SW)로 분/초를 직관적으로 조절하고, 74HC595의 DATA·CLOCK·LATCH 단 3핀으로 7세그먼트 숫자를 멀티플렉싱 출력합니다.",
-    challenge: "리모컨의 OK 버튼으로 일시정지/재개, 방향키로 스텝모터 블라인드 높이를 미세 조절하는 스마트 교실 컨트롤러로 완성해 보세요!"
+    challenge: "리모컨의 OK 버튼으로 일시정지/재개, 방향키로 스텝모터 블라인드 높이를 미세 조절하는 스마트 교실 컨트롤러로 완성해 보세요!",
+    pinConnections: [
+      { comp: "로터리 엔코더", compPin: "+ / GND", rpiPin: 1, rpiPin2: 6, bcm: "3.3V / GND", wire: "주황·검정", hex: "#f97316", role: "엔코더 3.3V 전원" },
+      { comp: "로터리 엔코더", compPin: "CLK / DT", rpiPin: 11, rpiPin2: 13, bcm: "GPIO 17 / 27", wire: "노랑·초록", hex: "#16a34a", role: "좌/우 회전 펄스 입력" },
+      { comp: "로터리 엔코더 버튼", compPin: "SW", rpiPin: 15, bcm: "GPIO 22", wire: "보라", hex: "#7c3aed", role: "타이머 시작/일시정지" },
+      { comp: "IR 적외선 수신기", compPin: "DAT (신호)", rpiPin: 12, rpiPin2: 9, bcm: "GPIO 18 / GND (3.3V Pin 17)", wire: "하늘·검정", hex: "#0284c7", role: "리모컨 적외선 코드 수신" },
+      { comp: "74HC595 + 7세그먼트", compPin: "DATA / CLOCK", rpiPin: 16, rpiPin2: 18, bcm: "GPIO 23 / 24", wire: "파랑·초록", hex: "#2563eb", role: "직렬 데이터 & 클럭" },
+      { comp: "74HC595 + 7세그먼트", compPin: "LATCH", rpiPin: 22, rpiPin2: 14, bcm: "GPIO 25 / GND", wire: "주황·검정", hex: "#ea580c", role: "숫자 출력 래치 신호" },
+      { comp: "28BYJ-48 스텝 (블라인드)", compPin: "IN1~4 · 5V/GND", rpiPin: 29, rpiPin2: 31, bcm: "GPIO 5·6·13·19 (Pin 29·31·33·35)", wire: "4색 점퍼", hex: "#dc2626", role: "종료 시 블라인드 개폐" }
+    ]
   },
   {
     num: "05",
@@ -283,7 +319,15 @@ window.HW_CREATIVE_COMBOS = [
     extraParts: ["파란 LED + 220Ω 저항", "I2C OLED"],
     flow: "가변저항 회전(0~3.3V) → PCF8591(0~255) → LED 밝기 PWM 제어 + 1자리 7세그먼트(0~9 단계) 표시 → 최대치(9단계) 초과 시 릴레이로 안전 차단!",
     wiringPoint: "가변저항 가운데 핀을 PCF8591 AIN0에 연결하고, 읽은 값 `val`을 `level = int(val / 255 * 9)`로 매핑해 PWM 듀티 사이클과 7세그먼트를 동시에 제어합니다.",
-    challenge: "PCF8591 보드 내장 조도센서(CdS)와 결합해 어두워지면 자동으로 LED 밝기를 높여주는 스마트 자동 가로등 모드를 추가해 보세요!"
+    challenge: "PCF8591 보드 내장 조도센서(CdS)와 결합해 어두워지면 자동으로 LED 밝기를 높여주는 스마트 자동 가로등 모드를 추가해 보세요!",
+    pinConnections: [
+      { comp: "10kΩ 가변저항", compPin: "양끝(1·3번) → 3.3V/GND", rpiPin: 1, rpiPin2: 6, bcm: "3.3V / GND", wire: "주황·검정", hex: "#f97316", role: "전압 분배 기준 전원" },
+      { comp: "가변저항 → PCF8591", compPin: "가운데(2번) → AIN0", rpiPin: null, bcm: "모듈 간 직결", wire: "노랑", hex: "#ca8a04", role: "0~3.3V 아날로그 전압" },
+      { comp: "PCF8591 ADC", compPin: "SDA / SCL", rpiPin: 3, rpiPin2: 5, bcm: "GPIO 2 / 3 (3.3V Pin 17)", wire: "파랑·초록", hex: "#2563eb", role: "I2C 8비트(0~255) 읽기" },
+      { comp: "파란 LED (+220Ω)", compPin: "긴다리(+) / (-)", rpiPin: 12, rpiPin2: 14, bcm: "GPIO 18 (PWM) / GND", wire: "하늘·검정", hex: "#0284c7", role: "PWM 밝기 무단 조절" },
+      { comp: "74HC595 + 1자리 7세그먼트", compPin: "DATA / CLK / LATCH", rpiPin: 16, rpiPin2: 18, bcm: "GPIO 23 / 24 / 25(Pin 22)", wire: "초록·파랑·보라", hex: "#7c3aed", role: "0~9 밝기 단계 숫자 표시" },
+      { comp: "1채널 릴레이 (안전 차단)", compPin: "IN / 5V / GND", rpiPin: 11, rpiPin2: 2, bcm: "GPIO 17 / 5V(Pin 2) / Pin 20", wire: "초록·빨강", hex: "#dc2626", role: "9단계 과부하 시 자동 차단" }
+    ]
   },
   {
     num: "06",
@@ -294,7 +338,15 @@ window.HW_CREATIVE_COMBOS = [
     extraParts: ["I2C OLED (Project 01)", "파란 LED + 220Ω 저항"],
     flow: "수위 센서(S) 아날로그 전압 → PCF8591 ADC(0~255) 변환 → 빗물/침수 감지 시 서보모터로 창문 자동 닫힘 + 위험 수위 도달 시 릴레이로 배수 펌프 가동 & OLED 경보",
     wiringPoint: "수위 센서의 S 핀을 PCF8591 AIN0에, VCC를 3.3V에 연결하고, 수위 단계(안전/주의/위험)에 따라 서보모터 각도와 릴레이 출력을 분리 제어합니다.",
-    challenge: "시간에 따른 수위 상승 속도(기울기 Δy/Δt)를 계산해, 단순 수위가 아니라 '폭우로 급격히 차오르는 상황'을 조기 경보하는 데이터 과학 알고리즘을 구현해 보세요!"
+    challenge: "시간에 따른 수위 상승 속도(기울기 Δy/Δt)를 계산해, 단순 수위가 아니라 '폭우로 급격히 차오르는 상황'을 조기 경보하는 데이터 과학 알고리즘을 구현해 보세요!",
+    pinConnections: [
+      { comp: "수위 센서 (Keyes)", compPin: "VCC / GND", rpiPin: 1, rpiPin2: 6, bcm: "3.3V / GND", wire: "주황·검정", hex: "#f97316", role: "수위 센서 3.3V 전원" },
+      { comp: "수위 센서 → PCF8591", compPin: "S (신호) → AIN0", rpiPin: null, bcm: "모듈 간 직결", wire: "노랑", hex: "#ca8a04", role: "수위 비례 아날로그 전압" },
+      { comp: "PCF8591 ADC (+OLED)", compPin: "SDA / SCL", rpiPin: 3, rpiPin2: 5, bcm: "GPIO 2 / 3 (3.3V Pin 17)", wire: "파랑·초록", hex: "#2563eb", role: "I2C 0~255 측정 & OLED 표시" },
+      { comp: "SG90 서보 (창문 개폐)", compPin: "5V / GND / PWM", rpiPin: 2, rpiPin2: 32, bcm: "5V / Pin 14 / GPIO 12", wire: "빨강·주황", hex: "#ea580c", role: "빗물 감지 시 창문 0° 닫힘" },
+      { comp: "1채널 릴레이 (배수 펌프)", compPin: "IN / 5V / GND", rpiPin: 11, rpiPin2: 4, bcm: "GPIO 17 / 5V(Pin 4) / Pin 20", wire: "초록·빨강", hex: "#dc2626", role: "위험 수위 시 펌프 ON" },
+      { comp: "파란 LED (+220Ω 경보)", compPin: "긴다리(+) / (-)", rpiPin: 12, rpiPin2: 9, bcm: "GPIO 18 / GND", wire: "하늘·검정", hex: "#0284c7", role: "침수 위험 점멸 경보" }
+    ]
   }
 ];
 

@@ -958,14 +958,109 @@
     const aiGrid = document.getElementById("ai-ds-grid");
 
     if (comboGrid && window.HW_CREATIVE_COMBOS) {
-      comboGrid.innerHTML = window.HW_CREATIVE_COMBOS.map((c) => {
-        const partChips = c.parts.map((pid) => {
-          const p = PARTS.find((x) => x.id === pid);
-          return p
-            ? `<button type="button" class="combo-part-chip" data-jump-part="${p.id}">🧊 ${p.name}</button>`
-            : "";
-        }).join("");
+      // Raspberry Pi 4 40-pin physical layout (Top row = even 2..40, Bottom row = odd 1..39)
+      const RPI_POWER_5V = new Set([2, 4]);
+      const RPI_POWER_3V = new Set([1, 17]);
+      const RPI_GND = new Set([6, 9, 14, 20, 25, 30, 34, 39]);
+
+      function buildMini40PinHeader(comboIdx, conns) {
+        const pinMap = {};
+        (conns || []).forEach((row, rIdx) => {
+          [row.rpiPin, row.rpiPin2].forEach((pn) => {
+            if (pn) pinMap[pn] = { hex: row.hex, label: `${row.comp} (${row.compPin})`, rIdx };
+          });
+        });
+
+        const renderRow = (nums) =>
+          nums
+            .map((n) => {
+              const hit = pinMap[n];
+              const baseType = RPI_POWER_5V.has(n)
+                ? "p-5v"
+                : RPI_POWER_3V.has(n)
+                ? "p-3v"
+                : RPI_GND.has(n)
+                ? "p-gnd"
+                : "p-gpio";
+              const activeStyle = hit ? `style="--pin-hex:${hit.hex};"` : "";
+              const title = hit ? `Pin ${n}: ${hit.label}` : `Pin ${n}`;
+              return `<span class="mini40-pin ${baseType}${hit ? " is-used" : ""}" data-cidx="${comboIdx}" data-pin="${n}" ${activeStyle} title="${title}">${n}</span>`;
+            })
+            .join("");
+
+        const evenPins = Array.from({ length: 20 }, (_, i) => (i + 1) * 2);
+        const oddPins = Array.from({ length: 20 }, (_, i) => i * 2 + 1);
+
+        return `
+          <div class="mini40-wrap">
+            <div class="mini40-head">
+              <span>🍓 라즈베리 파이 4 실제 40핀 헤더 (빛나는 번호에 점퍼선 꽂기!)</span>
+              <span class="mini40-legend"><i style="background:#dc2626"></i>5V <i style="background:#f97316"></i>3.3V <i style="background:#334155"></i>GND <i style="background:#2563eb"></i>신호</span>
+            </div>
+            <div class="mini40-board">
+              <div class="mini40-row">${renderRow(evenPins)}</div>
+              <div class="mini40-row">${renderRow(oddPins)}</div>
+            </div>
+            <div class="mini40-callout" id="mini40-callout-${comboIdx}">
+              👆 아래 배선 표의 행이나 위 빛나는 핀 번호를 클릭하면 꽂아야 할 위치가 반짝입니다!
+            </div>
+          </div>
+        `;
+      }
+
+      comboGrid.innerHTML = window.HW_CREATIVE_COMBOS.map((c, idx) => {
+        const usedParts = c.parts.map((pid) => PARTS.find((x) => x.id === pid)).filter(Boolean);
+        const partChips = usedParts
+          .map((p) => `<button type="button" class="combo-part-chip" data-jump-part="${p.id}">🧊 ${p.name}</button>`)
+          .join("");
         const extraChips = c.extraParts.map((ep) => `<span class="combo-extra-chip">+ ${ep}</span>`).join("");
+
+        // Real-photo visual assembly strip: [Input/Module real photos] -> [RPi 4B] -> [Actuator real photos]
+        const inputPhotos = usedParts.filter((p) => p.category !== "actuator" && p.category !== "wiring");
+        const outputPhotos = usedParts.filter((p) => p.category === "actuator");
+        const photoTile = (p, roleTag) => `
+          <button type="button" class="combo-photo-node" data-jump-part="${p.id}" title="${p.name} 3D로 자세히 보기">
+            <span class="combo-node-tag">${roleTag}</span>
+            <img src="${p.photo}" alt="${p.name} 실물 사진" loading="lazy" />
+            <span class="combo-node-name">${p.name.split("(")[0].trim()}</span>
+          </button>
+        `;
+
+        const realPhotoStrip = `
+          <div class="combo-visual-strip">
+            <div class="combo-visual-group">
+              ${inputPhotos.map((p) => photoTile(p, "입력·센서")).join("")}
+            </div>
+            <span class="combo-visual-arrow" aria-hidden="true">➜</span>
+            <div class="combo-photo-node is-rpi">
+              <span class="combo-node-tag">두뇌 (GPIO)</span>
+              <img src="assets/images/parts/part_rpi4.jpg" alt="라즈베리 파이 4B" loading="lazy" />
+              <span class="combo-node-name">라즈베리 파이 4B</span>
+            </div>
+            <span class="combo-visual-arrow" aria-hidden="true">➜</span>
+            <div class="combo-visual-group">
+              ${outputPhotos.map((p) => photoTile(p, "출력·구동")).join("")}
+            </div>
+          </div>
+        `;
+
+        const pinRowsHtml = (c.pinConnections || [])
+          .map((row, rIdx) => {
+            const pinBadge = row.rpiPin
+              ? `Pin ${row.rpiPin}${row.rpiPin2 ? ` · Pin ${row.rpiPin2}` : ""}`
+              : "모듈 직결";
+            return `
+              <tr class="pin-guide-row" data-cidx="${idx}" data-p1="${row.rpiPin || ""}" data-p2="${row.rpiPin2 || ""}" data-desc="${row.comp} [${row.compPin}] ↔ ${pinBadge} (${row.bcm}) · ${row.wire} 점퍼선">
+                <td><strong>${row.comp}</strong><br /><span style="font-size:11px;color:var(--text-muted);">${row.compPin}</span></td>
+                <td><span class="wire-dot" style="background:${row.hex};"></span>${row.wire}</td>
+                <td><code>${pinBadge}</code><br /><span style="font-size:11px;color:var(--text-muted);">${row.bcm}</span></td>
+                <td>${row.role}</td>
+              </tr>
+            `;
+          })
+          .join("");
+
+        const isOpenDefault = idx === 0;
 
         return `
           <article class="combo-card">
@@ -974,20 +1069,98 @@
               <span class="pill pill-neutral">${c.difficulty} · ${c.time}</span>
             </div>
             <h3>${c.title}</h3>
+
+            <!-- Real-Photo Assembly Preview Strip -->
+            ${realPhotoStrip}
+
             <div class="combo-parts-row">${partChips}${extraChips}</div>
             <div class="combo-flow-box">
               <div class="flow-path-label">⚡ 조립 &amp; 동작 흐름 (입력 → 처리 → 출력)</div>
               <div>${c.flow}</div>
             </div>
             <p class="combo-detail"><strong>🔌 핵심 배선 포인트:</strong> ${c.wiringPoint}</p>
+
+            <!-- Interactive Real Pin-Plugging Drawer -->
+            <button type="button" class="combo-pin-toggle${isOpenDefault ? " open" : ""}" data-pin-toggle="${idx}">
+              <span>🔌 실제 핀 꽂기 &amp; 40핀 헤더 미리보기 (${(c.pinConnections || []).length}개 배선)</span>
+              <span class="toggle-arrow">${isOpenDefault ? "▲ 접기" : "▼ 펼치기"}</span>
+            </button>
+            <div class="combo-pin-drawer${isOpenDefault ? " open" : ""}" id="combo-pin-drawer-${idx}">
+              ${buildMini40PinHeader(idx, c.pinConnections)}
+              <div class="combo-pin-table-wrap">
+                <table class="combo-pin-table">
+                  <thead>
+                    <tr>
+                      <th>부품 · 핀</th>
+                      <th>점퍼선</th>
+                      <th>라즈베리 파이 핀</th>
+                      <th>전기·신호 역할</th>
+                    </tr>
+                  </thead>
+                  <tbody>${pinRowsHtml}</tbody>
+                </table>
+              </div>
+            </div>
+
             <div class="concept-tip">💡 <strong>학생 창작 확장 미션:</strong> ${c.challenge}</div>
           </article>
         `;
       }).join("");
 
       comboGrid.addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-jump-part]");
-        if (btn) selectPart(btn.dataset.jumpPart, true);
+        // 1) Jump to 3D viewer on part chip or real-photo click
+        const jumpBtn = e.target.closest("[data-jump-part]");
+        if (jumpBtn) {
+          selectPart(jumpBtn.dataset.jumpPart, true);
+          return;
+        }
+
+        // 2) Expand/collapse pin-plugging drawer
+        const togBtn = e.target.closest("[data-pin-toggle]");
+        if (togBtn) {
+          const idx = togBtn.dataset.pinToggle;
+          const drawer = document.getElementById(`combo-pin-drawer-${idx}`);
+          if (drawer) {
+            const nowOpen = drawer.classList.toggle("open");
+            togBtn.classList.toggle("open", nowOpen);
+            const arrow = togBtn.querySelector(".toggle-arrow");
+            if (arrow) arrow.textContent = nowOpen ? "▲ 접기" : "▼ 펼치기";
+          }
+          return;
+        }
+
+        // 3) Highlight pins on 40-pin mini header when clicking a wiring row
+        const row = e.target.closest(".pin-guide-row");
+        if (row) {
+          const cidx = row.dataset.cidx;
+          const p1 = row.dataset.p1;
+          const p2 = row.dataset.p2;
+          const drawer = document.getElementById(`combo-pin-drawer-${cidx}`);
+          if (drawer) {
+            drawer.querySelectorAll(".pin-guide-row").forEach((r) => r.classList.toggle("is-active", r === row));
+            drawer.querySelectorAll(".mini40-pin").forEach((pinEl) => {
+              const pn = pinEl.dataset.pin;
+              pinEl.classList.toggle("is-pulse", (p1 && pn === p1) || (p2 && pn === p2));
+            });
+            const callout = document.getElementById(`mini40-callout-${cidx}`);
+            if (callout) callout.innerHTML = `📍 <strong>꽂기 안내:</strong> ${row.dataset.desc}`;
+          }
+          return;
+        }
+
+        // 4) Clicking a glowing pin directly highlights its matching row
+        const pinEl = e.target.closest(".mini40-pin.is-used");
+        if (pinEl) {
+          const cidx = pinEl.dataset.cidx;
+          const pn = pinEl.dataset.pin;
+          const drawer = document.getElementById(`combo-pin-drawer-${cidx}`);
+          if (drawer) {
+            const matchingRow = Array.from(drawer.querySelectorAll(".pin-guide-row")).find(
+              (r) => r.dataset.p1 === pn || r.dataset.p2 === pn
+            );
+            if (matchingRow) matchingRow.click();
+          }
+        }
       });
     }
 

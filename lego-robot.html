@@ -250,11 +250,237 @@
       cursor: pointer;
     }
 
+    /* ===== Upgraded Claude Artifact: Physical AI 로봇 3D 가이드 ===== */
+    .pai-shell {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid #eab308;
+      background: var(--surface);
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
+      margin-bottom: 24px;
+    }
+    .pai-header {
+      background: #FFD000;
+      color: #14120B;
+      padding: 22px 24px 0;
+    }
+    .pai-header h2 {
+      margin: 0 0 4px;
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: #14120B;
+    }
+    .pai-header p {
+      margin: 0 0 16px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #292524;
+    }
+    .pai-robot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .pai-robot-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 2px solid #14120B;
+      background: #FFE878;
+      color: #14120B;
+      text-align: left;
+      cursor: pointer;
+      transition: all .15s ease;
+    }
+    .pai-robot-btn:hover { background: #FFF2A8; transform: translateY(-1px); }
+    .pai-robot-btn.active {
+      background: #14120B;
+      color: #ffffff;
+    }
+    .pai-robot-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #14120B;
+      color: #FFD000;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .pai-robot-btn.active .pai-robot-num {
+      background: #FFD000;
+      color: #14120B;
+    }
+    .pai-robot-meta strong { display: block; font-size: 15px; font-weight: 800; line-height: 1.25; }
+    .pai-robot-meta span   { display: block; font-size: 12px; opacity: 0.85; margin-top: 2px; }
+
+    .pai-mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pai-mode-tab {
+      border: none;
+      background: #E2B800;
+      color: #14120B;
+      padding: 10px 18px;
+      border-radius: 12px 12px 0 0;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background .15s;
+    }
+    .pai-mode-tab:hover { background: #F4CC16; }
+    .pai-mode-tab.active {
+      background: var(--surface);
+      color: var(--text);
+    }
+    .pai-stage-body {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      padding: 18px;
+      background: var(--surface);
+    }
+    .pai-canvas-card {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+    }
+    #pai-3d-canvas { width: 100%; height: 390px; cursor: grab; }
+    #pai-3d-canvas:active { cursor: grabbing; }
+    .pai-canvas-overlay {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      font-size: 11.5px;
+    }
+    .pai-canvas-hint {
+      background: rgba(15, 23, 42, 0.78);
+      color: #f8fafc;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    #pai-reset-cam {
+      pointer-events: auto;
+      border: none;
+      background: rgba(255, 255, 255, 0.92);
+      color: #0f172a;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 11.5px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    .pai-panel-kicker {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    .pai-parts-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .pai-part-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      text-align: left;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 12.5px;
+    }
+    .pai-part-btn span { font-size: 11px; color: var(--text-muted); font-family: "JetBrains Mono", monospace; }
+    .pai-part-btn.active {
+      border-color: #eab308;
+      background: rgba(234, 179, 8, 0.16);
+    }
+    .pai-part-info {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+    .pai-step-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pai-step-pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .pai-step-pill.active { background: #14120B; color: #FFD000; border-color: #14120B; }
+    .pai-action-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .pai-act-btn {
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .pai-act-btn.active { background: #FFD000; color: #14120B; border-color: #14120B; }
+    .pai-block-stack { display: flex; flex-direction: column; gap: 5px; }
+    .pai-blk {
+      padding: 7px 10px;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 2px 0 rgba(0,0,0,0.2);
+    }
+    .pai-blk.cat-basic { background: #1e90ff; }
+    .pai-blk.cat-radio { background: #e3008c; }
+    .pai-blk.cat-logic { background: #008272; }
+    .pai-blk.cat-var   { background: #dc143c; }
+    .pai-code-pre {
+      margin: 0;
+      padding: 10px 12px;
+      border-radius: 0 0 10px 10px;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      line-height: 1.55;
+      max-height: 190px;
+      overflow: auto;
+    }
+
     @media (max-width: 1020px) {
-      .lego-tracks-grid { grid-template-columns: repeat(2, 1fr); }
+      .lego-tracks-grid, .pai-stage-body { grid-template-columns: 1fr; }
     }
     @media (max-width: 820px) {
-      .lego-tracks-grid, .gear-sim-box, .ble-sim-grid, .map-sim-grid { grid-template-columns: 1fr; }
+      .lego-tracks-grid, .gear-sim-box, .ble-sim-grid, .map-sim-grid, .pai-robot-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -300,7 +526,8 @@
       <nav class="toc-card">
         <div class="toc-title">레고 로봇 · AI 목차</div>
         <ul class="toc-list">
-          <li><a class="toc-link active" href="#lego-overview"><span class="toc-num">01</span>레고 로봇 4대 트랙 &amp; 컨트롤러</a></li>
+          <li><a class="toc-link active" href="#pai-3d-guide"><span class="toc-num">00</span>✨ Physical AI 로봇 3D 가이드</a></li>
+          <li><a class="toc-link" href="#lego-overview"><span class="toc-num">01</span>레고 로봇 4대 트랙 &amp; 컨트롤러</a></li>
           <li><a class="toc-link" href="#lego-hardware"><span class="toc-num">02</span>Wukong · Kitronik 배선 &amp; 안전</a></li>
           <li><a class="toc-link" href="#lego-mechanics"><span class="toc-num">03</span>테크닉 5대 기계 구조 &amp; 기어비</a></li>
           <li><a class="toc-link" href="#lego-ble"><span class="toc-num">04</span>웹블루투스 v13 UART 시뮬레이터</a></li>
@@ -316,9 +543,9 @@
       </div>
 
       <div class="sidebar-artifact-mini">
-        <h4>✨ 교수자 융합 아티팩트</h4>
-        <p>어제 연결한 교수자 제작 Claude 아티팩트 학습 자료와 함께 확인하세요.</p>
-        <a class="btn-mini" href="https://claude.ai/artifact/MZhe1uQTnLqF6o8mv7BpdF" target="_blank" rel="noopener noreferrer">아티팩트 바로 열기 ↗</a>
+        <h4>✨ 원본 Claude 아티팩트</h4>
+        <p>이 페이지 상단에 3D로 완전 통합·업그레이드된 원본 아티팩트 링크입니다.</p>
+        <a class="btn-mini" href="https://claude.ai/artifact/MZhe1uQTnLqF6o8mv7BpdF" target="_blank" rel="noopener noreferrer">원본 아티팩트 보기 ↗</a>
       </div>
     </aside>
 
@@ -327,13 +554,73 @@
 
       <!-- Mobile Quick Jump -->
       <nav class="mobile-toc" aria-label="빠른 이동">
+        <a href="#pai-3d-guide">✨ 3D 가이드</a>
         <a href="#lego-overview">01 개요</a>
         <a href="#lego-hardware">02 배선·안전</a>
         <a href="#lego-mechanics">03 5대 기어</a>
         <a href="#lego-ble">04 BLE v13</a>
         <a href="#lego-face-ai">05 얼굴 AI</a>
-        <a href="#lego-dog">06 4족 로봇</a>
       </nav>
+
+      <!-- ==================== 0. Upgraded Claude Artifact: Physical AI 로봇 3D 가이드 ==================== -->
+      <section id="pai-3d-guide" class="pai-shell">
+        <div class="pai-header">
+          <h2>Physical AI 로봇 3D 가이드</h2>
+          <p>부품을 눌러 확인하고, 단계별로 조립하고, 직접 움직여 보세요. (4대 로봇 × 360° 인터랙티브 3D 내장판)</p>
+
+          <!-- 4 Robot Selector Cards -->
+          <div class="pai-robot-grid">
+            <button type="button" class="pai-robot-btn active" data-pai-robot="dog">
+              <span class="pai-robot-num">1</span>
+              <span class="pai-robot-meta">
+                <strong>4족 보행 로봇</strong>
+                <span>서보 8개로 걷는 레고 로봇개</span>
+              </span>
+            </button>
+            <button type="button" class="pai-robot-btn" data-pai-robot="rc">
+              <span class="pai-robot-num">2</span>
+              <span class="pai-robot-meta">
+                <strong>레고 RC카</strong>
+                <span>DC모터·서보 + 블루투스 조종</span>
+              </span>
+            </button>
+            <button type="button" class="pai-robot-btn" data-pai-robot="husky">
+              <span class="pai-robot-num">3</span>
+              <span class="pai-robot-meta">
+                <strong>허스키렌즈 AI RC카</strong>
+                <span>AI 카메라로 선 따라가기 · 빨강 정지 · 노랑 감속</span>
+              </span>
+            </button>
+            <button type="button" class="pai-robot-btn" data-pai-robot="ultra">
+              <span class="pai-robot-num">+</span>
+              <span class="pai-robot-meta">
+                <strong>초음파·라인트레이서</strong>
+                <span>추가 활동: 선 따라 달리다 장애물 앞 멈춤</span>
+              </span>
+            </button>
+          </div>
+
+          <!-- 4 Interactive Mode Tabs -->
+          <div class="pai-mode-tabs" role="tablist">
+            <button type="button" class="pai-mode-tab active" data-pai-tab="parts">🔍 부품 찾기</button>
+            <button type="button" class="pai-mode-tab" data-pai-tab="assemble">🧱 조립하기</button>
+            <button type="button" class="pai-mode-tab" data-pai-tab="run">🕹️ 작동 보기</button>
+            <button type="button" class="pai-mode-tab" data-pai-tab="code">💻 코딩</button>
+          </div>
+        </div>
+
+        <!-- 3D Viewport + Interactive Side Panel -->
+        <div class="pai-stage-body">
+          <div class="pai-canvas-card">
+            <div id="pai-3d-canvas" aria-label="인터랙티브 3D 로봇 뷰어"></div>
+            <div class="pai-canvas-overlay">
+              <span class="pai-canvas-hint">🖱️ 드래그: 360° 회전 · 휠: 확대/축소 · 부품 클릭: 강조</span>
+              <button id="pai-reset-cam" type="button">↺ 시점 초기화</button>
+            </div>
+          </div>
+          <div id="pai-side-panel"></div>
+        </div>
+      </section>
 
       <!-- ==================== 1. Overview & Launch Hub ==================== -->
       <section id="lego-overview" class="hero-card">
@@ -752,7 +1039,9 @@ bluetooth.onUartDataReceived(serial.delimiters(Delimiters.NewLine), function () 
   <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-javascript.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
   <script src="assets/js/projects.js"></script>
   <script src="assets/js/lego-robot-sim.js"></script>
+  <script src="assets/js/lego-robot-3d.js"></script>
 </body>
 </html>
