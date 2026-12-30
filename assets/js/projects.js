@@ -1,30 +1,39 @@
 /**
- * HW Convergence Lab - 확장 가능한 프로젝트 시리즈 레지스트리
- * 추후 Project 02, 03, 04... 를 추가할 때 이 배열에 항목을 등록하면
- * 모든 페이지의 상단 네비게이션과 시리즈 목록에 자동 반영됩니다.
+ * HW Convergence Lab — 체계적 커리큘럼 레지스트리 & 통합 드롭다운 렌더러
+ * 모든 페이지의 상단 [전체 학습 목차] 드롭다운과 시리즈 로드맵에 자동 반영됩니다.
  */
+window.HW_CURRICULUM_TRACKS = [
+  { id: "track-iot", label: "📘 Track 1 · 교과서 사물 인터넷 (입문 · 개념)" },
+  { id: "track-rpi", label: "⚡ Track 2 · 라즈베리 파이 4 실물 제작 (회로 · 데이터)" },
+  { id: "track-lab", label: "🧊 Track 3 · 부품 3D 스튜디오 & AI 융합" }
+];
+
 window.HW_PROJECTS = [
   {
-    id: "catalog",
-    number: "3D",
-    title: "보유 부품 16종 3D 도감 · 창작 조합 6선 · AI 융합",
-    shortTitle: "3D 부품 도감 & AI 융합",
-    subtitle: "실제 보유 부품 16종 360° 3D 모델, 창작 조합 6선, AI·데이터 과학 적용 방안",
+    id: "iot-dual",
+    track: "track-iot",
+    stepCode: "STEP 1",
+    number: "STEP 1",
+    title: "천재 정보(p.18~35) 교과서 IoT — 마이크로비트 × 라즈베리 파이",
+    shortTitle: "교과서 IoT (마이크로비트×RPi)",
+    subtitle: "앞·뒷면 15종 해부 · 블록코딩 놀이터 · 4대 실습 2영역 비교",
     status: "published",
-    difficulty: "전체 공통",
-    duration: "상시 참고",
-    tags: ["3D 뷰어", "부품 16종", "창작 조합", "Physical AI", "Data Science"],
-    href: "catalog.html",
-    icon: "🧊"
+    difficulty: "고등 정보 1단원",
+    duration: "4차시",
+    tags: ["천재교과서", "micro:bit", "블록코딩", "Raspberry Pi 4", "Blynk"],
+    href: "iot-dual-track.html",
+    icon: "🌐"
   },
   {
     id: "project-01",
-    number: "01",
-    title: "초음파 센서 + LED + OLED 스마트 전광판",
-    shortTitle: "초음파·LED·OLED 전광판",
-    subtitle: "거리 측정, 조건 제어, I2C 디스플레이 출력과 기초 전기·물리 원리",
+    track: "track-rpi",
+    stepCode: "STEP 2",
+    number: "STEP 2",
+    title: "기초 회로 · 초음파 + LED + OLED 스마트 전광판",
+    shortTitle: "기초 회로 · 초음파 OLED",
+    subtitle: "전기(폐회로)·신호 흐름 · 배선도면 · GPIO 40핀 · I2C 좌표",
     status: "published",
-    difficulty: "입문 · 기초",
+    difficulty: "기초 · 입문",
     duration: "50~90분",
     tags: ["HC-SR04", "LED", "I2C OLED", "GPIO", "옴의 법칙"],
     href: "index.html",
@@ -32,54 +41,124 @@ window.HW_PROJECTS = [
   },
   {
     id: "project-02",
-    number: "02",
-    title: "스마트 자판기 재고·판매량 측정 시스템 (교과서 1단원)",
-    shortTitle: "스마트 자판기 재고·판매량",
-    subtitle: "초음파 재고 감지 + SG90 서보 배출 + CSV 판매 데이터 분석 & 포맥스 제작 가이드",
+    track: "track-rpi",
+    stepCode: "STEP 3",
+    number: "STEP 3",
+    title: "실전 제작 · 스마트 자판기 재고·판매량 시스템",
+    shortTitle: "실전 제작 · 스마트 자판기",
+    subtitle: "초음파 재고 수식 · SG90 서보 배출 · CSV 분석 · 대체 재료 5종",
     status: "published",
-    difficulty: "초급 · 교과서 연계",
+    difficulty: "교과서 연계",
     duration: "90분",
     tags: ["SG90 Servo", "HC-SR04", "OLED", "CSV 데이터", "포맥스 5T"],
     href: "project-02.html",
     icon: "🥤"
   },
   {
-    id: "iot-dual",
-    number: "IoT",
-    title: "천재 정보 교과서(p.18~35) IoT — 마이크로비트 vs 라즈베리 파이 2영역",
-    shortTitle: "교과서 IoT (마이크로비트×RPi)",
-    subtitle: "손뼉 전등·식당 호출·보행 신호등·어르신 안전 4대 실습 2영역 비교 & 듀얼 시뮬레이터",
+    id: "blueprint-vending",
+    track: "track-rpi",
+    stepCode: "도안",
+    number: "도안",
+    title: "포맥스 5T 1:1 실측 절단 도안 (A4 가로 3장 인쇄용)",
+    shortTitle: "포맥스 5T 1:1 절단 도안",
+    subtitle: "붙이고 칼로 자르는 mm 정밀 도안 · 전 부품 타공 위치 포함",
     status: "published",
-    difficulty: "고등 정보 · 1단원",
-    duration: "4차시",
-    tags: ["천재교과서", "micro:bit", "Raspberry Pi 4", "Wi-Fi", "Blynk"],
-    href: "iot-dual-track.html",
-    icon: "🌐"
+    difficulty: "제작 도면",
+    duration: "인쇄용",
+    tags: ["A4 1:1", "포맥스 5T", "부품 타공", "인쇄"],
+    href: "blueprint-vending.html",
+    icon: "📐"
+  },
+  {
+    id: "catalog",
+    track: "track-lab",
+    stepCode: "LAB",
+    number: "LAB",
+    title: "보유 부품 16종 3D 도감 · 창작 조합 6선 · AI 융합",
+    shortTitle: "3D 부품 도감 · AI 융합",
+    subtitle: "배경 제거 실물 16종 360° 3D 모델 · 창작 조합 · AI 이상탐지",
+    status: "published",
+    difficulty: "상시 참고",
+    duration: "도감·AI",
+    tags: ["3D 뷰어", "부품 16종", "창작 조합", "Physical AI", "Data Science"],
+    href: "catalog.html",
+    icon: "🧊"
   },
   {
     id: "project-03",
-    number: "03",
-    title: "온습도 센서 + DC 팬모터 스마트 쿨러",
-    shortTitle: "DC 팬모터 스마트 쿨러",
+    track: "track-rpi",
+    stepCode: "STEP 4",
+    number: "STEP 4",
+    title: "심화 제어 · 온습도 센서 + DC 팬모터 스마트 쿨러",
+    shortTitle: "심화 제어 · 스마트 쿨러",
     subtitle: "트랜지스터/릴레이 스위칭 회로와 외부 전원 분리 원리",
     status: "upcoming",
     difficulty: "중급",
     duration: "90분",
-    tags: ["DHT22", "DC Fan", "트랜지스터", "모터 드라이버"],
-    href: "#series-roadmap",
+    tags: ["DHT22", "DC Fan", "릴레이", "외부 전원"],
+    href: "index.html#series-roadmap",
     icon: "🌀"
   },
   {
     id: "project-04",
-    number: "04",
-    title: "NFC/RFID 태그 스마트 출입 통제 시스템",
-    shortTitle: "NFC/RFID 출입 시스템",
-    subtitle: "SPI/I2C 근거리 무선 통신과 전자기 유도 원리 탐구",
+    track: "track-rpi",
+    stepCode: "STEP 5",
+    number: "STEP 5",
+    title: "보안 IoT · NFC/RFID 태그 스마트 출입 통제 시스템",
+    shortTitle: "보안 IoT · NFC 출입 통제",
+    subtitle: "PN532 근거리 무선 통신과 전자기 유도 원리 탐구",
     status: "upcoming",
     difficulty: "중급",
     duration: "90분",
-    tags: ["RC522/PN532", "SPI", "전자기 유도", "IoT"],
-    href: "#series-roadmap",
+    tags: ["PN532 NFC", "I2C/SPI", "전자기 유도", "보안 IoT"],
+    href: "index.html#series-roadmap",
     icon: "💳"
   }
 ];
+
+/**
+ * 모든 페이지에서 동일한 체계적 커리큘럼 드롭다운을 렌더링하는 공용 함수
+ */
+window.renderCurriculumSwitcher = function (menuEl, currentId) {
+  if (!menuEl || !Array.isArray(window.HW_PROJECTS)) return;
+  const tracks = window.HW_CURRICULUM_TRACKS || [];
+  let html = "";
+
+  tracks.forEach((tr) => {
+    const items = window.HW_PROJECTS.filter((p) => p.track === tr.id);
+    if (!items.length) return;
+    html += `<div class="switcher-menu-header">${tr.label}</div>`;
+    html += items
+      .map((p) => {
+        const isActive = p.id === currentId;
+        const badge =
+          p.status === "published"
+            ? `<span class="status-tag live">실습 가능</span>`
+            : `<span class="status-tag soon">예정</span>`;
+        const codeClass =
+          p.stepCode === "LAB"
+            ? "is-lab"
+            : p.stepCode === "도안"
+            ? "is-tool"
+            : p.status !== "published"
+            ? "is-soon"
+            : "";
+        return `
+          <a class="switcher-item ${isActive ? "active" : ""}" href="${p.href}">
+            <span class="switcher-item-icon">${p.icon}</span>
+            <div class="switcher-item-info">
+              <div class="switcher-item-title">
+                <span class="switcher-step-code ${codeClass}">${p.stepCode}</span>
+                <span>${p.shortTitle}</span>
+                ${badge}
+              </div>
+              <div class="switcher-item-desc">${p.subtitle}</div>
+            </div>
+          </a>
+        `;
+      })
+      .join("");
+  });
+
+  menuEl.innerHTML = html;
+};

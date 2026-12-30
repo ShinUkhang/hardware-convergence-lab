@@ -57,30 +57,8 @@ function initProjectSwitcher() {
   const menu = document.getElementById("switcher-menu");
   const roadmapGrid = document.getElementById("roadmap-grid");
 
-  if (menu && projects.length) {
-    const itemsHtml = projects
-      .map((p) => {
-        const isActive = p.id === currentId;
-        const badge =
-          p.status === "published"
-            ? `<span class="status-tag live">실습 가능</span>`
-            : `<span class="status-tag soon">예정</span>`;
-        return `
-          <a class="switcher-item ${isActive ? "active" : ""}" href="${p.href}">
-            <span class="switcher-item-icon">${p.icon}</span>
-            <div class="switcher-item-info">
-              <div class="switcher-item-title">Project ${p.number}. ${p.shortTitle} ${badge}</div>
-              <div class="switcher-item-desc">${p.subtitle}</div>
-            </div>
-          </a>
-        `;
-      })
-      .join("");
-
-    menu.innerHTML = `
-      <div class="switcher-menu-header">하드웨어 융합 실습 시리즈</div>
-      ${itemsHtml}
-    `;
+  if (menu && typeof window.renderCurriculumSwitcher === "function") {
+    window.renderCurriculumSwitcher(menu, currentId);
   }
 
   if (btn && menu) {
@@ -102,21 +80,24 @@ function initProjectSwitcher() {
     roadmapGrid.innerHTML = projects
       .map((p) => {
         const isCurrent = p.id === currentId;
-        const statusBadge =
-          p.status === "published"
-            ? `<span class="status-tag live">현재 프로젝트</span>`
-            : `<span class="status-tag soon">추후 공개 예정</span>`;
+        const statusBadge = isCurrent
+          ? `<span class="status-tag live">현재 페이지</span>`
+          : p.status === "published"
+          ? `<span class="status-tag live">바로 학습 →</span>`
+          : `<span class="status-tag soon">공개 예정</span>`;
         const tags = p.tags.map((t) => `<span class="mini-tag">${t}</span>`).join("");
+        const tagName = p.status === "published" ? "a" : "div";
+        const hrefAttr = p.status === "published" ? `href="${p.href}"` : "";
         return `
-          <div class="roadmap-card ${isCurrent ? "current" : ""}">
+          <${tagName} ${hrefAttr} class="roadmap-card ${isCurrent ? "current" : ""}" style="text-decoration:none;color:inherit;display:block;">
             <div style="display:flex;justify-content:space-between;align-items:center;">
-              <span class="roadmap-num">${p.icon} PROJECT ${p.number}</span>
+              <span class="roadmap-num">${p.icon} ${p.stepCode || p.number}</span>
               ${statusBadge}
             </div>
             <h4>${p.title}</h4>
             <p>${p.subtitle}</p>
             <div class="tag-row">${tags}</div>
-          </div>
+          </${tagName}>
         `;
       })
       .join("");

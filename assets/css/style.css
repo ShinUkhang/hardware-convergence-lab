@@ -2389,6 +2389,78 @@ code:not([class*="language-"]) {
   border-color: var(--primary-border);
 }
 
+.nav-step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
+  line-height: 1.2;
+}
+
+.top-nav-link.active .nav-step-badge {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.nav-step-badge.is-lab {
+  background: rgba(14, 165, 233, 0.14);
+  color: #0284c7;
+  border-color: rgba(14, 165, 233, 0.32);
+}
+
+.top-nav-link.active .nav-step-badge.is-lab {
+  background: #0284c7;
+  color: #ffffff;
+  border-color: #0284c7;
+}
+
+.switcher-menu {
+  width: 360px;
+  max-height: 78vh;
+  overflow-y: auto;
+}
+
+.switcher-item-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.switcher-step-code {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 10.5px;
+  font-weight: 800;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.switcher-step-code.is-lab {
+  background: rgba(14, 165, 233, 0.16);
+  color: #0284c7;
+}
+
+.switcher-step-code.is-tool {
+  background: rgba(16, 185, 129, 0.16);
+  color: #059669;
+}
+
+.switcher-step-code.is-soon {
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+}
+
 /* 3D Workbench Stage */
 .studio-grid {
   display: grid;

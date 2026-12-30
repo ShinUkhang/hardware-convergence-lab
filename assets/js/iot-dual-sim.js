@@ -511,15 +511,8 @@
     const swBtn = document.getElementById("switcher-btn");
     const swMenu = document.getElementById("switcher-menu");
     const currentId = document.body.getAttribute("data-project-id");
-    if (swBtn && swMenu && Array.isArray(window.HW_PROJECTS)) {
-      swMenu.innerHTML = window.HW_PROJECTS.map((p) => {
-        const active = p.id === currentId ? " active" : "";
-        const upcoming = p.status !== "published" ? " upcoming" : "";
-        return `<a class="switcher-item${active}${upcoming}" href="${p.href}">
-          <span class="sw-icon">${p.icon}</span>
-          <div><div class="sw-title">${p.number}. ${p.shortTitle}</div><div class="sw-sub">${p.difficulty} · ${p.duration}</div></div>
-        </a>`;
-      }).join("");
+    if (swBtn && swMenu && typeof window.renderCurriculumSwitcher === "function") {
+      window.renderCurriculumSwitcher(swMenu, currentId);
       swBtn.addEventListener("click", (e) => {
         e.stopPropagation();
         const open = swMenu.classList.toggle("open");
