@@ -379,8 +379,160 @@
       font-weight: 700;
     }
 
+    /* micro:bit v2 Front & Back Interactive Anatomy */
+    .mb-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .mb-filter-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .mb-filter-btn.active {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #fff;
+    }
+    .mb-anatomy-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .mb-side-card {
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      background: var(--surface);
+    }
+    .mb-side-card.front-card { border-top: 4px solid #2563eb; }
+    .mb-side-card.back-card { border-top: 4px solid #0d9488; }
+    .mb-side-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .mb-side-head h3 { margin: 0; font-size: 15.5px; font-weight: 800; }
+    .mb-svg-wrap {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+    }
+    [data-theme="dark"] .mb-svg-wrap { background: #0f172a; }
+    .mb-svg-wrap svg { width: 100%; height: auto; display: block; }
+
+    /* Interactive SVG Hotspots */
+    .mb-hotspot { cursor: pointer; transition: opacity .2s ease; }
+    .mb-hotspot.dimmed { opacity: 0.22; }
+    .mb-hotspot circle.hs-ring {
+      fill: #2563eb;
+      stroke: #ffffff;
+      stroke-width: 2.2;
+      transition: transform .15s ease, fill .15s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .mb-hotspot[data-cat="out"] circle.hs-ring { fill: #ea580c; }
+    .mb-hotspot[data-cat="comm"] circle.hs-ring { fill: #7c3aed; }
+    .mb-hotspot[data-cat="pwr"] circle.hs-ring { fill: #059669; }
+    .mb-hotspot:hover circle.hs-ring { transform: scale(1.18); }
+    .mb-hotspot.active circle.hs-ring {
+      fill: #dc2626;
+      stroke: #fef08a;
+      stroke-width: 3;
+      transform: scale(1.25);
+    }
+    .mb-hotspot text {
+      fill: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      text-anchor: middle;
+      dominant-baseline: central;
+      pointer-events: none;
+    }
+    .mb-hotspot line.hs-leader {
+      stroke: #64748b;
+      stroke-width: 1.4;
+      stroke-dasharray: 3 2;
+      pointer-events: none;
+    }
+    .mb-hotspot.active line.hs-leader { stroke: #dc2626; stroke-width: 2.2; stroke-dasharray: none; }
+
+    /* Inspector Detail Box */
+    .mb-anatomy-detail {
+      margin-top: 16px;
+      border: 2px solid #2563eb;
+      border-radius: 16px;
+      padding: 18px 20px;
+      background: linear-gradient(135deg, rgba(37,99,235,0.05) 0%, var(--surface) 60%);
+    }
+    .mb-detail-top { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
+    .mb-detail-side {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #1e293b;
+      color: #fff;
+    }
+    .mb-detail-role {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .mb-detail-role.role-in { background: #dbeafe; color: #1d4ed8; }
+    .mb-detail-role.role-out { background: #ffedd5; color: #c2410c; }
+    .mb-detail-role.role-io { background: #fef3c7; color: #b45309; }
+    .mb-detail-role.role-comm { background: #f3e8ff; color: #7e22ce; }
+    .mb-detail-role.role-pwr { background: #d1fae5; color: #047857; }
+    .mb-detail-title { margin: 4px 0 6px; font-size: 18px; font-weight: 800; }
+    .mb-detail-summary { margin: 0 0 12px; font-size: 14px; line-height: 1.6; }
+    .mb-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .mb-detail-card {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .mb-detail-card strong { display: block; margin-bottom: 4px; color: var(--primary); }
+    .mb-detail-card p { margin: 0; }
+    .mb-detail-rpi {
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(16,185,129,0.1);
+      border: 1px solid rgba(16,185,129,0.4);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    #mb-anatomy-table tbody tr { cursor: pointer; transition: background .12s; }
+    #mb-anatomy-table tbody tr:hover { background: var(--primary-soft); }
+    #mb-anatomy-table tbody tr.is-selected {
+      background: rgba(37,99,235,0.13);
+      outline: 2px solid #2563eb;
+    }
+
     @media (max-width: 960px) {
-      .track-compare-grid, .sim-stage, .dual-columns { grid-template-columns: 1fr; }
+      .track-compare-grid, .sim-stage, .dual-columns, .mb-anatomy-grid, .mb-detail-grid { grid-template-columns: 1fr; }
       .flow-strip { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
@@ -427,13 +579,14 @@
         <div class="toc-title">천재 정보 p.18~35 목차</div>
         <ul class="toc-list">
           <li><a class="toc-link active" href="#iot-overview"><span class="toc-num">01</span>IoT 개념 &amp; 2영역 분리 구조</a></li>
-          <li><a class="toc-link" href="#iot-simulator"><span class="toc-num">02</span>4대 실습 라이브 듀얼 시뮬레이터</a></li>
-          <li><a class="toc-link" href="#lab-1"><span class="toc-num">03</span>실습 1 · 손뼉으로 전등 제어 (p.26)</a></li>
-          <li><a class="toc-link" href="#lab-2"><span class="toc-num">04</span>실습 2 · 음식점 호출 장치 (p.28)</a></li>
-          <li><a class="toc-link" href="#lab-3"><span class="toc-num">05</span>실습 3 · 보행 신호등 알림 (p.30)</a></li>
-          <li><a class="toc-link" href="#lab-4"><span class="toc-num">06</span>실습 4 · 할머니 위험 방지 (p.32)</a></li>
-          <li><a class="toc-link" href="#rpi-bridge"><span class="toc-num">07</span>정보 1-2 기초 3단계 &amp; 하이브리드</a></li>
-          <li><a class="toc-link" href="#iot-math"><span class="toc-num">08</span>핵심 수식 &amp; 교과서 문제 해설</a></li>
+          <li><a class="toc-link" href="#microbit-anatomy"><span class="toc-num">02</span>마이크로비트 v2 앞·뒷면 정밀 해부</a></li>
+          <li><a class="toc-link" href="#iot-simulator"><span class="toc-num">03</span>4대 실습 라이브 듀얼 시뮬레이터</a></li>
+          <li><a class="toc-link" href="#lab-1"><span class="toc-num">04</span>실습 1 · 손뼉으로 전등 제어 (p.26)</a></li>
+          <li><a class="toc-link" href="#lab-2"><span class="toc-num">05</span>실습 2 · 음식점 호출 장치 (p.28)</a></li>
+          <li><a class="toc-link" href="#lab-3"><span class="toc-num">06</span>실습 3 · 보행 신호등 알림 (p.30)</a></li>
+          <li><a class="toc-link" href="#lab-4"><span class="toc-num">07</span>실습 4 · 할머니 위험 방지 (p.32)</a></li>
+          <li><a class="toc-link" href="#rpi-bridge"><span class="toc-num">08</span>정보 1-2 기초 3단계 &amp; 하이브리드</a></li>
+          <li><a class="toc-link" href="#iot-math"><span class="toc-num">09</span>핵심 수식 &amp; 교과서 문제 해설</a></li>
         </ul>
       </nav>
 
@@ -456,12 +609,13 @@
       <!-- Mobile Quick Jump -->
       <nav class="mobile-toc" aria-label="빠른 이동">
         <a href="#iot-overview">01 영역 분리</a>
-        <a href="#iot-simulator">02 시뮬레이터</a>
-        <a href="#lab-1">03 손뼉 전등</a>
-        <a href="#lab-2">04 식당 호출</a>
-        <a href="#lab-3">05 보행 신호등</a>
-        <a href="#lab-4">06 어르신 안전</a>
-        <a href="#rpi-bridge">07 1-2 연계</a>
+        <a href="#microbit-anatomy">02 앞·뒷면 해부</a>
+        <a href="#iot-simulator">03 시뮬레이터</a>
+        <a href="#lab-1">04 손뼉 전등</a>
+        <a href="#lab-2">05 식당 호출</a>
+        <a href="#lab-3">06 보행 신호등</a>
+        <a href="#lab-4">07 어르신 안전</a>
+        <a href="#rpi-bridge">08 1-2 연계</a>
       </nav>
 
       <!-- ==================== 1. Hero & Domain Separation Overview ==================== -->
@@ -577,7 +731,436 @@
         </div>
       </section>
 
-      <!-- ==================== 2. Interactive 4-Lab Dual-Track Simulator ==================== -->
+      <!-- ==================== 2. micro:bit v2 Front & Back Anatomy ==================== -->
+      <section id="microbit-anatomy" class="guide-section">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Hardware Anatomy · 천재교과서 p.24 내장 부품 완전 해부</div>
+            <h2 class="section-title">🔬 마이크로비트 v2 앞면·뒷면 내장 부품 정밀 해부도 (총 15종)</h2>
+            <p class="section-desc">
+              마이크로비트는 라즈베리 파이처럼 외부 부품을 일일이 꽂는 방식이 아니라, <strong>손바닥보다 작은 보드 앞·뒷면에 센서·스피커·안테나·두뇌가 모두 납땜되어 내장</strong>되어 있습니다.
+              그림 위의 <strong>번호(①~⑮)</strong>나 아래 표의 행을 클릭해 각 부품이 <strong>어디에 숨어 있고, 어떤 원리로 동작하며, 라즈베리 파이에서는 무엇에 해당하는지</strong> 자세히 확인해 보세요!
+            </p>
+          </div>
+        </div>
+
+        <!-- Category Highlight Filter -->
+        <div class="mb-filter-bar" role="group" aria-label="부품 역할별 강조 필터">
+          <button class="mb-filter-btn active" data-cat="all" type="button">🔍 전체 15종 보기</button>
+          <button class="mb-filter-btn" data-cat="in" type="button">🔵 입력 센서 (버튼·마이크·터치·가속도)</button>
+          <button class="mb-filter-btn" data-cat="out" type="button">🟠 출력·겸용 (LED/빛센서·스피커·GPIO)</button>
+          <button class="mb-filter-btn" data-cat="comm" type="button">🟣 두뇌 &amp; 무선 통신 (MCU·온도·라디오)</button>
+          <button class="mb-filter-btn" data-cat="pwr" type="button">🟢 전원 &amp; 연결 (USB·배터리·3V/GND)</button>
+        </div>
+
+        <!-- Front & Back High-Detail SVG Boards -->
+        <div class="mb-anatomy-grid">
+          <!-- FRONT BOARD -->
+          <div class="mb-side-card front-card">
+            <div class="mb-side-head">
+              <h3>🟦 앞면 (Front) — 사용자 입출력 &amp; 핀 7종</h3>
+              <span class="bcm-pill bcm-gpio">① ~ ⑦ 클릭</span>
+            </div>
+            <div class="mb-svg-wrap">
+              <svg viewBox="0 0 440 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="마이크로비트 v2 앞면 구조도">
+                <!-- PCB Base -->
+                <rect x="50" y="46" width="340" height="266" rx="18" fill="#18181b" stroke="#334155" stroke-width="2.5" />
+                <!-- Top Decorative Diagonal Accent (micro:bit style) -->
+                <path d="M50 64 Q50 46 68 46 L156 46 L50 112 Z" fill="#0ea5e9" opacity="0.88" />
+                <path d="M168 46 L202 46 L50 138 L50 120 Z" fill="#38bdf8" opacity="0.45" />
+
+                <!-- ③ Gold Capacitive Touch Logo -->
+                <rect x="192" y="64" width="56" height="26" rx="13" fill="#eab308" stroke="#fef08a" stroke-width="1.8" />
+                <circle cx="209" cy="77" r="5" fill="#18181b" />
+                <circle cx="231" cy="77" r="5" fill="#18181b" />
+
+                <!-- ④ Mic LED & Acoustic Hole -->
+                <circle cx="288" cy="77" r="5" fill="#ef4444" stroke="#fca5a5" stroke-width="1.2" />
+                <text x="288" y="94" fill="#94a3b8" font-size="8.5" font-weight="700" text-anchor="middle">MIC LED</text>
+                <circle cx="316" cy="77" r="4" fill="#020617" stroke="#eab308" stroke-width="1.5" />
+                <text x="316" y="94" fill="#94a3b8" font-size="8.5" font-weight="700" text-anchor="middle">소리 구멍</text>
+
+                <!-- ① 5x5 LED Matrix (+ Built-in Light Sensor) -->
+                <rect x="150" y="114" width="140" height="122" rx="10" fill="#09090b" stroke="#3f3f46" stroke-width="1.5" />
+                <!-- 5x5 LEDs (showing glowing heart/grid) -->
+                <g fill="#ef4444">
+                  <rect x="166" y="128" width="10" height="14" rx="2" fill="#3f3f46" />
+                  <rect x="190" y="128" width="10" height="14" rx="2" />
+                  <rect x="215" y="128" width="10" height="14" rx="2" fill="#3f3f46" />
+                  <rect x="240" y="128" width="10" height="14" rx="2" />
+                  <rect x="264" y="128" width="10" height="14" rx="2" fill="#3f3f46" />
+
+                  <rect x="166" y="149" width="10" height="14" rx="2" />
+                  <rect x="190" y="149" width="10" height="14" rx="2" />
+                  <rect x="215" y="149" width="10" height="14" rx="2" />
+                  <rect x="240" y="149" width="10" height="14" rx="2" />
+                  <rect x="264" y="149" width="10" height="14" rx="2" />
+
+                  <rect x="166" y="170" width="10" height="14" rx="2" />
+                  <rect x="190" y="170" width="10" height="14" rx="2" />
+                  <rect x="215" y="170" width="10" height="14" rx="2" />
+                  <rect x="240" y="170" width="10" height="14" rx="2" />
+                  <rect x="264" y="170" width="10" height="14" rx="2" />
+
+                  <rect x="166" y="191" width="10" height="14" rx="2" fill="#3f3f46" />
+                  <rect x="190" y="191" width="10" height="14" rx="2" />
+                  <rect x="215" y="191" width="10" height="14" rx="2" />
+                  <rect x="240" y="191" width="10" height="14" rx="2" />
+                  <rect x="264" y="191" width="10" height="14" rx="2" fill="#3f3f46" />
+
+                  <rect x="166" y="212" width="10" height="14" rx="2" fill="#3f3f46" />
+                  <rect x="190" y="212" width="10" height="14" rx="2" fill="#3f3f46" />
+                  <rect x="215" y="212" width="10" height="14" rx="2" />
+                  <rect x="240" y="212" width="10" height="14" rx="2" fill="#3f3f46" />
+                  <rect x="264" y="212" width="10" height="14" rx="2" fill="#3f3f46" />
+                </g>
+
+                <!-- ② Tactile Button A & Button B -->
+                <rect x="76" y="152" width="44" height="44" rx="8" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5" />
+                <circle cx="98" cy="174" r="13" fill="#0f172a" />
+                <text x="98" y="212" fill="#f8fafc" font-size="13" font-weight="800" text-anchor="middle">A</text>
+
+                <rect x="320" y="152" width="44" height="44" rx="8" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5" />
+                <circle cx="342" cy="174" r="13" fill="#0f172a" />
+                <text x="342" y="212" fill="#f8fafc" font-size="13" font-weight="800" text-anchor="middle">B</text>
+
+                <!-- ⑤⑥⑦ Bottom Gold Edge Connector (Notched v2 Style) -->
+                <rect x="54" y="268" width="332" height="44" rx="6" fill="#ca8a04" opacity="0.25" />
+                <!-- Fine pins 3..22 -->
+                <g fill="#eab308">
+                  <rect x="114" y="272" width="6" height="40" rx="1" />
+                  <rect x="124" y="272" width="6" height="40" rx="1" />
+                  <rect x="176" y="272" width="6" height="40" rx="1" />
+                  <rect x="186" y="272" width="6" height="40" rx="1" />
+                  <rect x="238" y="272" width="6" height="40" rx="1" />
+                  <rect x="248" y="272" width="6" height="40" rx="1" />
+                  <rect x="258" y="272" width="6" height="40" rx="1" />
+                  <rect x="312" y="272" width="6" height="40" rx="1" />
+                  <rect x="322" y="272" width="6" height="40" rx="1" />
+                </g>
+                <!-- 5 Big Ring Pins: 0, 1, 2, 3V, GND -->
+                <g>
+                  <rect x="68" y="268" width="38" height="44" rx="8" fill="#eab308" />
+                  <circle cx="87" cy="292" r="10" fill="#f8fafc" stroke="#854d0e" stroke-width="2" />
+                  <text x="87" y="261" fill="#fde047" font-size="11.5" font-weight="800" text-anchor="middle">0</text>
+
+                  <rect x="134" y="268" width="38" height="44" rx="8" fill="#eab308" />
+                  <circle cx="153" cy="292" r="10" fill="#f8fafc" stroke="#854d0e" stroke-width="2" />
+                  <text x="153" y="261" fill="#fde047" font-size="11.5" font-weight="800" text-anchor="middle">1</text>
+
+                  <rect x="196" y="268" width="38" height="44" rx="8" fill="#eab308" />
+                  <circle cx="215" cy="292" r="10" fill="#f8fafc" stroke="#854d0e" stroke-width="2" />
+                  <text x="215" y="261" fill="#fde047" font-size="11.5" font-weight="800" text-anchor="middle">2</text>
+
+                  <rect x="268" y="268" width="38" height="44" rx="8" fill="#eab308" />
+                  <circle cx="287" cy="292" r="10" fill="#f8fafc" stroke="#854d0e" stroke-width="2" />
+                  <text x="287" y="261" fill="#fca5a5" font-size="11.5" font-weight="800" text-anchor="middle">3V</text>
+
+                  <rect x="332" y="268" width="38" height="44" rx="8" fill="#eab308" />
+                  <circle cx="351" cy="292" r="10" fill="#f8fafc" stroke="#854d0e" stroke-width="2" />
+                  <text x="351" y="261" fill="#cbd5e1" font-size="11" font-weight="800" text-anchor="middle">GND</text>
+                </g>
+
+                <!-- Interactive Hotspots (Front ①~⑦) -->
+                <g class="mb-hotspot active" data-part-id="1" data-cat="out" tabindex="0" role="button" aria-label="1번 5x5 LED 및 빛 센서">
+                  <line class="hs-leader" x1="108" y1="22" x2="174" y2="120" />
+                  <circle class="hs-ring" cx="108" cy="22" r="14" />
+                  <text x="108" y="22">1</text>
+                </g>
+                <g class="mb-hotspot" data-part-id="2" data-cat="in" tabindex="0" role="button" aria-label="2번 A B 버튼">
+                  <line class="hs-leader" x1="22" y1="174" x2="76" y2="174" />
+                  <circle class="hs-ring" cx="22" cy="174" r="14" />
+                  <text x="22" y="174">2</text>
+                </g>
+                <g class="mb-hotspot" data-part-id="3" data-cat="in" tabindex="0" role="button" aria-label="3번 터치 로고">
+                  <line class="hs-leader" x1="220" y1="22" x2="220" y2="64" />
+                  <circle class="hs-ring" cx="220" cy="22" r="14" />
+                  <text x="220" y="22">3</text>
+                </g>
+                <g class="mb-hotspot" data-part-id="4" data-cat="in" tabindex="0" role="button" aria-label="4번 마이크 구멍 및 LED">
+                  <line class="hs-leader" x1="340" y1="22" x2="312" y2="72" />
+                  <circle class="hs-ring" cx="340" cy="22" r="14" />
+                  <text x="340" y="22">4</text>
+                </g>
+                <g class="mb-hotspot" data-part-id="5" data-cat="out" tabindex="0" role="button" aria-label="5번 0, 1, 2번 입출력 핀">
+                  <line class="hs-leader" x1="120" y1="340" x2="150" y2="306" />
+                  <circle class="hs-ring" cx="120" cy="340" r="14" />
+                  <text x="120" y="340">5</text>
+                </g>
+                <g class="mb-hotspot" data-part-id="7" data-cat="out" tabindex="0" role="button" aria-label="7번 하단 미세 확장 핀">
+                  <line class="hs-leader" x1="242" y1="340" x2="248" y2="308" />
+                  <circle class="hs-ring" cx="242" cy="340" r="14" />
+                  <text x="242" y="340">7</text>
+                </g>
+                <g class="mb-hotspot" data-part-id="6" data-cat="pwr" tabindex="0" role="button" aria-label="6번 3V 전원 및 GND">
+                  <line class="hs-leader" x1="336" y1="340" x2="318" y2="304" />
+                  <circle class="hs-ring" cx="336" cy="340" r="14" />
+                  <text x="336" y="340">6</text>
+                </g>
+              </svg>
+            </div>
+            <p style="margin:8px 0 0;font-size:12px;color:var(--text-muted);text-align:center;">
+              ① LED/빛센서 · ② A/B 버튼 · ③ 터치 로고 · ④ 마이크 구멍 · ⑤ 0/1/2 핀 · ⑥ 3V/GND · ⑦ 확장 핀
+            </p>
+          </div>
+
+          <!-- BACK BOARD -->
+          <div class="mb-side-card back-card">
+            <div class="mb-side-head">
+              <h3>🟩 뒷면 (Back) — 두뇌·무선통신·센서·전원 8종</h3>
+              <span class="bcm-pill bcm-power">⑧ ~ ⑮ 클릭</span>
+            </div>
+            <div class="mb-svg-wrap">
+              <svg viewBox="0 0 440 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="마이크로비트 v2 뒷면 구조도">
+                <!-- PCB Base -->
+                <rect x="50" y="46" width="340" height="266" rx="18" fill="#18181b" stroke="#334155" stroke-width="2.5" />
+
+                <!-- ⑧ 2.4GHz Radio & Bluetooth Copper Zigzag Antenna -->
+                <rect x="64" y="60" width="84" height="36" rx="6" fill="#0f172a" stroke="#eab308" stroke-width="1" stroke-dasharray="3 2" />
+                <polyline points="72,88 72,68 84,68 84,88 96,88 96,68 108,68 108,88 120,88 120,68 132,68 132,88 140,88" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round" />
+                <text x="106" y="108" fill="#fbbf24" font-size="8.5" font-weight="800" text-anchor="middle">BLE / RADIO 2.4GHz</text>
+
+                <!-- ⑭ Micro-USB Port (Top Center) -->
+                <rect x="192" y="38" width="56" height="26" rx="4" fill="#cbd5e1" stroke="#64748b" stroke-width="2" />
+                <rect x="200" y="44" width="40" height="10" rx="2" fill="#475569" />
+                <text x="220" y="76" fill="#cbd5e1" font-size="8.5" font-weight="700" text-anchor="middle">USB</text>
+
+                <!-- ⑬ Reset & Power Button + Status LEDs -->
+                <rect x="262" y="56" width="24" height="18" rx="4" fill="#94a3b8" stroke="#e2e8f0" stroke-width="1.2" />
+                <circle cx="274" cy="65" r="5" fill="#0f172a" />
+                <circle cx="256" cy="62" r="3" fill="#facc15" />
+                <circle cx="256" cy="70" r="3" fill="#ef4444" />
+                <text x="274" y="86" fill="#94a3b8" font-size="8" font-weight="700" text-anchor="middle">RESET</text>
+
+                <!-- ⑮ JST 3V Battery Connector -->
+                <rect x="316" y="50" width="48" height="36" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.8" />
+                <rect x="326" y="58" width="10" height="20" rx="2" fill="#334155" />
+                <rect x="344" y="58" width="10" height="20" rx="2" fill="#334155" />
+                <text x="340" y="99" fill="#f8fafc" font-size="8.5" font-weight="700" text-anchor="middle">3V BATTERY</text>
+
+                <!-- ⑫ MEMS Microphone Chip (Behind front's right-top hole) -->
+                <rect x="134" y="114" width="26" height="18" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5" />
+                <circle cx="147" cy="123" r="3" fill="#475569" />
+                <text x="147" y="142" fill="#94a3b8" font-size="8" font-weight="700" text-anchor="middle">MEMS MIC</text>
+
+                <!-- ⑨ Main Processor nRF52833 + Temp Sensor -->
+                <rect x="86" y="156" width="58" height="58" rx="6" fill="#09090b" stroke="#64748b" stroke-width="2" />
+                <text x="115" y="180" fill="#e2e8f0" font-size="8.5" font-weight="800" text-anchor="middle">nRF52833</text>
+                <text x="115" y="193" fill="#38bdf8" font-size="8" font-weight="700" text-anchor="middle">MCU + 온도</text>
+                <text x="115" y="205" fill="#94a3b8" font-size="7.5" text-anchor="middle">PROCESSOR</text>
+
+                <!-- ⑪ Built-in Speaker (Black Round v2 Speaker) -->
+                <circle cx="234" cy="166" r="36" fill="#09090b" stroke="#475569" stroke-width="2.5" />
+                <circle cx="234" cy="166" r="24" fill="#1e293b" stroke="#64748b" stroke-width="1.2" />
+                <circle cx="234" cy="166" r="8" fill="#09090b" />
+                <text x="234" y="216" fill="#fb923c" font-size="9" font-weight="800" text-anchor="middle">SPEAKER (v2 내장)</text>
+
+                <!-- ⑩ Accelerometer & Compass Chip (LSM303) -->
+                <rect x="294" y="194" width="44" height="32" rx="4" fill="#09090b" stroke="#38bdf8" stroke-width="1.8" />
+                <text x="316" y="208" fill="#e2e8f0" font-size="7.5" font-weight="800" text-anchor="middle">LSM303</text>
+                <text x="316" y="219" fill="#38bdf8" font-size="7.5" font-weight="700" text-anchor="middle">가속도·나침반</text>
+                <text x="316" y="238" fill="#94a3b8" font-size="8" font-weight="700" text-anchor="middle">X·Y·Z 축</text>
+
+                <!-- Bottom Edge Back Fingers (Mirrored GND, 3V, 2, 1, 0) -->
+                <rect x="54" y="268" width="332" height="44" rx="6" fill="#ca8a04" opacity="0.22" />
+                <g>
+                  <rect x="68" y="268" width="38" height="44" rx="8" fill="#eab308" />
+                  <circle cx="87" cy="292" r="10" fill="#f8fafc" stroke="#854d0e" stroke-width="2" />
+                  <text x="87" y="261" fill="#cbd5e1" font-size="10.5" font-weight="800" text-anchor="middle">GND</text>
+
+                  <rect x="134" y="268" width="38" height="44" rx="8" fill="#eab308" />
+                  <circle cx="153" cy="292" r="10" fill="#f8fafc" stroke="#854d0e" stroke-width="2" />
+                  <text x="153" y="261" fill="#fca5a5" font-size="11" font-weight="800" text-anchor="middle">3V</text>
+
+                  <rect x="196" y="268" width="38" height="44" rx="8" fill="#eab308" />
+                  <circle cx="215" cy="292" r="10" fill="#f8fafc" stroke="#854d0e" stroke-width="2" />
+                  <text x="215" y="261" fill="#fde047" font-size="11" font-weight="800" text-anchor="middle">2</text>
+
+                  <rect x="268" y="268" width="38" height="44" rx="8" fill="#eab308" />
+                  <circle cx="287" cy="292" r="10" fill="#f8fafc" stroke="#854d0e" stroke-width="2" />
+                  <text x="287" y="261" fill="#fde047" font-size="11" font-weight="800" text-anchor="middle">1</text>
+
+                  <rect x="332" y="268" width="38" height="44" rx="8" fill="#eab308" />
+                  <circle cx="351" cy="292" r="10" fill="#f8fafc" stroke="#854d0e" stroke-width="2" />
+                  <text x="351" y="261" fill="#fde047" font-size="11" font-weight="800" text-anchor="middle">0</text>
+                </g>
+
+                <!-- Interactive Hotspots (Back ⑧~⑮) -->
+                <g class="mb-hotspot" data-part-id="8" data-cat="comm" tabindex="0" role="button" aria-label="8번 라디오 블루투스 안테나">
+                  <line class="hs-leader" x1="106" y1="20" x2="106" y2="60" />
+                  <circle class="hs-ring" cx="106" cy="20" r="14" />
+                  <text x="106" y="20">8</text>
+                </g>
+                <g class="mb-hotspot" data-part-id="14" data-cat="pwr" tabindex="0" role="button" aria-label="14번 마이크로 USB 포트">
+                  <line class="hs-leader" x1="220" y1="18" x2="220" y2="38" />
+                  <circle class="hs-ring" cx="220" cy="18" r="14" />
+                  <text x="220" y="18">14</text>
+                </g>
+                <g class="mb-hotspot" data-part-id="13" data-cat="pwr" tabindex="0" role="button" aria-label="13번 리셋 버튼 및 상태 LED">
+                  <line class="hs-leader" x1="296" y1="20" x2="278" y2="56" />
+                  <circle class="hs-ring" cx="296" cy="20" r="14" />
+                  <text x="296" y="20">13</text>
+                </g>
+                <g class="mb-hotspot" data-part-id="15" data-cat="pwr" tabindex="0" role="button" aria-label="15번 3V 배터리 커넥터">
+                  <line class="hs-leader" x1="414" y1="68" x2="364" y2="68" />
+                  <circle class="hs-ring" cx="414" cy="68" r="14" />
+                  <text x="414" y="68">15</text>
+                </g>
+                <g class="mb-hotspot" data-part-id="12" data-cat="in" tabindex="0" role="button" aria-label="12번 MEMS 마이크 칩">
+                  <line class="hs-leader" x1="22" y1="123" x2="134" y2="123" />
+                  <circle class="hs-ring" cx="22" cy="123" r="14" />
+                  <text x="22" y="123">12</text>
+                </g>
+                <g class="mb-hotspot" data-part-id="9" data-cat="comm" tabindex="0" role="button" aria-label="9번 MCU 프로세서 및 온도 센서">
+                  <line class="hs-leader" x1="22" y1="185" x2="86" y2="185" />
+                  <circle class="hs-ring" cx="22" cy="185" r="14" />
+                  <text x="22" y="185">9</text>
+                </g>
+                <g class="mb-hotspot" data-part-id="11" data-cat="out" tabindex="0" role="button" aria-label="11번 내장 스피커">
+                  <line class="hs-leader" x1="414" y1="146" x2="270" y2="162" />
+                  <circle class="hs-ring" cx="414" cy="146" r="14" />
+                  <text x="414" y="146">11</text>
+                </g>
+                <g class="mb-hotspot" data-part-id="10" data-cat="in" tabindex="0" role="button" aria-label="10번 가속도 및 나침반 센서">
+                  <line class="hs-leader" x1="414" y1="212" x2="338" y2="212" />
+                  <circle class="hs-ring" cx="414" cy="212" r="14" />
+                  <text x="414" y="212">10</text>
+                </g>
+              </svg>
+            </div>
+            <p style="margin:8px 0 0;font-size:12px;color:var(--text-muted);text-align:center;">
+              ⑧ 라디오 안테나 · ⑨ CPU/온도 · ⑩ 가속도/나침반 · ⑪ 스피커 · ⑫ 마이크 칩 · ⑬ 리셋 · ⑭ USB · ⑮ 배터리
+            </p>
+          </div>
+        </div>
+
+        <!-- Dynamic Part Inspector Panel -->
+        <div id="mb-anatomy-detail" class="mb-anatomy-detail" aria-live="polite"></div>
+
+        <!-- Complete 15-Part Quick Reference Table -->
+        <div class="table-wrap" style="margin-top:16px;">
+          <table id="mb-anatomy-table" class="pin-table">
+            <thead>
+              <tr>
+                <th>번호 · 위치</th>
+                <th>내장 부품 명칭</th>
+                <th>역할 &amp; 숨은 원리 (초보자 핵심!)</th>
+                <th>교과서 실습</th>
+                <th>🟩 라즈베리 파이 4 대응 부품</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-part-id="1">
+                <td><strong>① 앞면</strong></td>
+                <td>5×5 LED + 빛 센서</td>
+                <td>25개 LED 출력 + <strong>광전효과로 주변 밝기(0~255) 겸용 측정</strong></td>
+                <td>실습 1·2·3·4 전체</td>
+                <td>0.96" I2C OLED + CdS 조도센서</td>
+              </tr>
+              <tr data-part-id="2">
+                <td><strong>② 앞면</strong></td>
+                <td>A · B 버튼</td>
+                <td>내부 풀업 저항 내장 택트 스위치 2개</td>
+                <td>실습 2 · 실습 4</td>
+                <td>외부 택트 스위치 (GPIO 17/27/22)</td>
+              </tr>
+              <tr data-part-id="3">
+                <td><strong>③ 앞면</strong></td>
+                <td>금색 터치 로고 (v2)</td>
+                <td>손가락 정전용량 변화를 감지하는 제3의 터치 버튼</td>
+                <td>확장 입력</td>
+                <td>TTP229 16키 터치패드 (#09)</td>
+              </tr>
+              <tr data-part-id="4">
+                <td><strong>④ 앞면</strong></td>
+                <td>마이크 구멍 &amp; LED</td>
+                <td>소리가 뒷면 MEMS 칩(⑫)으로 들어가는 통로 + 작동 표시등</td>
+                <td>실습 1 (손뼉 전등)</td>
+                <td>외부 사운드 센서 / USB 마이크</td>
+              </tr>
+              <tr data-part-id="5">
+                <td><strong>⑤ 앞면</strong></td>
+                <td>0 · 1 · 2번 대형 핀</td>
+                <td>악어클립용 GPIO (디지털 + 아날로그 ADC + PWM 지원)</td>
+                <td>실습 3 (삼색 LED)</td>
+                <td>40핀 GPIO 헤더 (ADC는 PCF8591 필요)</td>
+              </tr>
+              <tr data-part-id="6">
+                <td><strong>⑥ 앞면</strong></td>
+                <td>3V 전원 &amp; GND 핀</td>
+                <td>전기의 출발점(3V)과 귀환점(GND) — 폐회로 필수 핀</td>
+                <td>외부 확장 공통</td>
+                <td>Pin 1/17(3.3V), Pin 2/4(5V), GND</td>
+              </tr>
+              <tr data-part-id="7">
+                <td><strong>⑦ 앞면</strong></td>
+                <td>하단 미세 핀 (3~22)</td>
+                <td>I2C(Pin 19/20)·SPI·추가 GPIO 확장 슬롯 전용 골드핑거</td>
+                <td>고급 쉴드 확장</td>
+                <td>Pin 3(SDA) · Pin 5(SCL) I2C 버스</td>
+              </tr>
+              <tr data-part-id="8">
+                <td><strong>⑧ 뒷면</strong></td>
+                <td>2.4GHz 라디오 안테나</td>
+                <td>구리 지그재그 패턴으로 근거리 라디오/BLE 통신 (⚠️ Wi-Fi 불가)</td>
+                <td>실습 2·3·4 핵심!</td>
+                <td>내장 듀얼밴드 Wi-Fi + 이더넷</td>
+              </tr>
+              <tr data-part-id="9">
+                <td><strong>⑨ 뒷면</strong></td>
+                <td>MCU(nRF52833) + 온도</td>
+                <td>코드 실행 두뇌 칩 안에 <strong>온도 센서 내장</strong></td>
+                <td>전 실습 처리 장치</td>
+                <td>64비트 쿼드코어 CPU + 리눅스 OS</td>
+              </tr>
+              <tr data-part-id="10">
+                <td><strong>⑩ 뒷면</strong></td>
+                <td>가속도·나침반 (LSM303)</td>
+                <td>X·Y·Z 기울기·흔들림(<code>-1024~+1024</code>) &amp; 자기장 방위 감지</td>
+                <td>실습 4 (화장실 문)</td>
+                <td>HC-SR04 초음파 / PIR 인체감지</td>
+              </tr>
+              <tr data-part-id="11">
+                <td><strong>⑪ 뒷면</strong></td>
+                <td>내장 스피커 (v2)</td>
+                <td>PWM 주파수로 '미(330Hz)·솔(392Hz)' 등 멜로디 직접 재생</td>
+                <td>실습 2 · 실습 3</td>
+                <td>피에조 부저 / 3.5mm·웹 스피커</td>
+              </tr>
+              <tr data-part-id="12">
+                <td><strong>⑫ 뒷면</strong></td>
+                <td>MEMS 마이크 칩 (v2)</td>
+                <td>앞면 구멍(④)으로 들어온 음파 진동을 <code>0~255</code> 숫자로 변환</td>
+                <td>실습 1 (소리 > 100)</td>
+                <td>사운드 센서 모듈 / PCF8591 ADC</td>
+              </tr>
+              <tr data-part-id="13">
+                <td><strong>⑬ 뒷면</strong></td>
+                <td>리셋 버튼 &amp; 상태 LED</td>
+                <td>짧게 누르면 코드 재시작, 3초 길게 누르면 절전(전원 OFF)</td>
+                <td>실습 재실행</td>
+                <td>터미널 Ctrl+C / 리눅스 재부팅</td>
+              </tr>
+              <tr data-part-id="14">
+                <td><strong>⑭ 뒷면</strong></td>
+                <td>마이크로 USB 포트</td>
+                <td>PC 코드 전송 + 5V 전원 + <strong>라즈베리 파이 시리얼 중계</strong></td>
+                <td>p.25 준비 &amp; 하이브리드</td>
+                <td>USB-A 포트 4개 (시리얼 호스트)</td>
+              </tr>
+              <tr data-part-id="15">
+                <td><strong>⑮ 뒷면</strong></td>
+                <td>3V 배터리 커넥터</td>
+                <td>AAA×2 건전지로 PC 없이 문·테이블에 붙여 무선 독립 구동</td>
+                <td>실습 2·3·4 무선 부착</td>
+                <td>USB-C 5V 3A 어댑터 / 보조배터리</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== 3. Interactive 4-Lab Dual-Track Simulator ==================== -->
       <section id="iot-simulator" class="guide-section">
         <div class="section-header">
           <div>
