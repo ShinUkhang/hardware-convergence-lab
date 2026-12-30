@@ -44,6 +44,19 @@ window.HW_PROJECTS = [
     icon: "🥤"
   },
   {
+    id: "iot-dual",
+    number: "IoT",
+    title: "천재 정보 교과서(p.18~35) IoT — 마이크로비트 vs 라즈베리 파이 2영역",
+    shortTitle: "교과서 IoT (마이크로비트×RPi)",
+    subtitle: "손뼉 전등·식당 호출·보행 신호등·어르신 안전 4대 실습 2영역 비교 & 듀얼 시뮬레이터",
+    status: "published",
+    difficulty: "고등 정보 · 1단원",
+    duration: "4차시",
+    tags: ["천재교과서", "micro:bit", "Raspberry Pi 4", "Wi-Fi", "Blynk"],
+    href: "iot-dual-track.html",
+    icon: "🌐"
+  },
+  {
     id: "project-03",
     number: "03",
     title: "온습도 센서 + DC 팬모터 스마트 쿨러",

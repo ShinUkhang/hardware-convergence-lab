@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>천재 정보 교과서(p.18~35) IoT — 마이크로비트 vs 라즈베리 파이 2영역 완전 정복 | HW Convergence Lab</title>
+  <meta name="description" content="2022 개정 천재교과서 고등학교 정보(김현철) 18~35쪽 사물 인터넷 4대 실습을 마이크로비트(MCU 근거리 영역)와 라즈베리 파이 4(SBC 네트워크·실물 회로 영역)로 명확히 나누어 시뮬레이터·전기흐름·핀맵·코드까지 완벽 정리한 실습 가이드." />
+
+  <!-- Fonts -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+  <!-- Prism.js & KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+
+  <!-- Shared Design System -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+
+  <!-- Page-specific Dual-Track & Simulator Styles -->
+  <style>
+    .track-compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .track-card {
+      border-radius: 16px;
+      padding: 20px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .track-card.track-mb {
+      border-color: #3b82f6;
+      background: linear-gradient(180deg, rgba(59,130,246,0.06) 0%, var(--surface) 45%);
+    }
+    .track-card.track-rpi {
+      border-color: #10b981;
+      background: linear-gradient(180deg, rgba(16,185,129,0.07) 0%, var(--surface) 45%);
+    }
+    .track-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+    .track-pill.mb { background: #dbeafe; color: #1d4ed8; }
+    .track-pill.rpi { background: #d1fae5; color: #047857; }
+    [data-theme="dark"] .track-pill.mb { background: rgba(59,130,246,0.22); color: #93c5fd; }
+    [data-theme="dark"] .track-pill.rpi { background: rgba(16,185,129,0.22); color: #6ee7b7; }
+
+    /* Interactive 4-Lab Simulator */
+    .sim-lab-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .sim-lab-tab {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .15s ease;
+    }
+    .sim-lab-tab:hover { border-color: var(--primary); }
+    .sim-lab-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(37,99,235,0.25);
+    }
+    .sim-lab-panel { display: none; }
+    .sim-lab-panel.active { display: block; }
+
+    .sim-stage {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .sim-device-box {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      background: var(--surface-alt);
+    }
+    .sim-device-box.mb-box { border-top: 4px solid #2563eb; }
+    .sim-device-box.rpi-box { border-top: 4px solid #059669; }
+    .sim-device-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+    .sim-ctrl-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    /* Realistic 5x5 micro:bit Board */
+    .mb-boards-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+      align-items: center;
+    }
+    .mb-board {
+      background: #1e293b;
+      border: 2px solid #334155;
+      border-radius: 14px;
+      padding: 12px 14px;
+      width: 148px;
+      text-align: center;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+    .mb-board-label {
+      color: #94a3b8;
+      font-size: 10.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+    .mb-matrix {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      width: 96px;
+      margin: 0 auto 8px;
+      padding: 7px;
+      background: #0f172a;
+      border-radius: 8px;
+    }
+    .mb-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      background: #334155;
+      transition: background .12s, box-shadow .12s;
+    }
+    .mb-dot.on {
+      background: #ff3b30;
+      box-shadow: 0 0 8px #ff3b30, 0 0 2px #fff;
+    }
+    .mb-pins-bar {
+      height: 10px;
+      border-radius: 4px;
+      background: repeating-linear-gradient(90deg, #eab308 0 14px, #1e293b 14px 18px);
+      opacity: 0.85;
+    }
+
+    /* Realistic RPi OLED & Peripheral Visuals */
+    .rpi-oled-screen {
+      background: #020617;
+      border: 3px solid #334155;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: "JetBrains Mono", monospace;
+      color: #38bdf8;
+      font-size: 12px;
+      line-height: 1.55;
+      min-height: 92px;
+      box-shadow: inset 0 0 14px rgba(56,189,248,0.16);
+    }
+    .rpi-oled-screen .oled-hdr {
+      color: #facc15;
+      border-bottom: 1px dashed rgba(250,204,21,0.45);
+      padding-bottom: 3px;
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+    .relay-badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .relay-badge.is-on {
+      background: #fef08a;
+      color: #854d0e;
+      box-shadow: 0 0 12px rgba(250,204,21,0.55);
+    }
+    .sim-log-box {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      line-height: 1.5;
+      max-height: 96px;
+      overflow-y: auto;
+    }
+    .queue-pill {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
+      margin-bottom: 4px;
+      border-radius: 7px;
+      background: var(--primary-soft);
+      font-size: 11.5px;
+    }
+    .tl-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .tl-bulb {
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      background: #1e293b;
+      color: #64748b;
+    }
+    .tl-bulb.on-green { background: #16a34a; color: #fff; box-shadow: 0 0 12px rgba(22,163,74,0.6); }
+    .tl-bulb.on-red { background: #dc2626; color: #fff; box-shadow: 0 0 12px rgba(220,38,38,0.6); }
+    .phone-toast {
+      margin-top: 8px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1.5px solid var(--border);
+    }
+    .phone-toast.safe { background: #ecfdf5; border-color: #10b981; color: #065f46; }
+    .phone-toast.stop { background: #fef2f2; border-color: #f87171; color: #991b1b; }
+    .phone-toast.warn-low { background: #fffbeb; border-color: #f59e0b; color: #92400e; }
+    .phone-toast.warn-high { background: #fef2f2; border-color: #dc2626; color: #991b1b; animation: pulseWarn 0.9s infinite; }
+    @keyframes pulseWarn { 0%,100%{transform:scale(1)} 50%{transform:scale(1.015)} }
+
+    /* Lab Detail Dual-Track View Switch */
+    .dual-lab-body { margin-top: 14px; }
+    .dual-track-switch {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .dual-track-switch button {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .dual-track-switch button.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(15,23,42,0.08);
+    }
+    .dual-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .dual-lab-body[data-view-mode="mb"] .dual-columns { grid-template-columns: 1fr; }
+    .dual-lab-body[data-view-mode="mb"] .col-rpi { display: none; }
+    .dual-lab-body[data-view-mode="rpi"] .dual-columns { grid-template-columns: 1fr; }
+    .dual-lab-body[data-view-mode="rpi"] .col-mb { display: none; }
+
+    .dual-pane {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      background: var(--surface);
+      min-width: 0;
+    }
+    .dual-pane.col-mb { border-top: 4px solid #2563eb; }
+    .dual-pane.col-rpi { border-top: 4px solid #059669; }
+    .dual-pane h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mini-code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 8px 12px;
+      border-radius: 10px 10px 0 0;
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 12px;
+    }
+    .mini-code-head .copy-code-btn {
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      border-radius: 7px;
+      padding: 4px 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mini-code-head .copy-code-btn:hover { background: #2563eb; border-color: #2563eb; }
+    .dual-pane pre[class*="language-"] {
+      margin: 0 !important;
+      border-radius: 0 0 10px 10px !important;
+      font-size: 12px !important;
+      max-height: 360px;
+    }
+    .flow-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .flow-node {
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .flow-node strong { display: block; font-size: 12.5px; margin-bottom: 3px; color: var(--primary); }
+
+    .calc-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      margin-top: 12px;
+    }
+    .calc-box input {
+      width: 90px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    @media (max-width: 960px) {
+      .track-compare-grid, .sim-stage, .dual-columns { grid-template-columns: 1fr; }
+      .flow-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body data-project-id="iot-dual">
+
+  <!-- ==================== Top Header ==================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <div class="brand-logo" aria-hidden="true">⚡</div>
+        <div class="brand-text">
+          <span class="brand-title">HW Convergence Lab</span>
+          <span class="brand-sub">하드웨어·SW·AI 융합 실습 교과서 시리즈</span>
+        </div>
+      </a>
+
+      <nav class="top-nav-links" aria-label="주요 메뉴">
+        <a class="top-nav-link" href="index.html">📡 Project 01</a>
+        <a class="top-nav-link" href="project-02.html">🥤 Project 02 자판기</a>
+        <a class="top-nav-link active" href="iot-dual-track.html">🌐 교과서 IoT · 영역 분리</a>
+        <a class="top-nav-link" href="catalog.html">🧊 3D 부품 도감</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="project-switcher">
+          <button id="switcher-btn" class="switcher-btn" type="button" aria-expanded="false" aria-controls="switcher-menu">
+            <span class="switcher-pill">IoT</span>
+            <span>프로젝트 목록</span>
+            <span aria-hidden="true">▾</span>
+          </button>
+          <div id="switcher-menu" class="switcher-menu" role="menu"></div>
+        </div>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="다크 모드로 전환" title="다크 모드">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== Main Shell ==================== -->
+  <div class="page-shell">
+    <!-- Sidebar TOC -->
+    <aside class="sidebar" aria-label="천재교과서 IoT 목차">
+      <nav class="toc-card">
+        <div class="toc-title">천재 정보 p.18~35 목차</div>
+        <ul class="toc-list">
+          <li><a class="toc-link active" href="#iot-overview"><span class="toc-num">01</span>IoT 개념 &amp; 2영역 분리 구조</a></li>
+          <li><a class="toc-link" href="#iot-simulator"><span class="toc-num">02</span>4대 실습 라이브 듀얼 시뮬레이터</a></li>
+          <li><a class="toc-link" href="#lab-1"><span class="toc-num">03</span>실습 1 · 손뼉으로 전등 제어 (p.26)</a></li>
+          <li><a class="toc-link" href="#lab-2"><span class="toc-num">04</span>실습 2 · 음식점 호출 장치 (p.28)</a></li>
+          <li><a class="toc-link" href="#lab-3"><span class="toc-num">05</span>실습 3 · 보행 신호등 알림 (p.30)</a></li>
+          <li><a class="toc-link" href="#lab-4"><span class="toc-num">06</span>실습 4 · 할머니 위험 방지 (p.32)</a></li>
+          <li><a class="toc-link" href="#rpi-bridge"><span class="toc-num">07</span>정보 1-2 기초 3단계 &amp; 하이브리드</a></li>
+          <li><a class="toc-link" href="#iot-math"><span class="toc-num">08</span>핵심 수식 &amp; 교과서 문제 해설</a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-artifact-mini">
+        <h4>📘 천재교과서 1단원 연계</h4>
+        <p><strong>고_정보(김현철) 18~35쪽</strong>의 마이크로비트 IoT 실습 4종을 라즈베리 파이 4 보유 부품 + Wi-Fi 네트워크로 완전 확장했습니다.</p>
+        <a class="btn-mini" href="catalog.html">🧊 보유 부품 16종 확인 →</a>
+      </div>
+
+      <div class="sidebar-artifact-mini">
+        <h4>🥤 교과서 프로젝트 연계</h4>
+        <p>스마트 자판기 재고·판매량 측정 &amp; 1:1 포맥스 절단 도안도 함께 활용해 보세요.</p>
+        <a class="btn-mini" href="project-02.html">Project 02 자판기 →</a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- Mobile Quick Jump -->
+      <nav class="mobile-toc" aria-label="빠른 이동">
+        <a href="#iot-overview">01 영역 분리</a>
+        <a href="#iot-simulator">02 시뮬레이터</a>
+        <a href="#lab-1">03 손뼉 전등</a>
+        <a href="#lab-2">04 식당 호출</a>
+        <a href="#lab-3">05 보행 신호등</a>
+        <a href="#lab-4">06 어르신 안전</a>
+        <a href="#rpi-bridge">07 1-2 연계</a>
+      </nav>
+
+      <!-- ==================== 1. Hero & Domain Separation Overview ==================== -->
+      <section id="iot-overview" class="hero-card">
+        <div class="hero-badges">
+          <span class="badge badge-blue">📘 천재교과서 고등학교 정보 (김현철) p.18~35</span>
+          <span class="badge badge-teal">🟦 micro:bit 영역 vs 🟩 Raspberry Pi 4 영역</span>
+          <span class="badge badge-amber">⚡ 4대 IoT 실습 · 전기/신호 흐름 · 듀얼 코드</span>
+        </div>
+
+        <h1 class="hero-title">사물 인터넷(IoT) 2영역 완전 정복:<br />마이크로비트(MCU) × 라즈베리 파이 4(SBC)</h1>
+        <p class="hero-subtitle">
+          천재 정보 교과서 18~35쪽은 학생 진입 장벽을 낮추기 위해 <strong>마이크로비트 단독(내장 센서 + 근거리 라디오)</strong>으로 사물 인터넷 4개 프로젝트를 구현했습니다.
+          이 페이지에서는 <strong>① 교과서 원안(마이크로비트 영역)</strong>과 <strong>② 실제 인터넷·외부 회로·데이터 저장까지 완성하는 확장판(라즈베리 파이 4 영역)</strong>을 명확히 나누어 비교·실습할 수 있도록 구성했습니다.
+        </p>
+
+        <!-- Textbook p.18-23 Core IoT 4-Step Pipeline -->
+        <div class="flow-strip">
+          <div class="flow-node">
+            <strong>① 데이터 수집 (센서)</strong>
+            소리·버튼·초음파·가속도·PIR 등 현실 세계의 물리량을 전기 신호로 변환 (교과서 p.18~20)
+          </div>
+          <div class="flow-node">
+            <strong>② 데이터 전송 (네트워크)</strong>
+            <span style="color:#2563eb;font-weight:700;">micro:bit:</span> 근거리 라디오(10m)<br />
+            <span style="color:#059669;font-weight:700;">RPi 4:</span> Wi-Fi · HTTP · 클라우드
+          </div>
+          <div class="flow-node">
+            <strong>③ 처리·저장·보안</strong>
+            조건 판단(알고리즘), CSV/DB 저장, 데이터 위변조 방지(암호화·블록체인, p.20~21)
+          </div>
+          <div class="flow-node">
+            <strong>④ 서비스 제공 (액추에이터)</strong>
+            LED·릴레이·OLED·스피커·스마트폰 앱 알림으로 현실 세계에 즉각 대응 (스마트 홈·도시·헬스케어, p.22~23)
+          </div>
+        </div>
+
+        <!-- Two-Track Separation Cards -->
+        <div class="track-compare-grid">
+          <div class="track-card track-mb">
+            <span class="track-pill mb">🟦 영역 A · 마이크로비트 (MCU · 교과서 원안)</span>
+            <h2 style="margin:0;font-size:19px;">"배선 없이 10분 만에 IoT 원리 검증"</h2>
+            <p style="margin:0;font-size:13.5px;color:var(--text-muted);line-height:1.65;">
+              마이크로컨트롤러(MCU) 보드 안에 <strong>마이크·버튼·가속도·빛 센서·5×5 LED·스피커·라디오 안테나</strong>가 모두 들어 있어,
+              회로 연결 부담 없이 <strong>입출력 설계와 알고리즘(토글·디바운스·조건문)</strong>에 집중하기 가장 좋습니다.
+            </p>
+            <ul style="margin:4px 0 0 18px;font-size:13px;line-height:1.7;">
+              <li><strong>통신 범위</strong>: 같은 모둠 라디오 그룹 간 근거리 통신 (교실 10~20m 이내)</li>
+              <li><strong>개발 방식</strong>: 웹 MakeCode(블록) 또는 MicroPython 에디터</li>
+              <li><strong>구조적 한계</strong>: 운영체제(OS)·Wi-Fi가 없어 <strong>진짜 인터넷/클라우드/스마트폰 연동 및 대용량 CSV 저장이 불가능</strong></li>
+            </ul>
+          </div>
+
+          <div class="track-card track-rpi">
+            <span class="track-pill rpi">🟩 영역 B · 라즈베리 파이 4 (SBC · 실전 네트워크 IoT)</span>
+            <h2 style="margin:0;font-size:19px;">"실제 회로 + Wi-Fi 인터넷 + 데이터 과학 확장"</h2>
+            <p style="margin:0;font-size:13.5px;color:var(--text-muted);line-height:1.65;">
+              리눅스 OS가 탑재된 초소형 컴퓨터(SBC)로, <strong>40핀 GPIO에 보유 부품 16종</strong>(초음파·OLED·릴레이·RGB LED·버튼·ADC)을 직접 배선하고
+              <strong>Wi-Fi 웹서버·Blynk 클라우드·CSV 데이터베이스</strong>까지 진짜 사물 인터넷을 완성합니다.
+            </p>
+            <ul style="margin:4px 0 0 18px;font-size:13px;line-height:1.7;">
+              <li><strong>통신 범위</strong>: 교실 Wi-Fi 웹 대시보드 + 인터넷 클라우드(전 세계 원격 제어)</li>
+              <li><strong>개발 방식</strong>: Python 3 (`gpiozero`, `http.server`, `urllib`, `csv`, `luma.oled`)</li>
+              <li><strong>수업 확장성</strong>: 수집한 CSV 로그를 바로 <strong>데이터 과학·AI 이상탐지</strong>로 연결!</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Detailed Comparison Table -->
+        <div class="table-wrap" style="margin-top:16px;">
+          <table class="pin-table">
+            <thead>
+              <tr>
+                <th>비교 항목</th>
+                <th>🟦 영역 A · 마이크로비트 v2 (교과서 원안)</th>
+                <th>🟩 영역 B · 라즈베리 파이 4B (확장 실습)</th>
+                <th>🤝 하이브리드 협업 (실제 산업 IoT)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>컴퓨팅 성격</strong></td>
+                <td>마이크로컨트롤러 (MCU · OS 없음)</td>
+                <td>싱글보드 컴퓨터 (SBC · 리눅스 OS)</td>
+                <td>MCU(엣지 센서) + SBC(게이트웨이)</td>
+              </tr>
+              <tr>
+                <td><strong>센서·출력</strong></td>
+                <td>내장 마이크·가속도·버튼·5×5 LED·스피커</td>
+                <td>외부 부품 16종 (HC-SR04·PIR·OLED·릴레이·RGB LED 등)</td>
+                <td>마이크로비트 센서를 USB 시리얼로 RPi에 전달</td>
+              </tr>
+              <tr>
+                <td><strong>네트워크 통신</strong></td>
+                <td><code>radio</code> 2.4GHz 근거리 그룹 통신 (인터넷 불가)</td>
+                <td>Wi-Fi / 이더넷 / HTTP 웹서버 / Blynk 클라우드</td>
+                <td>라디오 수집 → RPi가 Wi-Fi로 클라우드 전송</td>
+              </tr>
+              <tr>
+                <td><strong>데이터 저장</strong></td>
+                <td>휘발성 RAM (전원 끄면 기록 소멸)</td>
+                <td>microSD 영구 저장 (<code>.csv</code> / SQLite DB)</td>
+                <td>실시간 로그 축적 + AI 모델 학습</td>
+              </tr>
+              <tr>
+                <td><strong>교실 수업 역할</strong></td>
+                <td><strong>1단계 (개념·알고리즘)</strong>: p.26~33 빠른 입문</td>
+                <td><strong>2단계 (회로·네트워크·AI)</strong>: 실생활 IoT 구현</td>
+                <td><strong>3단계 (융합 프로젝트)</strong>: 동아리·수행평가</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== 2. Interactive 4-Lab Dual-Track Simulator ==================== -->
+      <section id="iot-simulator" class="guide-section">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Interactive Dual-Track Sandbox · 4대 실습 동시 체험</div>
+            <h2 class="section-title">🎮 교과서 4대 IoT 실습 라이브 듀얼 시뮬레이터</h2>
+            <p class="section-desc">
+              아래 탭에서 교과서 실습 1~4를 고르고 버튼/슬라이더를 조작해 보세요!
+              왼쪽 <strong>🟦 마이크로비트(5×5 LED + 실제 음계)</strong>와 오른쪽 <strong>🟩 라즈베리 파이 4(OLED + 릴레이 + Wi-Fi 스마트폰)</strong>의 동작 차이를 한눈에 비교할 수 있습니다.
+            </p>
+          </div>
+          <button id="sim-mute-btn" class="btn-secondary" type="button" style="white-space:nowrap;">🔊 실제 음계 켜짐</button>
+        </div>
+
+        <div class="sim-lab-tabs" role="tablist">
+          <button class="sim-lab-tab active" data-sim-target="sim1" type="button">👏 실습 1 · 손뼉 전등 (p.26)</button>
+          <button class="sim-lab-tab" data-sim-target="sim2" type="button">🔔 실습 2 · 식당 호출 (p.28)</button>
+          <button class="sim-lab-tab" data-sim-target="sim3" type="button">🚦 실습 3 · 보행 신호등 (p.30)</button>
+          <button class="sim-lab-tab" data-sim-target="sim4" type="button">👵 실습 4 · 어르신 안전 (p.32)</button>
+        </div>
+
+        <!-- SIM 1: Clap Light -->
+        <div id="sim1" class="sim-lab-panel active">
+          <div class="sim-ctrl-bar">
+            <button id="l1-clap-btn" class="btn-primary" type="button">👏 손뼉 치기! (소리 185)</button>
+            <label style="display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;">
+              소리 크기(0~255):
+              <input id="l1-sound-slider" type="range" min="0" max="255" value="35" />
+              <span id="l1-sound-val" style="min-width:30px;color:var(--primary);">35</span>
+              <span style="font-size:11.5px;color:var(--text-muted);">(기준 &gt; 100)</span>
+            </label>
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;margin-left:auto;">
+              <input id="l1-debounce" type="checkbox" checked />
+              0.5초 일시 중지 적용 (꺼보면 잔향 오감지 체험!)
+            </label>
+          </div>
+          <div class="sim-stage">
+            <div class="sim-device-box mb-box">
+              <div class="sim-device-head">
+                <span>🟦 영역 A · 마이크로비트 v2</span>
+                <span class="bcm-pill bcm-gpio">내장 마이크 + 5×5 LED</span>
+              </div>
+              <div class="mb-boards-row">
+                <div class="mb-board">
+                  <div class="mb-board-label">micro:bit (내장 LED)</div>
+                  <div id="l1-mb-matrix" class="mb-matrix"></div>
+                  <div class="mb-pins-bar"></div>
+                </div>
+              </div>
+              <div id="l1-mb-state" style="text-align:center;margin-top:10px;font-size:13px;"></div>
+            </div>
+            <div class="sim-device-box rpi-box">
+              <div class="sim-device-head">
+                <span>🟩 영역 B · 라즈베리 파이 4 확장</span>
+                <span class="bcm-pill bcm-power">릴레이 + OLED + CSV 로그</span>
+              </div>
+              <div id="l1-rpi-oled" class="rpi-oled-screen"></div>
+              <div id="l1-rpi-relay" class="relay-badge">⭕ 릴레이 OFF</div>
+              <div id="l1-rpi-log" class="sim-log-box"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SIM 2: Restaurant Call Bell -->
+        <div id="sim2" class="sim-lab-panel">
+          <div class="sim-ctrl-bar">
+            <span style="font-size:13px;font-weight:800;">손님 테이블 버튼 누르기:</span>
+            <button class="btn-primary" data-call-table="1" type="button">🔔 1번 테이블 호출</button>
+            <button class="btn-primary" data-call-table="2" type="button">🔔 2번 테이블 호출</button>
+            <button class="btn-primary" data-call-table="3" type="button">🔔 3번 테이블 호출</button>
+            <button id="l2-clear-btn" class="btn-secondary" type="button" style="margin-left:auto;">✅ 카운터 응답 완료(비우기)</button>
+          </div>
+          <div class="sim-stage">
+            <div class="sim-device-box mb-box">
+              <div class="sim-device-head">
+                <span>🟦 영역 A · 마이크로비트 라디오 통신</span>
+                <span class="bcm-pill bcm-gpio">Group 1 · 1초 표시 후 소멸</span>
+              </div>
+              <div class="mb-boards-row">
+                <div class="mb-board">
+                  <div class="mb-board-label">테이블용 (송신: 'V')</div>
+                  <div id="l2-mb-tx" class="mb-matrix"></div>
+                  <div class="mb-pins-bar"></div>
+                </div>
+                <div style="font-size:20px;font-weight:900;color:#2563eb;">📡 →</div>
+                <div class="mb-board">
+                  <div class="mb-board-label">표시용 (수신: 번호)</div>
+                  <div id="l2-mb-rx" class="mb-matrix"></div>
+                  <div class="mb-pins-bar"></div>
+                </div>
+              </div>
+              <div id="l2-mb-info" style="text-align:center;margin-top:10px;font-size:12.5px;">테이블 버튼을 누르면 '솔→미' 딩동 소리와 함께 번호가 표시됩니다.</div>
+            </div>
+            <div class="sim-device-box rpi-box">
+              <div class="sim-device-head">
+                <span>🟩 영역 B · 라즈베리 파이 4 카운터 웹서버</span>
+                <span class="bcm-pill bcm-power">Wi-Fi HTTP · 대기열 유지 · CSV</span>
+              </div>
+              <div id="l2-rpi-oled" class="rpi-oled-screen"></div>
+              <div style="margin-top:10px;font-size:12px;font-weight:800;">📱 직원 스마트폰 대시보드 (대기열이 사라지지 않고 누적됨!)</div>
+              <div id="l2-rpi-queue" style="margin-top:6px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SIM 3: Pedestrian Crosswalk -->
+        <div id="sim3" class="sim-lab-panel">
+          <div class="sim-ctrl-bar">
+            <button id="l3-toggle-btn" class="btn-primary" type="button">▶️ 신호등 시뮬레이션 시작</button>
+            <button id="l3-jump-btn" class="btn-secondary" type="button">⚡ 빨간불 10초 전 카운트다운 바로 보기</button>
+            <span style="font-size:12px;color:var(--text-muted);margin-left:auto;">10~6초: 낮은 <strong>미(330Hz)</strong> / 5~1초: 높은 <strong>솔(392Hz)</strong></span>
+          </div>
+          <div class="sim-stage">
+            <div class="sim-device-box mb-box">
+              <div class="sim-device-head">
+                <span>🟦 영역 A · 마이크로비트 2대 (신호등 → 휴대폰)</span>
+                <span class="bcm-pill bcm-gpio">20초 주기 · 라디오 10→1</span>
+              </div>
+              <div class="mb-boards-row">
+                <div class="mb-board">
+                  <div class="mb-board-label">보행 신호등 (G / R)</div>
+                  <div id="l3-mb-light" class="mb-matrix"></div>
+                  <div class="mb-pins-bar"></div>
+                </div>
+                <div style="font-size:20px;font-weight:900;color:#2563eb;">📡 →</div>
+                <div class="mb-board">
+                  <div class="mb-board-label">휴대 전화 (10→1)</div>
+                  <div id="l3-mb-phone" class="mb-matrix"></div>
+                  <div class="mb-pins-bar"></div>
+                </div>
+              </div>
+              <div id="l3-mb-status" style="text-align:center;margin-top:10px;font-size:12.5px;"></div>
+            </div>
+            <div class="sim-device-box rpi-box">
+              <div class="sim-device-head">
+                <span>🟩 영역 B · 라즈베리 파이 4 RGB 신호등 + 스마트폰</span>
+                <span class="bcm-pill bcm-power">RGB LED + OLED + Wi-Fi 알림</span>
+              </div>
+              <div id="l3-rpi-light" class="tl-row"></div>
+              <div id="l3-rpi-oled" class="rpi-oled-screen"></div>
+              <div id="l3-rpi-phone" class="phone-toast safe"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SIM 4: Elderly Safety -->
+        <div id="sim4" class="sim-lab-panel">
+          <div class="sim-ctrl-bar">
+            <button id="l4-toggle-btn" class="btn-primary" type="button">▶️ 무활동 감시 시작 (10초)</button>
+            <button id="l4-shake-btn" class="btn-secondary" type="button">🚪 화장실 문 열기 (흔들기 → count 초기화)</button>
+            <button id="l4-reset-btn" class="btn-secondary" type="button">🅰️ A버튼 (경보 해제)</button>
+          </div>
+          <div style="margin:10px 0 4px;">
+            <div style="height:12px;border-radius:999px;background:var(--border);overflow:hidden;">
+              <div id="l4-bar" style="height:100%;width:0%;background:#10b981;transition:width .18s linear;"></div>
+            </div>
+            <div id="l4-count-text" style="font-size:12.5px;margin-top:6px;"></div>
+          </div>
+          <div class="sim-stage">
+            <div class="sim-device-box mb-box">
+              <div class="sim-device-head">
+                <span>🟦 영역 A · 마이크로비트 수신기 (근거리)</span>
+                <span class="bcm-pill bcm-gpio">|a - b| &lt; 100 · count &gt; 100</span>
+              </div>
+              <div class="mb-boards-row">
+                <div class="mb-board">
+                  <div class="mb-board-label">가족 수신기 (집 안 한정)</div>
+                  <div id="l4-mb-rx" class="mb-matrix"></div>
+                  <div class="mb-pins-bar"></div>
+                </div>
+              </div>
+              <div id="l4-mb-info" style="text-align:center;margin-top:10px;font-size:12.5px;"></div>
+            </div>
+            <div class="sim-device-box rpi-box">
+              <div class="sim-device-head">
+                <span>🟩 영역 B · 라즈베리 파이 4 원격 가족 알림</span>
+                <span class="bcm-pill bcm-power">HC-SR04 + Blynk 인터넷 알림</span>
+              </div>
+              <div id="l4-rpi-oled" class="rpi-oled-screen"></div>
+              <div id="l4-rpi-family" class="phone-toast safe"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 3. LAB 1: Clap Light (p.26-27) ==================== -->
+      <section id="lab-1" class="guide-section">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Textbook Lab 01 · 천재교과서 p.26~27</div>
+            <h2 class="section-title">👏 실습 1. 손뼉을 쳐서 전등을 켜고 끄기</h2>
+            <p class="section-desc">
+              <strong>문제 상황</strong>: 자려고 침대에 누웠을 때 일어나지 않고 전등을 끌 수 있는 방법은 없을까?<br />
+              <strong>입출력 설계</strong>: 입력(소리 크기) → 처리(기준 100 초과 시 <code>tag</code> 반전 + 0.5초 대기) → 출력(전등 ON/OFF)
+            </p>
+          </div>
+        </div>
+
+        <div class="dual-lab-body" data-view-mode="both">
+          <div class="dual-track-switch">
+            <button type="button" data-track="both" class="active">⚡ 두 영역 나란히 비교</button>
+            <button type="button" data-track="mb">🟦 마이크로비트만 보기</button>
+            <button type="button" data-track="rpi">🟩 라즈베리 파이 4만 보기</button>
+          </div>
+
+          <div class="dual-columns">
+            <!-- Track A: micro:bit -->
+            <div class="dual-pane col-mb">
+              <h3><span class="track-pill mb">🟦 영역 A · 마이크로비트</span> 내장 마이크 &amp; 5×5 LED</h3>
+              <ul style="margin:0 0 10px 18px;font-size:13px;line-height:1.65;">
+                <li><strong>장치 구성</strong>: 마이크로비트 1대 (입력: 내장 마이크 `0~255`, 출력: 내장 25개 LED)</li>
+                <li><strong>핵심 개념 ① 토글 변수 `tag`</strong>: 현재 켜져 있는지(`1`) 꺼져 있는지(`0`) 기억해 둘 상태 변수가 필요합니다.</li>
+                <li><strong>핵심 개념 ② `0.5초` 일시 중지(디바운스)</strong>: 박수 소리는 0.1~0.2초 동안 울리기 때문에, 멈추지 않으면 한 번 쳤는데 여러 번 쳤다고 착각해 LED가 깜빡입니다!</li>
+              </ul>
+
+              <div class="mini-code-head">
+                <span>microbit_lab1_clap_light.py (MicroPython)</span>
+                <button class="copy-code-btn" data-copy-target="code-mb-1" type="button">📋 복사</button>
+              </div>
+              <pre><code id="code-mb-1" class="language-python">from microbit import *
+
+tag = 0                              # 0: 꺼짐, 1: 켜짐 (상태 기억 변수)
+FULL_LED = Image("99999:99999:99999:99999:99999")
+
+while True:
+    if microphone.sound_level() > 100:   # 소리 크기(0~255)가 100 초과면
+        if tag == 0:
+            display.show(FULL_LED)       # 전등 켜기
+            tag = 1
+        else:
+            display.clear()              # 전등 끄기
+            tag = 0
+        sleep(500)                       # 0.5초 대기 (연속 오감지 방지!)</code></pre>
+            </div>
+
+            <!-- Track B: Raspberry Pi 4 -->
+            <div class="dual-pane col-rpi">
+              <h3><span class="track-pill rpi">🟩 영역 B · 라즈베리 파이 4</span> 실제 릴레이·LED + OLED + 로그</h3>
+              <div style="font-size:13px;line-height:1.65;margin-bottom:10px;">
+                <strong>⚡ 전기와 신호의 흐름 (폐회로)</strong>:
+                <ul style="margin:4px 0 0 18px;">
+                  <li><strong>입력 신호</strong>: 사운드 센서(또는 박수 테스트 버튼) → <code>GPIO 17 (Pin 11)</code>로 HIGH(3.3V) 신호 전달 → <code>GND (Pin 9)</code> 복귀</li>
+                  <li><strong>출력 1 (LED)</strong>: <code>GPIO 18 (Pin 12)</code> → <code>220Ω 저항</code> → 파란 LED → <code>GND (Pin 14)</code></li>
+                  <li><strong>출력 2 (1CH 릴레이)</strong>: 보유 중인 <strong>1채널 릴레이 모듈</strong>(`GPIO 27`, `5V`, `GND`)을 연결하면 실제 USB 스탠드·팬 전원을 딸깍 켜고 끌 수 있습니다!</li>
+                </ul>
+              </div>
+
+              <div class="mini-code-head">
+                <span>code/iot_textbook/lab1_clap_light_rpi.py</span>
+                <button class="copy-code-btn" data-copy-target="code-rpi-1" type="button">📋 복사</button>
+              </div>
+              <pre><code id="code-rpi-1" class="language-python">import csv, time
+from gpiozero import DigitalInputDevice, LED, OutputDevice
+
+sound = DigitalInputDevice(17)                 # Pin 11: 소리 센서 입력
+led = LED(18)                                  # Pin 12: LED 전등 출력
+relay = OutputDevice(27, active_high=False)    # Pin 13: 1채널 릴레이 (실제 스탠드)
+
+tag = 0
+while True:
+    if sound.value == 1:                       # 기준 이상 소리 감지!
+        tag = 1 - tag                          # 0↔1 상태 토글
+        led.value = tag
+        relay.value = tag
+        with open("clap_light_log.csv", "a", newline="") as f:
+            csv.writer(f).writerow([time.strftime("%H:%M:%S"), tag])
+        print("전등:", "ON" if tag else "OFF")
+        time.sleep(0.5)                        # 교과서 동일: 0.5초 디바운스!
+    time.sleep(0.02)</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 4. LAB 2: Restaurant Call Bell (p.28-29) ==================== -->
+      <section id="lab-2" class="guide-section">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Textbook Lab 02 · 천재교과서 p.28~29</div>
+            <h2 class="section-title">🔔 실습 2. 음식점의 호출 장치 만들기</h2>
+            <p class="section-desc">
+              <strong>문제 상황</strong>: 식당에서 직원을 크게 부르지 않고 테이블 버튼을 눌러 호출 번호를 알려줄 수 있을까?<br />
+              <strong>영역 차이 핵심</strong>: 마이크로비트는 <strong>1초 뒤 숫자가 사라지는 근거리 라디오</strong>지만, 라즈베리 파이 4는 <strong>Wi-Fi 웹서버 + 대기열 유지 + CSV 통계</strong>까지 구현합니다!
+            </p>
+          </div>
+        </div>
+
+        <div class="dual-lab-body" data-view-mode="both">
+          <div class="dual-track-switch">
+            <button type="button" data-track="both" class="active">⚡ 두 영역 나란히 비교</button>
+            <button type="button" data-track="mb">🟦 마이크로비트만 보기</button>
+            <button type="button" data-track="rpi">🟩 라즈베리 파이 4만 보기</button>
+          </div>
+
+          <div class="dual-columns">
+            <div class="dual-pane col-mb">
+              <h3><span class="track-pill mb">🟦 영역 A · 마이크로비트</span> 4대 라디오 그룹 통신</h3>
+              <ul style="margin:0 0 10px 18px;font-size:13px;line-height:1.65;">
+                <li><strong>장치 구성</strong>: 마이크로비트 4대 (테이블 1·2·3번 송신기 + 카운터 표시기 1대)</li>
+                <li><strong>모둠별 라디오 그룹</strong>: 1모둠은 <code>group=1</code>, 2모둠은 <code>group=2</code>로 다르게 지정해야 옆 모둠 호출과 섞이지 않습니다.</li>
+                <li><strong>수신 동작</strong>: 숫자를 받으면 LED에 번호를 표시하고 <strong>'솔(G4)' → '미(E4)' 0.5초씩</strong> 딩동 울린 뒤 1초 후 화면을 지웁니다.</li>
+              </ul>
+
+              <div class="mini-code-head">
+                <span>microbit_lab2_table_and_display.py</span>
+                <button class="copy-code-btn" data-copy-target="code-mb-2" type="button">📋 복사</button>
+              </div>
+              <pre><code id="code-mb-2" class="language-python"># [1] 테이블용 송신 장치 (2번 테이블 예시)
+from microbit import *
+import radio
+
+radio.on()
+radio.config(group=1)              # 모둠 번호와 동일하게 설정
+
+while True:
+    if button_a.was_pressed():
+        radio.send("2")            # 테이블 번호 송출
+        display.show(Image.YES)    # 'V' 표시로 눌림 확인
+        sleep(1000)
+        display.clear()
+
+# [2] 카운터 표시용 수신 장치
+import music
+radio.on()
+radio.config(group=1)
+
+while True:
+    msg = radio.receive()
+    if msg:
+        display.show(msg)          # 호출된 테이블 번호 출력
+        music.play(["G4:2", "E4:2"])  # '솔', '미' 0.5초씩 딩동!
+        sleep(1000)
+        display.clear()</code></pre>
+            </div>
+
+            <div class="dual-pane col-rpi">
+              <h3><span class="track-pill rpi">🟩 영역 B · 라즈베리 파이 4</span> Wi-Fi HTTP 카운터 서버 + OLED</h3>
+              <div style="font-size:13px;line-height:1.65;margin-bottom:10px;">
+                <strong>⚡ 전기와 신호의 흐름 (풀업 버튼 + Wi-Fi 네트워크)</strong>:
+                <ul style="margin:4px 0 0 18px;">
+                  <li><strong>물리 호출 입력</strong>: 보유 중인 <strong>택트 스위치(또는 TTP229 터치패드)</strong> 3개를 <code>GPIO 17 / 27 / 22</code>와 <code>GND</code> 사이에 연결 (`pull_up=True`로 내부 3.3V 유지 → 누르면 GND로 빠져 LOW 감지).</li>
+                  <li><strong>네트워크 호출 입력</strong>: 라즈베리 파이 4가 직접 <strong>포트 8080 웹서버</strong>를 열어, 손님·직원 스마트폰이 Wi-Fi로 <code>/call?table=2</code>를 호출할 수 있습니다!</li>
+                  <li><strong>카운터 출력</strong>: <code>I2C OLED (GPIO 2·3)</code>에 대기열 표시 + <code>restaurant_calls.csv</code> 저장 (피크 시간대 분석).</li>
+                </ul>
+              </div>
+
+              <div class="mini-code-head">
+                <span>code/iot_textbook/lab2_table_call_server_rpi.py (핵심부)</span>
+                <button class="copy-code-btn" data-copy-target="code-rpi-2" type="button">📋 복사</button>
+              </div>
+              <pre><code id="code-rpi-2" class="language-python">from http.server import BaseHTTPRequestHandler, HTTPServer
+from urllib.parse import parse_qs, urlparse
+from gpiozero import Button, LED
+
+btn1, btn2, btn3 = Button(17), Button(27), Button(22)
+alert_led = LED(18)
+call_queue = []
+
+def register_call(table_no, source="BUTTON"):
+    call_queue.append((table_no, source))
+    alert_led.blink(on_time=0.25, off_time=0.2, n=2)  # 시각 딩동!
+    print(f"🔔 {table_no}번 테이블 호출! ({source})")
+
+btn1.when_pressed = lambda: register_call(1)
+btn2.when_pressed = lambda: register_call(2)
+btn3.when_pressed = lambda: register_call(3)
+
+class CallHandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        q = parse_qs(urlparse(self.path).query)
+        if self.path.startswith("/call"):
+            register_call(int(q.get("table", ["1"])[0]), "WI-FI")
+        self.send_response(200); self.end_headers()
+        self.wfile.write(f"WAIT QUEUE: {call_queue}".encode())
+
+HTTPServer(("0.0.0.0", 8080), CallHandler).serve_forever()</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 5. LAB 3: Pedestrian Crosswalk Notifier (p.30-31) ==================== -->
+      <section id="lab-3" class="guide-section">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Textbook Lab 03 · 천재교과서 p.30~31 선택 협력 실습</div>
+            <h2 class="section-title">🚦 실습 3. 보행 신호등 변경 시기를 휴대 전화로 알리기</h2>
+            <p class="section-desc">
+              <strong>문제 상황</strong>: 숫자 표시 없이 깜빡이기만 하는 보행 신호등에서, 보행자와 <strong>시각 장애인</strong>이 빨간불 전환 10초 전을 안전하게 알 수 없을까?<br />
+              <strong>핵심 알고리즘</strong>: 20초 초록불 중 <strong>뒤쪽 10초(`10→1`)</strong>만 라디오/Wi-Fi로 전송하고, <code>10~6초</code>는 낮은 <strong>'미'음</strong>, <code>5~1초</code>는 높은 <strong>'솔'음</strong>으로 위험도를 구분합니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="callout" style="margin-bottom:14px;">
+          <div class="callout-title">✅ 천재교과서 p.31 빈칸 <code>(가)</code>, <code>(나)</code> 정답 바로 확인!</div>
+          • 보행 신호등 장치: 초록불 10초 대기 후 변수 <code>n = 10</code>에서 시작 → 10번 반복하며 <code>(가) = n</code>을 송신하고 1초마다 <code>(나) = -1</code>씩 감소!<br />
+          • 휴대 전화 장치: 수신 숫자가 <code>10 이하 6 이상</code>(<code>(가) = 6</code>)이면 <strong>'미(E4)'</strong> 500ms, 아니면(<code>5~1</code>) 높은 <strong>'솔(G4)'</strong> 500ms 출력!
+        </div>
+
+        <div class="dual-lab-body" data-view-mode="both">
+          <div class="dual-track-switch">
+            <button type="button" data-track="both" class="active">⚡ 두 영역 나란히 비교</button>
+            <button type="button" data-track="mb">🟦 마이크로비트만 보기</button>
+            <button type="button" data-track="rpi">🟩 라즈베리 파이 4만 보기</button>
+          </div>
+
+          <div class="dual-columns">
+            <div class="dual-pane col-mb">
+              <h3><span class="track-pill mb">🟦 영역 A · 마이크로비트</span> 2대 타이머 &amp; 2단계 음계</h3>
+              <ul style="margin:0 0 10px 18px;font-size:13px;line-height:1.65;">
+                <li><strong>신호등 보드</strong>: <code>'green'</code> 출력 → 10,000ms 대기 → <code>10</code>부터 <code>1</code>까지 1초 간격 라디오 송출 → <code>'red'</code> 출력 후 20,000ms 대기</li>
+                <li><strong>휴대폰 역할 보드</strong>: 숫자를 받을 때마다 화면에 표시 + <code>6 이상</code>이면 '미', <code>5 이하</code>면 '솔' 재생</li>
+                <li><strong>한계</strong>: 실제로는 보행자가 마이크로비트를 들고 다니지 않고 <strong>본인의 스마트폰</strong>을 사용해야 합니다 → 영역 B에서 해결!</li>
+              </ul>
+
+              <div class="mini-code-head">
+                <span>microbit_lab3_crosswalk.py</span>
+                <button class="copy-code-btn" data-copy-target="code-mb-3" type="button">📋 복사</button>
+              </div>
+              <pre><code id="code-mb-3" class="language-python"># [1] 보행 신호등 장치
+from microbit import *
+import radio
+radio.on(); radio.config(group=1)
+
+while True:
+    display.scroll("green", wait=False)
+    sleep(10000)                     # 초록불 앞 10초 안전 보행
+    for sec in range(10, 0, -1):     # 빨간불 10초 전 카운트다운!
+        radio.send(str(sec))
+        sleep(1000)
+    display.scroll("red", wait=False)
+    sleep(20000)                     # 빨간불 20초 대기
+
+# [2] 휴대 전화 수신 장치
+import music
+radio.on(); radio.config(group=1)
+while True:
+    msg = radio.receive()
+    if msg:
+        n = int(msg)
+        display.show(msg)
+        if 6 <= n <= 10:             # 10~6초: 낮은 '미'음 (여유)
+            music.play(["E4:2"])
+        else:                        # 5~1초: 높은 '솔'음 (주의!)
+            music.play(["G4:2"])</code></pre>
+            </div>
+
+            <div class="dual-pane col-rpi">
+              <h3><span class="track-pill rpi">🟩 영역 B · 라즈베리 파이 4</span> 실제 RGB 신호등 + 학생 스마트폰</h3>
+              <div style="font-size:13px;line-height:1.65;margin-bottom:10px;">
+                <strong>⚡ 전기와 신호의 흐름 (RGB LED + Wi-Fi JSON 스트림)</strong>:
+                <ul style="margin:4px 0 0 18px;">
+                  <li><strong>신호등 출력</strong>: 보유 부품 <strong>RGB LED 모듈</strong>의 <code>R → GPIO 17 (Pin 11)</code>, <code>G → GPIO 27 (Pin 13)</code>, <code>GND → Pin 9</code>에 연결하여 진짜 빨강/초록 신호등(마지막 5초 점멸!) 구현.</li>
+                  <li><strong>스마트폰 알림</strong>: 라즈베리 파이가 Wi-Fi로 <code>/status</code> JSON을 제공하면, 학생 스마트폰 브라우저가 0.5초마다 읽어 <strong>실제 스마트폰 스피커로 330Hz(미) / 392Hz(솔)</strong> 경고음을 울립니다!</li>
+                </ul>
+              </div>
+
+              <div class="mini-code-head">
+                <span>code/iot_textbook/lab3_crosswalk_notifier_rpi.py (핵심부)</span>
+                <button class="copy-code-btn" data-copy-target="code-rpi-3" type="button">📋 복사</button>
+              </div>
+              <pre><code id="code-rpi-3" class="language-python">import time
+from gpiozero import LED
+
+red_led = LED(17)      # RGB LED 빨강핀 (Pin 11)
+green_led = LED(27)    # RGB LED 초록핀 (Pin 13)
+state = {"signal": "GREEN", "countdown": None}
+
+while True:
+    red_led.off(); green_led.on()
+    state.update({"signal": "GREEN", "countdown": None})
+    time.sleep(10)                     # 초록불 앞 10초
+
+    for sec in range(10, 0, -1):       # 마지막 10초 카운트다운
+        state["countdown"] = sec       # 스마트폰 웹이 JSON으로 실시간 수신!
+        if sec <= 5:                   # 5~1초: 초록불 깜빡임 + 높은 '솔'
+            green_led.off(); time.sleep(0.25); green_led.on(); time.sleep(0.75)
+        else:                          # 10~6초: 낮은 '미'
+            time.sleep(1.0)
+
+    green_led.off(); red_led.on()
+    state.update({"signal": "RED", "countdown": None})
+    time.sleep(20)                     # 빨간불 20초</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 6. LAB 4: Elderly Safety Monitor (p.32-33) ==================== -->
+      <section id="lab-4" class="guide-section">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Textbook Lab 04 · 천재교과서 p.32~33 창의·융합·코딩 (통합사회 연계)</div>
+            <h2 class="section-title">👵 실습 4. 할머니를 지켜 줄 위험 방지 장치 (독거 어르신 돌봄)</h2>
+            <p class="section-desc">
+              <strong>문제 상황</strong>: 혼자 사시는 송이 할머니 댁 화장실 문이 오랫동안 열리지 않으면 이상 징후로 판단해 가족에게 알리는 시스템.<br />
+              <strong>왜 라즈베리 파이가 꼭 필요할까?</strong> 마이크로비트 라디오는 <strong>10m 거리(옆방)</strong>까지만 닿지만, 멀리 떨어져 사는 가족에게 알리려면 <strong>라즈베리 파이 4의 Wi-Fi 인터넷 클라우드(Blynk/웹)</strong>가 필수입니다!
+            </p>
+          </div>
+        </div>
+
+        <div class="dual-lab-body" data-view-mode="both">
+          <div class="dual-track-switch">
+            <button type="button" data-track="both" class="active">⚡ 두 영역 나란히 비교</button>
+            <button type="button" data-track="mb">🟦 마이크로비트만 보기</button>
+            <button type="button" data-track="rpi">🟩 라즈베리 파이 4만 보기</button>
+          </div>
+
+          <div class="dual-columns">
+            <div class="dual-pane col-mb">
+              <h3><span class="track-pill mb">🟦 영역 A · 마이크로비트</span> 가속도 x축 &amp; 무활동 카운트</h3>
+              <ul style="margin:0 0 10px 18px;font-size:13px;line-height:1.65;">
+                <li><strong>문 부착 장치</strong>: 가속도 x축(`-1024 ~ +1024`)을 <code>100ms</code> 간격으로 <code>a</code>, <code>b</code>에 읽어 <code>abs(a - b) &lt; 100</code>이면 움직임 없음 → <code>count += 1</code>.</li>
+                <li><strong>왜 <code>0</code>이 아니라 <code>100</code> 미만일까?</strong> 실제 센서는 가만히 있어도 미세한 진동·전기 노이즈(±10~30)가 발생하기 때문에 허용 오차(임계값 `100`)를 둡니다!</li>
+                <li><strong>경보 발송</strong>: <code>count &gt; 100</code> (10초)이면 <code>"danger"</code> 송출, 수신기에서 A 버튼으로 해제.</li>
+              </ul>
+
+              <div class="mini-code-head">
+                <span>microbit_lab4_elderly_safety.py</span>
+                <button class="copy-code-btn" data-copy-target="code-mb-4" type="button">📋 복사</button>
+              </div>
+              <pre><code id="code-mb-4" class="language-python"># [1] 화장실 문 부착 장치
+from microbit import *
+import radio
+radio.on(); radio.config(group=1)
+count = 0
+
+while True:
+    a = accelerometer.get_x()      # 현재 x축 가속도 (-1024~1024)
+    sleep(100)                     # 100ms (0.1초) 대기
+    b = accelerometer.get_x()      # 0.1초 뒤 x축 가속도
+    if abs(a - b) < 100:           # 문 움직임 없음 → count 누적
+        count += 1
+    else:                          # 문이 열림 → 안전! 초기화
+        count = 0
+    if count > 100:                # 100 × 0.1초 = 10초 무활동!
+        radio.send("danger")
+
+# [2] 가족 수신 장치
+radio.on(); radio.config(group=1)
+while True:
+    if radio.receive() == "danger":
+        display.scroll("danger")
+    if button_a.was_pressed():     # 확인 후 A버튼으로 삭제
+        display.clear()</code></pre>
+            </div>
+
+            <div class="dual-pane col-rpi">
+              <h3><span class="track-pill rpi">🟩 영역 B · 라즈베리 파이 4</span> 초음파 문 감지 + 인터넷 가족 알림</h3>
+              <div style="font-size:13px;line-height:1.65;margin-bottom:10px;">
+                <strong>⚡ 전기와 신호의 흐름 (Project 01 회로 그대로 재활용!)</strong>:
+                <ul style="margin:4px 0 0 18px;">
+                  <li><strong>문 열림 감지</strong>: Project 01에서 배선한 <strong>HC-SR04 초음파 센서</strong>(`TRIG=GPIO 23`, `ECHO=GPIO 24`)를 화장실 문틀에 고정해 <code>0.1초</code> 간격으로 거리 변화 <code>|a - b| &lt; 3cm</code>를 검사합니다! (또는 PIR 인체감지 센서 `GPIO 17` 사용)</li>
+                  <li><strong>원격 인터넷 알림</strong>: <code>count &gt; 100</code> 돌파 시 <strong>OLED 경보 + LED 점멸 + Blynk 클라우드 API</strong>로 서울·부산 어디에 있는 가족 스마트폰에도 즉시 긴급 알림!</li>
+                  <li><strong>AI 융합</strong>: <code>elderly_activity.csv</code>에 매일의 출입 시각을 누적하면, 평소 생활 리듬에서 벗어났을 때 AI가 선제 감지합니다.</li>
+                </ul>
+              </div>
+
+              <div class="mini-code-head">
+                <span>code/iot_textbook/lab4_elderly_safety_iot_rpi.py (핵심부)</span>
+                <button class="copy-code-btn" data-copy-target="code-rpi-4" type="button">📋 복사</button>
+              </div>
+              <pre><code id="code-rpi-4" class="language-python">import time
+from urllib.request import urlopen
+from gpiozero import DistanceSensor, LED
+
+sensor = DistanceSensor(echo=24, trigger=23)  # Project 01 동일 핀!
+alarm_led = LED(18)
+BLYNK_TOKEN = "가족_스마트폰_인증키"
+count = 0
+
+while True:
+    a = sensor.distance * 100     # 현재 문 거리(cm)
+    time.sleep(0.1)               # 교과서 동일: 100ms 간격!
+    b = sensor.distance * 100     # 0.1초 뒤 문 거리(cm)
+
+    if abs(a - b) < 3.0:          # 문 움직임 없음 (오차 3cm 미만)
+        count += 1
+    else:                         # 문 열림 → 활동 확인!
+        count = 0
+        alarm_led.off()
+
+    if count > 100:               # 10초(실제 5시간=180,000) 무활동!
+        alarm_led.blink(0.3, 0.3)
+        url = f"https://blynk.cloud/external/api/update?token={BLYNK_TOKEN}&v3=1"
+        urlopen(url, timeout=3).read()  # 멀리 있는 가족 스마트폰에 알림!</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 7. Teacher's Info 1-2 Bridge & Hybrid Gateway ==================== -->
+      <section id="rpi-bridge" class="guide-section">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Classroom Roadmap · 정보 1-2 라즈베리 파이 3단계 + 하이브리드</div>
+            <h2 class="section-title">🌉 수업 진도 연계: 기초 3단계 → 교과서 4대 IoT → 하이브리드 협업</h2>
+            <p class="section-desc">
+              드라이브 <code>04 라즈베리 파이 실습 코드(정보 1-2)</code>의 3단계 기초 실습에서 시작해,
+              천재교과서 IoT 확장 및 <strong>마이크로비트 + 라즈베리 파이 USB 시리얼 하이브리드</strong>까지 자연스럽게 이어지는 완성형 로드맵입니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="fourpin-grid" style="margin-top:0;">
+          <div class="pin-role-card vcc">
+            <div class="pin-role-head">
+              <span class="pin-role-name">1단계 · LED 제어</span>
+              <span class="bcm-pill bcm-power">GPIO 18</span>
+            </div>
+            <p><code>1_LED_켜고_끄기.py</code><br /><code>LED(18)</code>로 1초 간격 점멸하며 디지털 출력(`HIGH 3.3V / LOW 0V`)과 저항 폐회로 이해.</p>
+          </div>
+
+          <div class="pin-role-card trig">
+            <div class="pin-role-head">
+              <span class="pin-role-name">2단계 · PIR 자동 전등</span>
+              <span class="bcm-pill bcm-gpio">GPIO 17 → 18</span>
+            </div>
+            <p><code>2_자동_전등.py</code><br /><code>MotionSensor(17)</code> 입력에 따라 <code>LED(18)</code> 자동 점등 — 교과서 <strong>실습 1·4</strong>의 직계 기초!</p>
+          </div>
+
+          <div class="pin-role-card echo">
+            <div class="pin-role-head">
+              <span class="pin-role-name">3단계 · 앱 원격 제어</span>
+              <span class="bcm-pill bcm-gpio">Wi-Fi · Blynk V2</span>
+            </div>
+            <p><code>3_앱으로_원격_제어.py</code><br /><code>urllib.request</code>로 Blynk 클라우드 <code>v2</code> 값을 2초마다 폴링해 스마트폰 버튼으로 원격 점등!</p>
+          </div>
+
+          <div class="pin-role-card gnd">
+            <div class="pin-role-head">
+              <span class="pin-role-name">4단계 · 하이브리드 IoT</span>
+              <span class="bcm-pill bcm-gnd">USB Serial</span>
+            </div>
+            <p><strong>마이크로비트(센서 단말)</strong>가 측정한 값을 USB(<code>/dev/ttyACM0</code>)로 <strong>라즈베리 파이(게이트웨이)</strong>에 보내 Wi-Fi·CSV로 전송!</p>
+          </div>
+        </div>
+
+        <!-- Hybrid Edge-Gateway Bonus Code -->
+        <div style="margin-top:16px;">
+          <div class="mini-code-head">
+            <span>🤝 보너스 심화: 마이크로비트(센서) → USB 시리얼 → 라즈베리 파이 4(클라우드·CSV 게이트웨이)</span>
+            <button class="copy-code-btn" data-copy-target="code-hybrid" type="button">📋 복사</button>
+          </div>
+          <pre style="margin:0;border-radius:0 0 12px 12px;"><code id="code-hybrid" class="language-python"># [라즈베리 파이 4 실행] 마이크로비트(USB 연결)가 print()로 보낸 라디오 수신 결과를 클라우드·CSV로 중계!
+# 사전 설치: pip install pyserial
+import csv, serial, time
+
+ser = serial.Serial("/dev/ttyACM0", 115200, timeout=1)
+print("🤝 하이브리드 IoT 게이트웨이 가동 (micro:bit → Raspberry Pi 4)")
+
+while True:
+    line = ser.readline().decode("utf-8", errors="ignore").strip()
+    if line:  # 예: 마이크로비트가 수신한 "danger" 또는 "TABLE:2"
+        ts = time.strftime("%Y-%m-%d %H:%M:%S")
+        print(f"[{ts}] micro:bit 수신 데이터 → RPi 클라우드 저장: {line}")
+        with open("hybrid_iot_gateway.csv", "a", newline="", encoding="utf-8") as f:
+            csv.writer(f).writerow([ts, line])</code></pre>
+        </div>
+      </section>
+
+      <!-- ==================== 8. Physics / Math Formulas & Textbook Quiz ==================== -->
+      <section id="iot-math" class="guide-section">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Math &amp; Physics Deep Dive · 교과서 핵심 수식 완전 정복</div>
+            <h2 class="section-title">🧮 코드 속 숫자의 이유 &amp; 교과서 p.33 심화 질문 계산기</h2>
+            <p class="section-desc">
+              천재교과서 26~33쪽 실습 코드에 등장하는 숫자(`tag`, `0.5초`, `330Hz/392Hz`, `|a-b| < 100`, `count > 100`)의 수학적·물리적 의미를 정리합니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="physics-grid">
+          <div class="physics-card">
+            <div class="physics-card-head">
+              <span class="physics-icon">🔄</span>
+              <div>
+                <h3>1. 토글 상태 반전 &amp; 0.5초 디바운스</h3>
+                <span class="physics-sub">실습 1 (p.26~27) · 상태 머신(FSM)</span>
+              </div>
+            </div>
+            <div class="formula-box">
+              $$\text{tag}_{t+1} = 1 - \text{tag}_t \in \{0,\, 1\}$$
+            </div>
+            <p>
+              `tag = 0`이면 `1`로, `1`이면 `0`으로 뒤집히는 이진 상태 전환식입니다.
+              손뼉 한 번의 잔향 시간(\(\approx 0.15\text{ s}\))보다 긴 <strong>\(0.5\text{ s}\) 휴지기</strong>를 두어야 1회 박수가 1회 토글로 정확히 인식됩니다.
+            </p>
+          </div>
+
+          <div class="physics-card">
+            <div class="physics-card-head">
+              <span class="physics-icon">🎵</span>
+              <div>
+                <h3>2. 음계 주파수와 청각 경보 설계</h3>
+                <span class="physics-sub">실습 2·3 (p.28~31) · 파동의 진동수</span>
+              </div>
+            </div>
+            <div class="formula-box">
+              $$f_{\text{미(E4)}} \approx 329.6\text{ Hz} \;<\; f_{\text{솔(G4)}} \approx 392.0\text{ Hz}$$
+            </div>
+            <p>
+              소리의 높낮이는 1초당 진동 횟수(주파수 \(f\))로 결정됩니다.
+              보행 신호등에서 마지막 5초에 더 높은 <strong>솔(G4)</strong>음을 쓰면 시각 장애인도 직관적으로 긴박함을 감지할 수 있습니다.
+            </p>
+          </div>
+
+          <div class="physics-card">
+            <div class="physics-card-head">
+              <span class="physics-icon">📐</span>
+              <div>
+                <h3>3. 가속도 변화량 &amp; 5시간 카운트 (p.33 정답!)</h3>
+                <span class="physics-sub">실습 4 (p.32~33) · 노이즈 필터링 &amp; 샘플링</span>
+              </div>
+            </div>
+            <div class="formula-box">
+              $$|a - b| < 100, \qquad N_{\text{5시간}} = \frac{5 \times 3600\text{ s}}{0.1\text{ s}} = 180{,}000$$
+            </div>
+            <p>
+              100ms(\(=0.1\text{ s}\))마다 1씩 증가하므로 1초에 10번, 1시간(\(3{,}600\text{ s}\))에 \(36{,}000\)번 증가합니다.
+              따라서 교과서 p.33 질문 <strong>"5시간으로 늘리려면?"</strong>의 정답은 <strong><code>count = 180,000</code></strong>입니다!
+            </p>
+          </div>
+
+          <div class="physics-card">
+            <div class="physics-card-head">
+              <span class="physics-icon">⚡</span>
+              <div>
+                <h3>4. 라즈베리 파이 LED 보호 저항 &amp; 풀업</h3>
+                <span class="physics-sub">영역 B 회로 안전 · 옴의 법칙</span>
+              </div>
+            </div>
+            <div class="formula-box">
+              $$I = \frac{V_{\text{GPIO}} - V_{\text{LED}}}{R} = \frac{3.3\text{ V} - 2.0\text{ V}}{220\,\Omega} \approx 5.9\text{ mA}$$
+            </div>
+            <p>
+              라즈베리 파이 GPIO 핀 1개의 안전 전류 한계(\(16\text{ mA}\)) 이내로 전류를 제한하기 위해 반드시 <code>220Ω</code> 저항을 직렬 연결합니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive p.33 Count Calculator -->
+        <div class="calc-box">
+          <strong>🧮 교과서 p.33 무활동 경보 <code>count</code> 자동 계산기:</strong>
+          <label>감지 시간(시간): <input id="calc-hours" type="number" step="0.5" min="0.01" value="5" /></label>
+          <label>측정 간격(ms): <input id="calc-ms" type="number" step="50" min="10" value="100" /></label>
+          <div style="display:flex;gap:6px;">
+            <button class="btn-secondary" data-calc-preset="1" type="button" style="padding:5px 10px;font-size:12px;">1시간</button>
+            <button class="btn-secondary" data-calc-preset="5" type="button" style="padding:5px 10px;font-size:12px;">5시간(교과서)</button>
+            <button class="btn-secondary" data-calc-preset="12" type="button" style="padding:5px 10px;font-size:12px;">12시간</button>
+          </div>
+          <div id="calc-result" style="font-size:14px;color:var(--primary);width:100%;margin-top:4px;"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==================== Footer ==================== -->
+  <footer class="site-footer">
+    <div style="max-width:1280px;margin:0 auto;padding:24px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:var(--text-muted);">
+      <div>
+        <strong>HW Convergence Lab</strong> · 천재교과서 고등학교 정보(김현철) p.18~35 연계 사물 인터넷 2영역 실습 가이드
+      </div>
+      <div style="display:flex;gap:14px;">
+        <a href="index.html">📡 Project 01</a>
+        <a href="project-02.html">🥤 Project 02 자판기</a>
+        <a href="blueprint-vending.html">📐 1:1 도안</a>
+        <a href="catalog.html">🧊 3D 부품 도감</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-python.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="assets/js/projects.js"></script>
+  <script src="assets/js/iot-dual-sim.js"></script>
+</body>
+</html>
