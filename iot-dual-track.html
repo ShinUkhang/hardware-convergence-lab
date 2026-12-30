@@ -531,8 +531,295 @@
       outline: 2px solid #2563eb;
     }
 
+    /* MakeCode Authentic Block Coding Styles */
+    .mb-lang-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 8px;
+    }
+    .mb-lang-pill-group {
+      display: inline-flex;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+    .mb-lang-pill-group button {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 5px 11px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .mb-lang-pill-group button.active {
+      background: #2563eb;
+      color: #fff;
+    }
+    .makecode-link {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #2563eb;
+      text-decoration: none;
+    }
+    .makecode-link:hover { text-decoration: underline; }
+
+    .mk-canvas {
+      background: #f8fafc;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-x: auto;
+    }
+    [data-theme="dark"] .mk-canvas { background: #0f172a; border-color: #334155; }
+    .mk-sub-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+    .mk-wrap {
+      border-radius: 10px;
+      padding: 7px 10px 8px;
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 2px 0 rgba(0,0,0,0.22);
+      width: fit-content;
+      min-width: 240px;
+      max-width: 100%;
+    }
+    .mk-wrap-body {
+      margin: 6px 0 4px 12px;
+      padding: 6px 8px;
+      background: rgba(255,255,255,0.14);
+      border-left: 4px solid rgba(255,255,255,0.45);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .mk-stmt {
+      border-radius: 7px;
+      padding: 6px 10px;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 2px 0 rgba(0,0,0,0.22);
+      width: fit-content;
+      max-width: 100%;
+    }
+    /* Official Microsoft MakeCode Category Colors */
+    .mk-basic { background: #1e90ff; }
+    .mk-input { background: #b4009e; }
+    .mk-logic { background: #008272; }
+    .mk-loops { background: #107c10; }
+    .mk-var   { background: #dc143c; }
+    .mk-math  { background: #7b2cbf; }
+    .mk-radio { background: #e3008c; }
+    .mk-music { background: #e63022; }
+
+    .mk-val {
+      background: #ffffff;
+      color: #0f172a;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+    .mk-expr {
+      background: rgba(0,0,0,0.22);
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+    }
+    .mk-blank {
+      background: #fef08a;
+      color: #854d0e;
+      padding: 1px 8px;
+      border-radius: 6px;
+      border: 1.5px dashed #ca8a04;
+      font-weight: 900;
+    }
+    .mk-blank.revealed {
+      background: #bbf7d0;
+      color: #065f46;
+      border-style: solid;
+      border-color: #059669;
+    }
+    .mk-mini-led {
+      display: inline-grid;
+      grid-template-columns: repeat(5, 8px);
+      gap: 2px;
+      background: rgba(0,0,0,0.3);
+      padding: 4px;
+      border-radius: 5px;
+      vertical-align: middle;
+    }
+    .mk-mini-led i {
+      display: block;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: rgba(255,255,255,0.22);
+    }
+    .mk-mini-led i.on { background: #fef08a; box-shadow: 0 0 4px #fef08a; }
+
+    /* Interactive Block Playground */
+    .blk-pg-grid {
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr) 300px;
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .blk-palette, .blk-ws-box, .blk-sim-box {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      background: var(--surface);
+    }
+    .blk-palette h4, .blk-ws-box h4, .blk-sim-box h4 {
+      margin: 0 0 10px;
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+    .blk-pal-btn {
+      width: 100%;
+      text-align: left;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 10px;
+      margin-bottom: 6px;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 0 rgba(0,0,0,0.2);
+      transition: transform .1s ease;
+    }
+    .blk-pal-btn:hover { transform: translateX(3px); }
+    .blk-pal-btn.cat-basic { background: #1e90ff; }
+    .blk-pal-btn.cat-input { background: #b4009e; }
+    .blk-pal-btn.cat-var   { background: #dc143c; }
+    .blk-pal-btn.cat-radio { background: #e3008c; }
+    .blk-pal-btn.cat-music { background: #e63022; }
+
+    .ws-block {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      margin-bottom: 7px;
+      border-radius: 9px;
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 2px 0 rgba(0,0,0,0.22);
+      transition: transform .12s, box-shadow .12s;
+    }
+    .ws-block.cat-basic { background: #1e90ff; }
+    .ws-block.cat-input { background: #b4009e; }
+    .ws-block.cat-var   { background: #dc143c; }
+    .ws-block.cat-radio { background: #e3008c; }
+    .ws-block.cat-music { background: #e63022; }
+    .ws-block.is-running {
+      outline: 3px solid #facc15;
+      transform: scale(1.015);
+      box-shadow: 0 0 14px rgba(250,204,21,0.65);
+    }
+    .ws-step {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.28);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+    .ws-body { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+    .blk-pill {
+      background: rgba(0,0,0,0.24);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 11.5px;
+    }
+    .blk-inp, .blk-sel {
+      border: none;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #0f172a;
+      background: #ffffff;
+      width: 64px;
+    }
+    .blk-inp.wide { width: 88px; }
+    .blk-sel { width: auto; }
+    .ws-actions { display: flex; gap: 3px; flex-shrink: 0; }
+    .ws-actions button {
+      border: none;
+      background: rgba(0,0,0,0.26);
+      color: #fff;
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 12px;
+    }
+    .ws-actions button:hover { background: rgba(0,0,0,0.5); }
+    .blk-empty {
+      padding: 28px 14px;
+      text-align: center;
+      border: 2px dashed var(--border);
+      border-radius: 10px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+    .blk-gen-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .blk-gen-box pre {
+      margin: 0;
+      padding: 10px 12px;
+      border-radius: 0 0 10px 10px;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      line-height: 1.55;
+      overflow-x: auto;
+      min-height: 110px;
+    }
+
+    @media (max-width: 1080px) {
+      .blk-pg-grid { grid-template-columns: 1fr; }
+    }
     @media (max-width: 960px) {
-      .track-compare-grid, .sim-stage, .dual-columns, .mb-anatomy-grid, .mb-detail-grid { grid-template-columns: 1fr; }
+      .track-compare-grid, .sim-stage, .dual-columns, .mb-anatomy-grid, .mb-detail-grid, .blk-gen-grid { grid-template-columns: 1fr; }
       .flow-strip { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
@@ -581,19 +868,20 @@
           <li><a class="toc-link active" href="#iot-overview"><span class="toc-num">01</span>IoT 개념 &amp; 2영역 분리 구조</a></li>
           <li><a class="toc-link" href="#microbit-anatomy"><span class="toc-num">02</span>마이크로비트 v2 앞·뒷면 정밀 해부</a></li>
           <li><a class="toc-link" href="#iot-simulator"><span class="toc-num">03</span>4대 실습 라이브 듀얼 시뮬레이터</a></li>
-          <li><a class="toc-link" href="#lab-1"><span class="toc-num">04</span>실습 1 · 손뼉으로 전등 제어 (p.26)</a></li>
-          <li><a class="toc-link" href="#lab-2"><span class="toc-num">05</span>실습 2 · 음식점 호출 장치 (p.28)</a></li>
-          <li><a class="toc-link" href="#lab-3"><span class="toc-num">06</span>실습 3 · 보행 신호등 알림 (p.30)</a></li>
-          <li><a class="toc-link" href="#lab-4"><span class="toc-num">07</span>실습 4 · 할머니 위험 방지 (p.32)</a></li>
-          <li><a class="toc-link" href="#rpi-bridge"><span class="toc-num">08</span>정보 1-2 기초 3단계 &amp; 하이브리드</a></li>
-          <li><a class="toc-link" href="#iot-math"><span class="toc-num">09</span>핵심 수식 &amp; 교과서 문제 해설</a></li>
+          <li><a class="toc-link" href="#block-playground"><span class="toc-num">04</span>🧩 인터랙티브 블록코딩 놀이터</a></li>
+          <li><a class="toc-link" href="#lab-1"><span class="toc-num">05</span>실습 1 · 손뼉으로 전등 제어 (p.26)</a></li>
+          <li><a class="toc-link" href="#lab-2"><span class="toc-num">06</span>실습 2 · 음식점 호출 장치 (p.28)</a></li>
+          <li><a class="toc-link" href="#lab-3"><span class="toc-num">07</span>실습 3 · 보행 신호등 알림 (p.30)</a></li>
+          <li><a class="toc-link" href="#lab-4"><span class="toc-num">08</span>실습 4 · 할머니 위험 방지 (p.32)</a></li>
+          <li><a class="toc-link" href="#rpi-bridge"><span class="toc-num">09</span>정보 1-2 기초 3단계 &amp; 하이브리드</a></li>
+          <li><a class="toc-link" href="#iot-math"><span class="toc-num">10</span>핵심 수식 &amp; 교과서 문제 해설</a></li>
         </ul>
       </nav>
 
       <div class="sidebar-artifact-mini">
         <h4>📘 천재교과서 1단원 연계</h4>
-        <p><strong>고_정보(김현철) 18~35쪽</strong>의 마이크로비트 IoT 실습 4종을 라즈베리 파이 4 보유 부품 + Wi-Fi 네트워크로 완전 확장했습니다.</p>
-        <a class="btn-mini" href="catalog.html">🧊 보유 부품 16종 확인 →</a>
+        <p><strong>고_정보(김현철) 18~35쪽</strong>의 마이크로비트 IoT 실습 4종을 블록코딩·파이썬·라즈베리 파이 4로 완전 확장했습니다.</p>
+        <a class="btn-mini" href="https://makecode.microbit.org/#editor" target="_blank" rel="noopener noreferrer">🧩 공식 MakeCode 에디터 열기 ↗</a>
       </div>
 
       <div class="sidebar-artifact-mini">
@@ -611,11 +899,11 @@
         <a href="#iot-overview">01 영역 분리</a>
         <a href="#microbit-anatomy">02 앞·뒷면 해부</a>
         <a href="#iot-simulator">03 시뮬레이터</a>
-        <a href="#lab-1">04 손뼉 전등</a>
-        <a href="#lab-2">05 식당 호출</a>
-        <a href="#lab-3">06 보행 신호등</a>
-        <a href="#lab-4">07 어르신 안전</a>
-        <a href="#rpi-bridge">08 1-2 연계</a>
+        <a href="#block-playground">04 🧩 블록놀이터</a>
+        <a href="#lab-1">05 손뼉 전등</a>
+        <a href="#lab-2">06 식당 호출</a>
+        <a href="#lab-3">07 보행 신호등</a>
+        <a href="#lab-4">08 어르신 안전</a>
       </nav>
 
       <!-- ==================== 1. Hero & Domain Separation Overview ==================== -->
@@ -1345,7 +1633,94 @@
         </div>
       </section>
 
-      <!-- ==================== 3. LAB 1: Clap Light (p.26-27) ==================== -->
+      <!-- ==================== 4. Interactive MakeCode Block Coding Playground ==================== -->
+      <section id="block-playground" class="guide-section">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Interactive MakeCode Studio · 직접 조립하고 실행하는 블록코딩</div>
+            <h2 class="section-title">🧩 인터랙티브 블록코딩 조립 &amp; 실행 놀이터 (블록 ↔ 파이썬 실시간 변환)</h2>
+            <p class="section-desc">
+              천재교과서처럼 <strong>블록을 직접 골라 쌓고, 숫자·음계·메시지를 수정해 바로 실행</strong>해 보세요!
+              내가 조립한 블록이 가상 <strong>5×5 LED + 실제 음계</strong>로 동작하는 동시에, 아래에서 <strong>마이크로비트(MicroPython) &amp; 라즈베리 파이 4(Python 3) 코드로 실시간 자동 변환</strong>됩니다.
+            </p>
+          </div>
+          <a class="btn-secondary" href="https://makecode.microbit.org/#editor" target="_blank" rel="noopener noreferrer" style="white-space:nowrap;">🔗 공식 MakeCode 에디터 ↗</a>
+        </div>
+
+        <!-- Textbook Preset Buttons -->
+        <div class="sim-ctrl-bar">
+          <span style="font-size:13px;font-weight:800;">📘 교과서 프리셋 불러오기:</span>
+          <button class="btn-secondary" data-blk-preset="lab1" type="button">👏 실습 1 · 손뼉 전등</button>
+          <button class="btn-secondary" data-blk-preset="lab2" type="button">🔔 실습 2 · 식당 호출</button>
+          <button class="btn-secondary" data-blk-preset="lab3" type="button">🚦 실습 3 · 보행 신호등</button>
+          <button class="btn-secondary" data-blk-preset="lab4" type="button">👵 실습 4 · 어르신 위험</button>
+          <button id="blk-clear-ws" class="btn-secondary" type="button" style="margin-left:auto;">🗑️ 작업공간 비우기</button>
+        </div>
+
+        <!-- 3-Column Studio: Palette | Workspace | Simulator -->
+        <div class="blk-pg-grid">
+          <!-- Left: Block Palette -->
+          <div class="blk-palette">
+            <h4>🎨 블록 팔레트 (클릭해 추가)</h4>
+            <button class="blk-pal-btn cat-radio" data-add-block="radio_group" type="button">+ 📡 라디오 그룹 설정</button>
+            <button class="blk-pal-btn cat-input" data-add-block="if_sound" type="button">+ 🎤 만약 소리 크기 &gt; 기준</button>
+            <button class="blk-pal-btn cat-var" data-add-block="toggle_tag" type="button">+ 🔄 변수 tag 전등 토글</button>
+            <button class="blk-pal-btn cat-basic" data-add-block="show_icon" type="button">+ 🟥 LED 아이콘 출력</button>
+            <button class="blk-pal-btn cat-basic" data-add-block="show_text" type="button">+ 🔤 문자/숫자 출력</button>
+            <button class="blk-pal-btn cat-radio" data-add-block="radio_send" type="button">+ 📤 라디오 신호 전송</button>
+            <button class="blk-pal-btn cat-music" data-add-block="play_tone" type="button">+ 🎵 음 재생 (미/솔/도)</button>
+            <button class="blk-pal-btn cat-basic" data-add-block="pause" type="button">+ ⏳ 일시 중지 (ms)</button>
+            <button class="blk-pal-btn cat-basic" data-add-block="clear_screen" type="button">+ ⬛ 화면 지우기</button>
+          </div>
+
+          <!-- Center: Assembled Workspace -->
+          <div class="blk-ws-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;">
+              <h4 style="margin:0;">🧱 내가 조립한 블록 (숫자·음계 직접 편집 가능!)</h4>
+              <button id="blk-run-btn" class="btn-primary" type="button" style="padding:7px 14px;font-size:12.5px;">▶️ 조립한 블록 실행하기</button>
+            </div>
+            <div id="blk-workspace"></div>
+          </div>
+
+          <!-- Right: Live micro:bit Preview -->
+          <div class="blk-sim-box">
+            <h4>📟 가상 마이크로비트 실행 결과</h4>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+              <div class="mb-board">
+                <div class="mb-board-label">micro:bit v2 시뮬레이터</div>
+                <div id="blk-sim-matrix" class="mb-matrix"></div>
+                <div class="mb-pins-bar"></div>
+              </div>
+              <label style="width:100%;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px;">
+                🎤 가상 소리:
+                <input id="blk-sim-sound" type="range" min="0" max="255" value="180" style="flex:1;" />
+                <span id="blk-sim-sound-val" style="color:var(--primary);min-width:28px;">180</span>
+              </label>
+            </div>
+            <div id="blk-sim-log" class="sim-log-box" style="max-height:140px;"></div>
+          </div>
+        </div>
+
+        <!-- Auto-Generated Dual Python Preview -->
+        <div class="blk-gen-grid">
+          <div class="blk-gen-box">
+            <div class="mini-code-head" style="margin-top:0;">
+              <span>🟦 자동 변환 · 마이크로비트 MicroPython</span>
+              <button class="copy-code-btn" data-copy-target="blk-gen-mb" type="button">📋 복사</button>
+            </div>
+            <pre id="blk-gen-mb"></pre>
+          </div>
+          <div class="blk-gen-box">
+            <div class="mini-code-head" style="margin-top:0;background:#064e3b;">
+              <span>🟩 자동 변환 · 라즈베리 파이 4 Python 3</span>
+              <button class="copy-code-btn" data-copy-target="blk-gen-rpi" type="button">📋 복사</button>
+            </div>
+            <pre id="blk-gen-rpi"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 5. LAB 1: Clap Light (p.26-27) ==================== -->
       <section id="lab-1" class="guide-section">
         <div class="section-header">
           <div>
@@ -1375,11 +1750,57 @@
                 <li><strong>핵심 개념 ② `0.5초` 일시 중지(디바운스)</strong>: 박수 소리는 0.1~0.2초 동안 울리기 때문에, 멈추지 않으면 한 번 쳤는데 여러 번 쳤다고 착각해 LED가 깜빡입니다!</li>
               </ul>
 
-              <div class="mini-code-head">
-                <span>microbit_lab1_clap_light.py (MicroPython)</span>
-                <button class="copy-code-btn" data-copy-target="code-mb-1" type="button">📋 복사</button>
+              <div class="mb-lang-tabs">
+                <div class="mb-lang-pill-group">
+                  <button type="button" data-lang="blocks" class="active">🧩 블록코딩 (MakeCode)</button>
+                  <button type="button" data-lang="python">🐍 파이썬 (MicroPython)</button>
+                </div>
+                <a class="makecode-link" href="https://makecode.microbit.org/#editor" target="_blank" rel="noopener noreferrer">MakeCode에서 열기 ↗</a>
               </div>
-              <pre><code id="code-mb-1" class="language-python">from microbit import *
+
+              <div class="mb-view-blocks">
+                <div class="mk-canvas">
+                  <div class="mk-wrap mk-basic">
+                    시작하면 실행
+                    <div class="mk-wrap-body">
+                      <div class="mk-stmt mk-var">변수 <span class="mk-val">tag</span> 에 <span class="mk-val">0</span> 저장</div>
+                    </div>
+                  </div>
+                  <div class="mk-wrap mk-basic">
+                    무한 반복 실행
+                    <div class="mk-wrap-body">
+                      <div class="mk-wrap mk-logic">
+                        만약 <span class="mk-expr mk-input">소리 크기</span> &gt; <span class="mk-val">100</span> 이면 실행
+                        <div class="mk-wrap-body">
+                          <div class="mk-wrap mk-logic">
+                            만약 <span class="mk-expr mk-var">tag</span> = <span class="mk-val">0</span> 이면 실행
+                            <div class="mk-wrap-body">
+                              <div class="mk-stmt mk-basic">
+                                LED 출력
+                                <span class="mk-mini-led"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+                              </div>
+                              <div class="mk-stmt mk-var">변수 <span class="mk-val">tag</span> 에 <span class="mk-val">1</span> 저장</div>
+                            </div>
+                            아니면
+                            <div class="mk-wrap-body">
+                              <div class="mk-stmt mk-basic">화면 지우기</div>
+                              <div class="mk-stmt mk-var">변수 <span class="mk-val">tag</span> 에 <span class="mk-val">0</span> 저장</div>
+                            </div>
+                          </div>
+                          <div class="mk-stmt mk-basic">일시 중지 (ms) <span class="mk-val">500</span></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mb-view-python" style="display:none;">
+                <div class="mini-code-head">
+                  <span>microbit_lab1_clap_light.py (MicroPython)</span>
+                  <button class="copy-code-btn" data-copy-target="code-mb-1" type="button">📋 복사</button>
+                </div>
+                <pre><code id="code-mb-1" class="language-python">from microbit import *
 
 tag = 0                              # 0: 꺼짐, 1: 켜짐 (상태 기억 변수)
 FULL_LED = Image("99999:99999:99999:99999:99999")
@@ -1393,6 +1814,7 @@ while True:
             display.clear()              # 전등 끄기
             tag = 0
         sleep(500)                       # 0.5초 대기 (연속 오감지 방지!)</code></pre>
+              </div>
             </div>
 
             <!-- Track B: Raspberry Pi 4 -->
@@ -1463,11 +1885,53 @@ while True:
                 <li><strong>수신 동작</strong>: 숫자를 받으면 LED에 번호를 표시하고 <strong>'솔(G4)' → '미(E4)' 0.5초씩</strong> 딩동 울린 뒤 1초 후 화면을 지웁니다.</li>
               </ul>
 
-              <div class="mini-code-head">
-                <span>microbit_lab2_table_and_display.py</span>
-                <button class="copy-code-btn" data-copy-target="code-mb-2" type="button">📋 복사</button>
+              <div class="mb-lang-tabs">
+                <div class="mb-lang-pill-group">
+                  <button type="button" data-lang="blocks" class="active">🧩 블록코딩 (MakeCode)</button>
+                  <button type="button" data-lang="python">🐍 파이썬 (MicroPython)</button>
+                </div>
+                <a class="makecode-link" href="https://makecode.microbit.org/#editor" target="_blank" rel="noopener noreferrer">MakeCode에서 열기 ↗</a>
               </div>
-              <pre><code id="code-mb-2" class="language-python"># [1] 테이블용 송신 장치 (2번 테이블 예시)
+
+              <div class="mb-view-blocks">
+                <div class="mk-canvas">
+                  <div class="mk-sub-title">⑴ 테이블용 송신 장치 (2번 테이블 예시)</div>
+                  <div class="mk-wrap mk-basic">
+                    시작하면 실행
+                    <div class="mk-wrap-body">
+                      <div class="mk-stmt mk-radio">라디오 그룹 설정 <span class="mk-val">1</span></div>
+                    </div>
+                  </div>
+                  <div class="mk-wrap mk-input">
+                    버튼 <span class="mk-val">A</span> 를 누르면 실행
+                    <div class="mk-wrap-body">
+                      <div class="mk-stmt mk-radio">라디오 전송 수 <span class="mk-val">2</span></div>
+                      <div class="mk-stmt mk-basic">아이콘 출력 <span class="mk-val">✓ (V 체크)</span></div>
+                      <div class="mk-stmt mk-basic">일시 중지 (ms) <span class="mk-val">1000</span></div>
+                      <div class="mk-stmt mk-basic">화면 지우기</div>
+                    </div>
+                  </div>
+
+                  <div class="mk-sub-title" style="margin-top:6px;">⑵ 카운터 표시용 수신 장치</div>
+                  <div class="mk-wrap mk-radio">
+                    라디오를 수신하면 (<span class="mk-val">receivedNumber</span>)
+                    <div class="mk-wrap-body">
+                      <div class="mk-stmt mk-basic">수 출력 <span class="mk-expr mk-var">receivedNumber</span></div>
+                      <div class="mk-stmt mk-music">음 재생 <span class="mk-val">솔(G4)</span> 박자 <span class="mk-val">1박(0.5초)</span></div>
+                      <div class="mk-stmt mk-music">음 재생 <span class="mk-val">미(E4)</span> 박자 <span class="mk-val">1박(0.5초)</span></div>
+                      <div class="mk-stmt mk-basic">일시 중지 (ms) <span class="mk-val">1000</span></div>
+                      <div class="mk-stmt mk-basic">화면 지우기</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mb-view-python" style="display:none;">
+                <div class="mini-code-head">
+                  <span>microbit_lab2_table_and_display.py</span>
+                  <button class="copy-code-btn" data-copy-target="code-mb-2" type="button">📋 복사</button>
+                </div>
+                <pre><code id="code-mb-2" class="language-python"># [1] 테이블용 송신 장치 (2번 테이블 예시)
 from microbit import *
 import radio
 
@@ -1493,6 +1957,7 @@ while True:
         music.play(["G4:2", "E4:2"])  # '솔', '미' 0.5초씩 딩동!
         sleep(1000)
         display.clear()</code></pre>
+              </div>
             </div>
 
             <div class="dual-pane col-rpi">
@@ -1576,11 +2041,62 @@ HTTPServer(("0.0.0.0", 8080), CallHandler).serve_forever()</code></pre>
                 <li><strong>한계</strong>: 실제로는 보행자가 마이크로비트를 들고 다니지 않고 <strong>본인의 스마트폰</strong>을 사용해야 합니다 → 영역 B에서 해결!</li>
               </ul>
 
-              <div class="mini-code-head">
-                <span>microbit_lab3_crosswalk.py</span>
-                <button class="copy-code-btn" data-copy-target="code-mb-3" type="button">📋 복사</button>
+              <div class="mb-lang-tabs">
+                <div class="mb-lang-pill-group">
+                  <button type="button" data-lang="blocks" class="active">🧩 블록코딩 (MakeCode)</button>
+                  <button type="button" data-lang="python">🐍 파이썬 (MicroPython)</button>
+                </div>
+                <button id="lab3-blank-toggle" class="btn-secondary" type="button" style="padding:4px 10px;font-size:11.5px;">👀 교과서 빈칸 (가)/(나) 정답 보기</button>
               </div>
-              <pre><code id="code-mb-3" class="language-python"># [1] 보행 신호등 장치
+
+              <div class="mb-view-blocks">
+                <div class="mk-canvas">
+                  <div class="mk-sub-title">⑴ 보행 신호등 장치 (송신 · p.31 빈칸 퀴즈!)</div>
+                  <div class="mk-wrap mk-basic">
+                    무한 반복 실행
+                    <div class="mk-wrap-body">
+                      <div class="mk-stmt mk-basic">문자열 출력 <span class="mk-val">"green"</span></div>
+                      <div class="mk-stmt mk-basic">일시 중지 (ms) <span class="mk-val">10000</span></div>
+                      <div class="mk-stmt mk-var">변수 <span class="mk-val">n</span> 에 <span class="mk-val">10</span> 저장</div>
+                      <div class="mk-wrap mk-loops">
+                        <span class="mk-val">10</span> 번 반복 실행
+                        <div class="mk-wrap-body">
+                          <div class="mk-stmt mk-radio">라디오 전송 수 <span class="mk-blank" data-blank="(가)" data-answer="n">(가)</span></div>
+                          <div class="mk-stmt mk-basic">일시 중지 (ms) <span class="mk-val">1000</span></div>
+                          <div class="mk-stmt mk-var">변수 <span class="mk-val">n</span> 값 <span class="mk-blank" data-blank="(나)" data-answer="-1">(나)</span> 만큼 바꾸기</div>
+                        </div>
+                      </div>
+                      <div class="mk-stmt mk-basic">문자열 출력 <span class="mk-val">"red"</span></div>
+                      <div class="mk-stmt mk-basic">일시 중지 (ms) <span class="mk-val">20000</span></div>
+                    </div>
+                  </div>
+
+                  <div class="mk-sub-title" style="margin-top:6px;">⑵ 휴대 전화 수신 장치</div>
+                  <div class="mk-wrap mk-radio">
+                    라디오를 수신하면 (<span class="mk-val">receivedNumber</span>)
+                    <div class="mk-wrap-body">
+                      <div class="mk-stmt mk-basic">수 출력 <span class="mk-expr mk-var">receivedNumber</span></div>
+                      <div class="mk-wrap mk-logic">
+                        만약 <span class="mk-expr mk-var">receivedNumber</span> &ge; <span class="mk-blank" data-blank="(가)" data-answer="6">(가)</span> 이면 실행
+                        <div class="mk-wrap-body">
+                          <div class="mk-stmt mk-music">음 재생 <span class="mk-val">미(E4)</span> <span class="mk-val">500ms</span></div>
+                        </div>
+                        아니면
+                        <div class="mk-wrap-body">
+                          <div class="mk-stmt mk-music">음 재생 <span class="mk-blank" data-blank="(나)" data-answer="솔(G4)">(나)</span> <span class="mk-val">500ms</span></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mb-view-python" style="display:none;">
+                <div class="mini-code-head">
+                  <span>microbit_lab3_crosswalk.py</span>
+                  <button class="copy-code-btn" data-copy-target="code-mb-3" type="button">📋 복사</button>
+                </div>
+                <pre><code id="code-mb-3" class="language-python"># [1] 보행 신호등 장치
 from microbit import *
 import radio
 radio.on(); radio.config(group=1)
@@ -1606,6 +2122,7 @@ while True:
             music.play(["E4:2"])
         else:                        # 5~1초: 높은 '솔'음 (주의!)
             music.play(["G4:2"])</code></pre>
+              </div>
             </div>
 
             <div class="dual-pane col-rpi">
@@ -1678,11 +2195,76 @@ while True:
                 <li><strong>경보 발송</strong>: <code>count &gt; 100</code> (10초)이면 <code>"danger"</code> 송출, 수신기에서 A 버튼으로 해제.</li>
               </ul>
 
-              <div class="mini-code-head">
-                <span>microbit_lab4_elderly_safety.py</span>
-                <button class="copy-code-btn" data-copy-target="code-mb-4" type="button">📋 복사</button>
+              <div class="mb-lang-tabs">
+                <div class="mb-lang-pill-group">
+                  <button type="button" data-lang="blocks" class="active">🧩 블록코딩 (MakeCode)</button>
+                  <button type="button" data-lang="python">🐍 파이썬 (MicroPython)</button>
+                </div>
+                <a class="makecode-link" href="https://makecode.microbit.org/#editor" target="_blank" rel="noopener noreferrer">MakeCode에서 열기 ↗</a>
               </div>
-              <pre><code id="code-mb-4" class="language-python"># [1] 화장실 문 부착 장치
+
+              <div class="mb-view-blocks">
+                <div class="mk-canvas">
+                  <div class="mk-sub-title">⑴ 화장실 문 부착 장치 (송신)</div>
+                  <div class="mk-wrap mk-basic">
+                    시작하면 실행
+                    <div class="mk-wrap-body">
+                      <div class="mk-stmt mk-radio">라디오 그룹 설정 <span class="mk-val">1</span></div>
+                      <div class="mk-stmt mk-var">변수 <span class="mk-val">count</span> 에 <span class="mk-val">0</span> 저장</div>
+                    </div>
+                  </div>
+                  <div class="mk-wrap mk-basic">
+                    무한 반복 실행
+                    <div class="mk-wrap-body">
+                      <div class="mk-stmt mk-var">변수 <span class="mk-val">a</span> 에 <span class="mk-expr mk-input">가속도 센서값(mg) x</span> 저장</div>
+                      <div class="mk-stmt mk-basic">일시 중지 (ms) <span class="mk-val">100</span></div>
+                      <div class="mk-stmt mk-var">변수 <span class="mk-val">b</span> 에 <span class="mk-expr mk-input">가속도 센서값(mg) x</span> 저장</div>
+                      <div class="mk-wrap mk-logic">
+                        만약 <span class="mk-expr mk-math">절댓값(a - b)</span> &lt; <span class="mk-val">100</span> 이면 실행
+                        <div class="mk-wrap-body">
+                          <div class="mk-stmt mk-var">변수 <span class="mk-val">count</span> 값 <span class="mk-val">1</span> 만큼 바꾸기</div>
+                        </div>
+                        아니면
+                        <div class="mk-wrap-body">
+                          <div class="mk-stmt mk-var">변수 <span class="mk-val">count</span> 에 <span class="mk-val">0</span> 저장</div>
+                        </div>
+                      </div>
+                      <div class="mk-wrap mk-logic">
+                        만약 <span class="mk-expr mk-var">count</span> &gt; <span class="mk-val">100</span> 이면 실행
+                        <div class="mk-wrap-body">
+                          <div class="mk-stmt mk-radio">라디오 전송 문자열 <span class="mk-val">"danger"</span></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="mk-sub-title" style="margin-top:6px;">⑵ 가족 수신 장치</div>
+                  <div class="mk-wrap mk-radio">
+                    라디오를 수신하면 (<span class="mk-val">receivedString</span>)
+                    <div class="mk-wrap-body">
+                      <div class="mk-wrap mk-logic">
+                        만약 <span class="mk-expr mk-var">receivedString</span> = <span class="mk-val">"danger"</span> 이면 실행
+                        <div class="mk-wrap-body">
+                          <div class="mk-stmt mk-basic">문자열 출력 <span class="mk-val">"danger"</span></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mk-wrap mk-input">
+                    버튼 <span class="mk-val">A</span> 를 누르면 실행
+                    <div class="mk-wrap-body">
+                      <div class="mk-stmt mk-basic">화면 지우기</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mb-view-python" style="display:none;">
+                <div class="mini-code-head">
+                  <span>microbit_lab4_elderly_safety.py</span>
+                  <button class="copy-code-btn" data-copy-target="code-mb-4" type="button">📋 복사</button>
+                </div>
+                <pre><code id="code-mb-4" class="language-python"># [1] 화장실 문 부착 장치
 from microbit import *
 import radio
 radio.on(); radio.config(group=1)
@@ -1706,6 +2288,7 @@ while True:
         display.scroll("danger")
     if button_a.was_pressed():     # 확인 후 A버튼으로 삭제
         display.clear()</code></pre>
+              </div>
             </div>
 
             <div class="dual-pane col-rpi">
@@ -1945,5 +2528,6 @@ while True:
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <script src="assets/js/projects.js"></script>
   <script src="assets/js/iot-dual-sim.js"></script>
+  <script src="assets/js/microbit-blocks.js"></script>
 </body>
 </html>
